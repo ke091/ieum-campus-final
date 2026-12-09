@@ -163,6 +163,7 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   border-bottom: 1px solid var(--ieum-line);
 }
 .home-nav button {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 7px;
@@ -173,6 +174,17 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   text-align: start;
   word-break: keep-all;
 }
+.home-nav [data-home-section]::after {
+  position: absolute;
+  inset: auto 3px 0;
+  height: 2px;
+  content: "";
+  background: var(--ieum-accent);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+.home-nav [aria-current="location"] { color: var(--ieum-accent); }
+.home-nav [aria-current="location"]::after { transform: scaleX(1); }
 .home-nav button:hover { color: var(--ieum-accent); text-decoration: underline; text-underline-offset: 0.27em; }
 .home-nav .home-menu { margin-inline-start: auto; color: var(--ieum-accent-dark); }
 .home-menu svg { width: 17px; height: 17px; }
@@ -258,6 +270,25 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .ieum-home-page :is(.ieum-program-directory, .home-external, .ieum-participation) { margin-block: 22px; }
 .ieum-home-page .ieum-program-directory { padding-bottom: 12px; }
 .ieum-home-page .ieum-participation { padding: 22px; }
+
+@media (prefers-reduced-motion: no-preference) {
+  #studentPortal :is(.home-link-list button, .ieum-program, .ieum-web-dock button, .btn),
+  #appShell .btn, #ieumDormDialog .btn {
+    transition: background-color 160ms ease, border-color 160ms ease, color 160ms ease, scale 110ms ease;
+  }
+  #studentPortal :is(.home-link-list button, .ieum-program, .ieum-web-dock button, .btn):not(:disabled):active,
+  #appShell .btn:not(:disabled):active, #ieumDormDialog .btn:not(:disabled):active { scale: .975; }
+  .home-nav [data-home-section]::after { transition: transform 180ms ease-out; }
+  .home-link-list button > svg, .ieum-program-arrow { transition: translate 180ms ease-out; }
+}
+
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .home-link-list button:hover > svg, .ieum-program:hover .ieum-program-arrow { translate: 3px; }
+}
+
+@media (hover: none), (prefers-reduced-motion: reduce) {
+  #studentPortal .btn:hover, #appShell .btn:hover { transform: none; }
+}
 
 @media (min-width: 1024px) and (pointer: fine), (min-width: 1401px) {
   #ieumWebMenu {

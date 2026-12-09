@@ -119,8 +119,12 @@
     const jump = event.target.closest('[data-home-section]');
     if (jump) {
       const section = document.getElementById(jump.dataset.homeSection);
-      section?.focus({preventScroll:true});
-      section?.scrollIntoView({block:'start'});
+      if (!section) return;
+      jump.closest('nav').querySelector('[aria-current="location"]')?.removeAttribute('aria-current');
+      jump.setAttribute('aria-current','location');
+      section.focus({preventScroll:true});
+      const behavior = matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth';
+      section.scrollIntoView({block:'start', behavior});
     }
   });
   menu.addEventListener('close', () => {

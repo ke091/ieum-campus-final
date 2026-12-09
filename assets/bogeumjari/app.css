@@ -104,3 +104,8 @@ dialog{border:1px solid var(--line);border-radius:16px;color:var(--ink);width:mi
  }
  .nav-glyph { display: block; }
 }
+
+@media (prefers-reduced-motion: no-preference) {
+ :is(.button, .icon-button, .nav-item) { transition: background-color 160ms ease, color 160ms ease, scale 110ms ease; }
+ :is(.button, .icon-button, .nav-item):not(:disabled):active { scale: .975; }
+}
