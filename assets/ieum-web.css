@@ -222,9 +222,10 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   gap: 22px;
   margin-block: 22px;
 }
+.ieum-home-page { --home-section-padding: clamp(16px, 2.4vw, 29px); }
 .home-block {
   min-width: 0;
-  padding: clamp(16px, 2.4vw, 29px);
+  padding: var(--home-section-padding);
   border: 1px solid var(--ieum-line);
   border-radius: var(--ieum-radius);
   background: var(--ieum-paper);
@@ -305,6 +306,45 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   #ieumWebMenu .ieum-nav-label { grid-column: 1 / -1; }
   #ieumWebMenu .ieum-rail-brand { display: none; }
   .ieum-web-menu-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 18px; border-bottom: 1px solid var(--ieum-line); }
+
+  /* Desktop layout reference: https://www.figma.com/design/2dxXfZ4jLWTy3bgNy8TGmv?node-id=2-49 */
+  .ieum-home-page :is(.home-link-list button, .ieum-program-grid .ieum-program) { padding-inline: 0; }
+
+  .ieum-home-page .ieum-program-grid:is(ul) {
+    --program-column-gap: 20px;
+    column-gap: var(--program-column-gap);
+  }
+
+  .ieum-home-page .ieum-program-grid > li:nth-child(odd):not(:last-child) { position: relative; }
+
+  .ieum-home-page .ieum-program-grid > li:nth-child(odd):not(:last-child)::after {
+    position: absolute;
+    inset-block-start: -1px;
+    inset-inline-start: 100%;
+    inline-size: var(--program-column-gap);
+    block-size: 1px;
+    background: var(--ieum-line);
+    pointer-events: none;
+    content: "";
+  }
+
+  .ieum-home-page .ieum-participation {
+    padding: var(--home-section-padding);
+    border: 1px solid var(--ieum-line);
+  }
+
+  .ieum-home-page :is(.ieum-participation .campus-grid, .ieum-home-shortcuts) {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+
+  .ieum-home-page .ieum-participation .campus-grid { grid-auto-rows: 1fr; }
+
+  .ieum-home-page .ieum-participation .campus-tile {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    min-height: 68px;
+  }
 }
 
 @media (max-width: 760px) {
