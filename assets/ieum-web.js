@@ -67,7 +67,6 @@
     <button type="button" class="icon-btn" aria-label="메뉴 닫기" data-web-menu-close>×</button></header>`;
   document.body.append(menu);
 
-  const toggle = dock.querySelector('[aria-controls=ieumWebMenu]');
   const messages = dock.querySelector('[data-campus-tab=messages]');
   const messageSource = document.getElementById('ieumMessagesEntry');
   const messageBadge = messages.querySelector('.ieum-message-badge');
@@ -94,23 +93,39 @@
     else messages.removeAttribute('aria-label');
   }
 
-  function positionNavigation() {
-    if (compact.matches) {
+  function positionRail() {
+    if (compact.matches || workspace.classList.contains('ieum-home-page')) {
       menu.append(rail);
-      main.append(extras);
     } else {
       if (menu.open) menu.close();
       workspace.prepend(rail);
-      workspace.insertBefore(extras,dock);
     }
+  }
+
+  function positionNavigation() {
+    positionRail();
+    if (compact.matches) main.append(extras);
+    else workspace.insertBefore(extras,dock);
     if (campusParticipant() || personalAccount()) showCampusExtras(campus.request);
   }
 
-  toggle.addEventListener('click', () => {
-    menu.showModal();
-    toggle.setAttribute('aria-expanded', 'true');
+  document.addEventListener('click', event => {
+    const toggle = event.target.closest('[aria-controls="ieumWebMenu"]');
+    if (toggle && !menu.open) {
+      menu.showModal();
+      toggle.setAttribute('aria-expanded', 'true');
+      return;
+    }
+    const jump = event.target.closest('[data-home-section]');
+    if (jump) {
+      const section = document.getElementById(jump.dataset.homeSection);
+      section?.focus({preventScroll:true});
+      section?.scrollIntoView({block:'start'});
+    }
   });
-  menu.addEventListener('close', () => toggle.setAttribute('aria-expanded', 'false'));
+  menu.addEventListener('close', () => {
+    document.querySelectorAll('[aria-controls="ieumWebMenu"][aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded','false'));
+  });
   menu.addEventListener('click', event => {
     if (event.target === menu || event.target.closest('[data-web-menu-close], #campusNav button')) menu.close();
   });
@@ -118,6 +133,13 @@
   const changes = new MutationObserver(syncDock);
   changes.observe(sourceNav, { subtree: true, childList: true, characterData: true,
     attributes: true, attributeFilter: ['aria-current', 'aria-label', 'class'] });
+  let homeLayout = workspace.classList.contains('ieum-home-page');
+  new MutationObserver(() => {
+    const nextHomeLayout = workspace.classList.contains('ieum-home-page');
+    if (nextHomeLayout === homeLayout) return;
+    homeLayout = nextHomeLayout;
+    positionRail();
+  }).observe(workspace,{attributes:true,attributeFilter:['class']});
   compact.addEventListener('change', positionNavigation);
   positionNavigation();
   syncDock();

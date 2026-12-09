@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-uARjM1LRu5T9e02X1iKHjqe6Ue+OxsCkTTWsHR8M1Po='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-ZuejmqcNS8xK/WuyDunP8iqSbDs17RWn3TiaOlHUW9w='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -362,16 +362,7 @@ html{scrollbar-gutter:stable}
 .ieum-desk-head h1{margin:2px 0 0;font-size:clamp(20px,2.6vw,28px);line-height:1.23}
 .ieum-desk-head p{margin:4px 0 0;color:#e1f1ff;overflow-wrap:anywhere}
 .ieum-desk-head .btn{white-space:nowrap;background:#fff;color:#023f8f}
-.ieum-desk-head.ieum-home-hero{min-height:146px;padding:22px clamp(14px,2.8vw,28px);
-  background:radial-gradient(ellipse at 95% 8%,#237dbe 0%,transparent 58%),linear-gradient(118deg,#092b56,#125c9d);
-  box-shadow:0 8px 24px #0c3c6b22}
-.ieum-home-hero h1{font-size:clamp(32px,4.5vw,47px);letter-spacing:-.04em}
-.ieum-header-actions{display:flex;align-items:center;justify-content:flex-end;flex-wrap:wrap;gap:6px}
-.ieum-header-actions .btn{min-height:36px}
-.ieum-home-hero .ieum-header-actions .btn{border-color:#ffffff66;background:#ffffffeb}
 .ieum-desk-section{padding:13px 14px;margin-top:10px;border:1px solid #dce8f7;border-radius:12px;background:#fff}
-.ieum-home-section{padding:16px;margin-top:14px;box-shadow:0 3px 12px #183b6010}
-.ieum-home-section header{flex-wrap:wrap}
 .ieum-section-actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .ieum-workspace .ieum-participation{padding:16px;margin-top:14px;border-radius:12px;background:#edf4ff}
 .ieum-workspace .ieum-participation .campus-grid{grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px}
@@ -554,7 +545,6 @@ html{scrollbar-gutter:stable}
 @media(max-width:420px){
   .campus-nav{gap:5px}.campus-nav button{padding-inline:8px}.campus-hero{padding:15px}.campus-surface .panel-body{padding-inline:12px}
   .campus-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .ieum-desk-head.ieum-home-hero{align-items:flex-start;flex-direction:column}
 }
 .login-form .ieum-first-login{margin-top:8px}
 .ieum-first-setup>p:not(.form-error){margin:6px 0 16px;font-size:14px}
@@ -563,7 +553,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=design-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=design-2">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=home-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -1866,8 +1856,12 @@ async function showCampus(page, message = '', target, fromBack = false) {
   const bus = page === 'bus';
   campus.page = page;
   campus.target = location;
+  $('ieumWorkspace').classList.toggle('ieum-home-page', page === 'home');
   showCampusExtras(request);
-  if (locationChanged) $('campusSurface').scrollTop=0;
+  if (locationChanged) {
+    $('campusSurface').scrollTop=0;
+    window.scrollTo(0,0);
+  }
   syncCampusBack();
   workspace.items = [];
   showMessageBadge();
@@ -2791,20 +2785,18 @@ function classRoleBadge(role) {
 }
 
 function renderCampusIdentity() {
-  const rail=$('ieumRailIdentity'), home=$('ieumHomeIdentity');
+  const rail=$('ieumRailIdentity');
   if (ownStudent) {
     const name=esc(ownStudent.name)+classRoleBadge(ownStudent.classRole);
     rail.innerHTML=name+' · '+esc(ownStudent.id);
-    if (home) home.innerHTML=name+' · 학번 '+esc(ownStudent.id);
   } else if (service.user) {
     rail.textContent=personalAccount()?service.user.name+' · '+service.user.role:
       teacherAccount()?service.user.name:[service.user.department,service.user.role].filter(Boolean).join(' · ');
   }
 }
 
-function workspaceHeader(title, subtitle, button = '', home = false) {
-  return `<header class="ieum-desk-head${home?' ieum-home-hero':''}"><div>
-    <h1>${esc(title)}</h1><p${home?' id="ieumHomeIdentity"':''}>${esc(subtitle)}</p></div>${button}</header>`;
+function workspaceHeader(title, subtitle, button = '') {
+  return `<header class="ieum-desk-head"><div><h1>${esc(title)}</h1><p>${esc(subtitle)}</p></div>${button}</header>`;
 }
 
 function editorButton(kind, label, id = 0, postId = 0) {
@@ -2860,40 +2852,63 @@ function workspacePrograms() {
       <span><strong>${name}</strong><span class="ieum-program-note">${description}</span></span>
       <svg class="ieum-program-arrow" aria-hidden="true"><use href="#i-chevron"/></svg>
     </button></li>`).join('');
-  return `<section class="ieum-desk-section ieum-home-section ieum-program-directory" aria-labelledby="ieumProgramsHeading">
+  return `<section id="home-programs" tabindex="-1" class="home-block ieum-program-directory" aria-labelledby="ieumProgramsHeading">
     <header><h2 id="ieumProgramsHeading">교내 프로그램</h2></header><ul class="ieum-program-grid">${links}</ul></section>`;
 }
 
+function homeLink(glyph, label, description, action) {
+  return `<li><button type="button" ${action}>
+    <span class="ieum-program-glyph" aria-hidden="true">${icon(glyph)}</span>
+    <span><strong>${label}</strong><small>${description}</small></span>${icon('chevron')}
+  </button></li>`;
+}
+
 function workspaceHome() {
-  const identity = ownStudent ? ownStudent.name + ' · 학번 ' + ownStudent.id : teacherAccount()?service.user.name:
-    [service.user.department, service.user.role, service.user.name === service.user.role ? '' : service.user.name].filter(Boolean).join(' · ');
-  const date = schoolDate();
-  const dateLabel = new Intl.DateTimeFormat('ko-KR',{month:'long',day:'numeric',weekday:'long',timeZone:'Asia/Seoul'}).format(new Date());
-  const actions = `<div class="ieum-home-tools"><time datetime="${date}">${dateLabel}</time><div class="ieum-header-actions">
-    <button class="btn secondary" type="button" data-campus-meals>${icon('meal')}오늘 급식</button>
-    <button class="btn secondary" type="button" data-school-timetable>${icon('file')}오늘 시간표</button><button class="btn secondary ieum-web-calendar" type="button" data-campus-calendar>${icon('calendar')}학사일정</button></div></div>`;
-  const shortcuts = `<section class="ieum-desk-section ieum-home-section"><header><h2>바로가기</h2></header>
+  const personal = personalAccount();
+  const navigation = `<nav class="home-nav" aria-label="이음 홈 바로가기">
+    <button type="button" data-home-section="home-guide">학교생활 안내</button>
+    ${personal ? '' : '<button type="button" data-home-section="home-communication">소통방</button>'}
+    ${personal ? '' : '<button type="button" data-home-section="home-programs">교내 프로그램</button>'}
+    <button type="button" class="home-menu" data-web-menu-toggle aria-controls="ieumWebMenu" aria-expanded="false">${icon('menu')}전체 메뉴</button>
+  </nav>`;
+  const masthead = `<div class="home-opening">${navigation}<header class="home-masthead">
+    <img class="home-cover" src="./assets/ieum-home-cover.webp" alt="벚꽃이 핀 충남반도체마이스터고등학교 전경" width="1000" height="543" fetchpriority="high">
+    <h1>이음</h1>
+  </header></div>`;
+  const guide = `<section id="home-guide" class="home-block home-guide" tabindex="-1" aria-labelledby="homeGuideTitle">
+    <h2 id="homeGuideTitle">학교생활 안내</h2>
+    <ul class="home-link-list">
+      ${homeLink('meal','급식','날짜별 조식·중식·석식','data-campus-meals')}
+      ${homeLink('file','시간표','학년·반별 수업 시간표','data-school-timetable')}
+      ${homeLink('calendar','학사일정','학교 행사와 주요 일정','data-campus-calendar')}
+      ${homeLink('folder','학교 누리집','학교 공지와 자료','data-campus-tab="nurijip"')}
+    </ul>
+  </section>`;
+  const shortcuts = `<section class="home-block home-external"><header><h2>관련 사이트</h2></header>
       <div class="ieum-home-shortcuts">
         <a class="btn secondary ieum-outbound" href="https://www.moducbt.com/" target="_blank" rel="noopener noreferrer">모두의 CBT <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://read365.edunet.net/" target="_blank" rel="noopener noreferrer">독서로 <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://www.1365.go.kr/vols/main.do" target="_blank" rel="noopener noreferrer">1365 자원봉사포털 <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://www.instagram.com/csmh_ieum/" target="_blank" rel="noopener noreferrer">학생회 인스타 <span aria-hidden="true">↗</span></a>
       </div></section>`;
-  if(personalAccount())return workspaceHeader('이음',identity,actions,true)+
-    `<section class="ieum-desk-section ieum-home-section"><header><h2>학교 누리집</h2>
-     <button type="button" class="btn secondary" data-campus-tab="nurijip">누리집 보기</button></header></section>`+
-    shortcuts+schoolInfoCard();
-  return workspaceHeader('이음', identity, actions, true) + workspacePrograms() +
-    `<section class="ieum-desk-section ieum-home-section"><header><h2>최근 교내 소식</h2><div class="ieum-section-actions">
+  if(personal)return masthead+`<div class="home-columns">${guide}${schoolInfoCard()}</div>`+shortcuts;
+  const communication = `<section id="home-communication" class="home-block home-community" tabindex="-1" aria-labelledby="homeCommunityTitle">
+    <h2 id="homeCommunityTitle">소통방</h2>
+    <ul class="home-link-list">
+      ${homeLink('users','자유 소통','글과 댓글로 학교생활 이야기 나누기','data-campus-tab="board"')}
+      ${homeLink('message','채팅방','주제별 대화에 참여하기','data-campus-tab="chat"')}
+      ${homeLink('folder','건의함','학생회에 건의하고 답변 확인하기','data-campus-tab="suggestions"')}
+    </ul>
+    <div class="home-prompt"><p>${weekPrompt()}</p><button type="button" class="text-btn" data-ieum-prompt="question">자유 소통에 한마디 남기기 ${icon('arrow')}</button></div>
+  </section>`;
+  const bulletin = `<div class="home-columns home-bulletin">
+    <section class="home-block"><header><h2>교내 소식</h2><div class="ieum-section-actions">
       ${canPublish()?editorButton('notices','소식 올리기'):''}<button type="button" class="text-btn" data-campus-tab="notices">전체 보기</button></div></header>
-    <div id="workspaceNews" class="campus-items" aria-live="polite"><p class="small muted">불러오는 중…</p></div></section>
-    <section class="ieum-desk-section ieum-home-section"><header><h2>다가오는 학생회 행사</h2><div class="ieum-section-actions">
+    <div id="workspaceNews" class="campus-items home-feed" aria-live="polite"><p class="small muted">불러오는 중…</p></div></section>
+    <section class="home-block"><header><h2>다가오는 학생회 행사</h2><div class="ieum-section-actions">
       ${canPublish()?editorButton('events','행사 올리기'):''}<button type="button" class="text-btn" data-campus-tab="events">안내판 보기</button></div></header>
-    <div id="workspaceEvents" class="campus-items" aria-live="polite"><p class="small muted">불러오는 중…</p></div></section>
-    ${participationCards()}
-    ${shortcuts}
-    <section class="ieum-desk-section ieum-home-section"><header><h2>이번 주 한마디</h2></header>
-    <p>${weekPrompt()}</p><button type="button" class="text-btn" data-ieum-prompt="question">자유 소통에 한마디 남기기</button></section>`;
+    <div id="workspaceEvents" class="campus-items home-feed" aria-live="polite"><p class="small muted">불러오는 중…</p></div></section></div>`;
+  return masthead+`<div class="home-columns">${guide}${communication}</div>`+bulletin+workspacePrograms()+participationCards()+shortcuts;
 }
 
 function youtubeTrackUrl(value) {
@@ -5226,6 +5241,6 @@ initMessages();
 initSavedLogin();
 initApp();</script>
 <script src="./assets/ieum-xlsx.js" defer></script>
-<script src="./assets/ieum-web.js?v=006ea90f6060" defer></script>
+<script src="./assets/ieum-web.js?v=home-1" defer></script>
 </body>
 </html>
