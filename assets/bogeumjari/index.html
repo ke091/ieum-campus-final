@@ -1,12 +1,13 @@
 <!doctype html>
-<html lang="ko">
+<html lang="ko" data-ieum-theme="lavender">
 <head>
  <meta charset="utf-8">
  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
  <meta name="color-scheme" content="light">
  <title>보금자리 · 충남반도체마이스터고등학교</title>
- <link rel="stylesheet" href="./app.css">
- <script src="./app.js?v=366b3401ce95" type="module"></script>
+ <link rel="stylesheet" href="../ieum-design.css">
+ <link rel="stylesheet" href="./app.css?v=design-1">
+ <script src="./app.js?v=design-2" type="module"></script>
 </head>
 <body data-ieum="true">
  <section id="ieum-message" class="signin" hidden aria-live="polite">
@@ -14,14 +15,13 @@
  </section>
  <div id="shell" class="shell" hidden>
   <aside class="sidebar">
-   <div class="brand"><span class="brand-mark" aria-hidden="true"><span></span></span><div><strong>보금자리</strong><p>기숙사 관리</p></div></div>
+   <div class="brand ieum-program-heading"><span class="ieum-program-glyph" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="m3 10 9-7 9 7v10H3zM9 20v-6h6v6"/></svg></span><div><strong>보금자리</strong><p>기숙사 관리</p></div></div>
    <nav id="nav" aria-label="기숙사 메뉴"></nav>
    <div class="sidebar-bottom"><small>충남반도체마이스터고등학교</small></div>
   </aside>
   <main class="main" id="main">
    <header class="topbar">
-    <span class="top-label">충남반도체마이스터고등학교</span>
-    <div class="account"><strong id="account-name"></strong><button class="button small plain" type="button" data-action="refresh" aria-label="기록 새로고침">↻</button><button id="dorm-logout" class="button small plain" type="button" data-action="logout">로그아웃</button></div>
+    <div class="account"><strong id="account-name"></strong><button class="icon-button" type="button" data-action="refresh" aria-label="기록 새로고침"><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 4v6h-6m6-1a8 8 0 1 0-1 9"/></svg></button><button id="dorm-logout" class="button small plain" type="button" data-action="logout">로그아웃</button></div>
    </header>
    <div class="content" id="content"></div>
   </main>

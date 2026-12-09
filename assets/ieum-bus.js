@@ -8,8 +8,8 @@
     const root = document.createElement('section');
     root.className = 'bus-workspace';
     const busIcon = '<svg class="bus-icon" aria-hidden="true"><use href="#i-bus"/></svg>';
-    root.innerHTML = `<header class="bus-hero"><div class="bus-brand">
-      <span class="bus-brand-icon">${busIcon}</span><div><h1>길벗</h1><p>금요일 통학버스</p></div></div></header>
+    root.innerHTML = `<header class="ieum-program-heading bus-hero">
+      <span class="ieum-program-glyph" aria-hidden="true">${busIcon}</span><div><h1>길벗</h1><p>금요일 통학버스</p></div></header>
       <div class="bus-toolbar"><div class="bus-operating-day"><label>운행일
         <span class="bus-date-control"><span class="bus-date-value" data-bus-date-value aria-hidden="true">—</span>
           <select data-bus-date disabled></select></span></label>
@@ -392,7 +392,7 @@
         content.textContent = '교사용 길벗을 열려면 공용 서버 업데이트가 필요해요.';
         return;
       }
-      root.querySelector('.bus-brand p').textContent = data.teacher ? '금요일 통학버스 · 교사용' : '금요일 통학버스';
+      root.querySelector('.bus-hero p').textContent = data.teacher ? '금요일 통학버스 · 교사용' : '금요일 통학버스';
       dateSelect.innerHTML = data.dates.map(day => option(day, fmtDate(day), day === data.date)).join('');
       updateDateLabel(data.date);
       dateSelect.disabled = busy || managing;

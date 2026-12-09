@@ -1,0 +1,90 @@
+:root {
+  --ieum-font: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+  --ieum-ink: #182d45;
+  --ieum-muted: #4e6176;
+  --ieum-navy: #102e4e;
+  --ieum-accent: #195994;
+  --ieum-accent-dark: #134777;
+  --ieum-tint: #e6eff9;
+  --ieum-bg: #f1f4f8;
+  --ieum-paper: #fff;
+  --ieum-line: #d7e0eb;
+  --ieum-control-line: #a8bbcf;
+  --ieum-focus: #206cb5;
+  --ieum-danger: #a4384a;
+  --ieum-radius: 14px;
+  --ieum-control-radius: 8px;
+  --ieum-heading: clamp(1.75rem, 2.5vw, 2.375rem);
+  --ieum-section-heading: 1.125rem;
+  --ieum-program-ink: var(--ieum-navy);
+  --ieum-program-accent: var(--ieum-accent);
+  --ieum-program-tint: var(--ieum-tint);
+  --ieum-program-wash: var(--ieum-bg);
+  --ieum-program-line: var(--ieum-line);
+}
+
+[data-ieum-theme="green"] {
+  --ieum-program-ink: #174738;
+  --ieum-program-accent: #206650;
+  --ieum-program-tint: #e3f1eb;
+  --ieum-program-wash: #f0f6f3;
+  --ieum-program-line: #d1e1d9;
+}
+
+[data-ieum-theme="lavender"] {
+  --ieum-program-ink: #382850;
+  --ieum-program-accent: #65468f;
+  --ieum-program-tint: #efe7fa;
+  --ieum-program-wash: #f7f4fb;
+  --ieum-program-line: #e2d7ef;
+}
+
+::selection { background: #c8def5; color: var(--ieum-navy); }
+:root { scrollbar-color: #9aadc3 auto; }
+:is(input, textarea) { caret-color: var(--ieum-accent); }
+a { text-underline-offset: 0.18em; }
+
+.ieum-program-heading {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-width: 0;
+  text-align: left;
+}
+
+.ieum-program-heading h1 {
+  margin: 0;
+  color: var(--ieum-program-ink);
+  font-size: var(--ieum-heading);
+  font-weight: 800;
+  line-height: 1.2;
+  letter-spacing: -0.035em;
+}
+
+.ieum-program-heading p {
+  margin: 3px 0 0;
+  color: var(--ieum-muted);
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+.ieum-program-glyph {
+  display: inline-grid;
+  flex: none;
+  place-items: center;
+  inline-size: 46px;
+  block-size: 46px;
+  border-radius: var(--ieum-control-radius);
+  background: var(--ieum-program-tint);
+  color: var(--ieum-program-accent);
+}
+
+.ieum-program-glyph svg {
+  inline-size: 22px;
+  block-size: 22px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.7;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}

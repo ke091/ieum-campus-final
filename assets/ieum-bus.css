@@ -1,48 +1,30 @@
 #ieumBusProgram {
-  --bus-navy: #132b4b;
-  --bus-ink: #1a3050;
-  --bus-muted: #50637d;
-  --bus-line: #dbe6f3;
-  --bus-paper: #fff;
-  --bus-track: #eef5ff;
-  --bus-yellow: #ffcc57;
-  --bus-accent: #145bce;
-  --bus-bg: #f0f6ff;
+  --bus-navy: var(--ieum-navy);
+  --bus-ink: var(--ieum-ink);
+  --bus-muted: var(--ieum-muted);
+  --bus-line: var(--ieum-line);
+  --bus-paper: var(--ieum-paper);
+  --bus-track: var(--ieum-tint);
+  --bus-accent: var(--ieum-accent);
+  --bus-bg: var(--ieum-bg);
   --green: var(--bus-accent);
-  --green-dark: #124ba4;
-  --mint: #e9f3ff;
+  --green-dark: var(--ieum-accent-dark);
+  --mint: var(--ieum-tint);
   --line: var(--bus-line);
-  max-width: 1130px;
+  max-width: 1080px;
   min-width: 0;
   margin: 0 auto;
   color: var(--bus-ink);
 }
 
-#studentPortal:has(#ieumBusProgram:not(.hidden)) { background: #f0f6ff; }
-#ieumBusEntry, #ownBrand[data-program=bus] { color: #875706; }
-#ieumBusEntry { font-weight: 750; }
-#ieumBusEntry:hover, #ieumBusEntry:focus-visible { background: #fff4d5; color: #734b04; }
 .bus-program-nav { display: flex; margin-bottom: 12px; }
-.bus-program-nav .btn { min-height: 40px; border-color: var(--bus-line); }
-.bus-workspace { display: grid; gap: 15px; min-width: 0; }
+.bus-workspace { display: grid; gap: 16px; min-width: 0; }
 .bus-icon {
   width: 22px; height: 22px; flex: none;
   fill: none; stroke: currentColor; stroke-width: 1.7;
   stroke-linecap: round; stroke-linejoin: round;
 }
-.bus-hero {
-  display: flex; align-items: center; justify-content: space-between; gap: 14px;
-  padding: 5px 0 7px;
-  color: var(--bus-navy);
-}
-.bus-brand { display: flex; align-items: center; gap: clamp(12px, 2.5vw, 19px); }
-.bus-brand-icon {
-  display: grid; place-items: center; flex: none; width: 61px; height: 61px;
-  border: 2px solid var(--bus-yellow); border-radius: 14px; color: var(--bus-navy);
-}
-.bus-brand-icon .bus-icon { width: 34px; height: 34px; }
-.bus-hero h1 { margin: 0; font-size: clamp(30px, 5vw, 43px); letter-spacing: -.045em; line-height: 1.1; }
-.bus-hero p { margin: 5px 0 0; font-size: 14px; font-weight: 650; color: var(--bus-muted); }
+.bus-hero { padding-block: 10px 15px; border-bottom: 1px solid var(--bus-line); }
 
 .bus-toolbar,
 .bus-toolbar-actions,
@@ -82,7 +64,7 @@
 .bus-workspace :is(button,select,input,textarea,summary):focus-visible {
   outline: 2px solid #2869a4; outline-offset: 2px;
 }
-.bus-toolbar .btn,.bus-workspace .btn { min-height: 40px; border-radius: 10px; }
+.bus-toolbar .btn,.bus-workspace .btn { min-height: 42px; border-radius: var(--ieum-control-radius); }
 .bus-workspace .btn.primary { background: var(--bus-accent); border-color: var(--bus-accent); color: white; }
 .bus-workspace .btn.primary:hover:not(:disabled) { background: var(--green-dark); border-color: var(--green-dark); }
 .bus-feedback { margin: 0; color: #315879; }
@@ -91,9 +73,9 @@
 .bus-content[inert] { opacity: .67; }
 .bus-panel, .bus-board, .bus-request-summary {
   min-width: 0; padding: 17px 19px;
-  border: 1px solid var(--bus-line); border-radius: 19px; background: var(--bus-paper);
+  border: 1px solid var(--bus-line); border-radius: var(--ieum-radius); background: var(--bus-paper);
 }
-.bus-panel h2,.bus-board h2 { margin: 0; font-size: 19px; font-weight: 750; letter-spacing: -.025em; }
+.bus-panel h2,.bus-board h2 { margin: 0; font-size: var(--ieum-section-heading); font-weight: 750; letter-spacing: -.025em; }
 .bus-panel p { margin: 7px 0; line-height: 1.5; }
 .bus-board-head {
   display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap;
@@ -337,8 +319,6 @@
 }
 
 @media (max-width: 600px) {
-  .bus-brand-icon { width: 48px; height: 48px; border-radius: 10px; }
-  .bus-brand-icon .bus-icon { width: 28px; height: 28px; }
   .bus-workspace { gap: 13px; }
   .bus-panel,.bus-board,.bus-request-summary { padding: 14px; }
   .bus-ticket { padding: 0; }

@@ -11,8 +11,15 @@ const match=(person,search)=>[person?.name,person?.number].some(value=>norm(valu
 const statusLabels={pending:'확인 대기',approved:'승인',rejected:'반려'};
 const requestLabels={none:'일반 입실',overnight:'외박',late:'지연 입실'};
 const roleLabels={manager:'운영 관리자',staff:'기록 관리',viewer:'조회 전용'};
-const tabs={home:['◫','대시보드'],students:['♙','학생 관리'],penalties:['≡','벌점 기록'],attendance:['◷','입실·외박 관리'],settings:['⚙','관리 설정']};
-const studentTabs={home:['◫','내 생활관'],attendance:['◷','입실·외박'],penalties:['≡','내 벌점 기록'],settings:['⚙','내 계정']};
+const navIcons={
+ home:'<rect x="3" y="3" width="7" height="7" rx="1"/><rect x="14" y="3" width="7" height="7" rx="1"/><rect x="3" y="14" width="7" height="7" rx="1"/><rect x="14" y="14" width="7" height="7" rx="1"/>',
+ students:'<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a8 8 0 0 1 16 0v1"/>',
+ penalties:'<path d="M6 3h8l4 4v14H6zM9 11h6m-6 4h6"/>',
+ attendance:'<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>',
+ settings:'<path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/>',
+};
+const tabs={home:'대시보드',students:'학생 관리',penalties:'벌점 기록',attendance:'입실·외박 관리',settings:'관리 설정'};
+const studentTabs={home:'내 생활관',attendance:'입실·외박',penalties:'내 벌점 기록',settings:'내 계정'};
 let state, view='home', sunday, handler, toastTimer, loginMode='staff';
 let studentFilter={}, penaltyFilter={}, attendanceFilter={};
 const data=()=>state.data;
@@ -71,7 +78,8 @@ function dashboard(){
   <div>${nameButton(person)}<p class="subtle">${row.kind==='none'?'지연 입실 사유 확인 필요':e(requestLabels[row.kind]+' · '+row.reason)}</p></div>
   ${state.grant.write?button('확인','attendance-edit',{id:person.id,style:'secondary small'}):badge('확인 필요','warn')}</div>`).join('');
  return title('대시보드','2026학년도 기숙사 운영 현황',weekControl())+
-  `<section class="hero"><div class="hero-content"><p class="school">일요일 입실</p><h2>${day(sunday)} 오후 8시 마감</h2>
+  `<section class="hero"><div class="hero-content"><h2>${day(sunday)} 일요일 입실</h2>
+   <p class="subtle">오후 8시 마감</p>
    <p class="subtle">기록은 한국 시간 기준으로 저장됩니다.</p></div>${button('입실 현황 보기','go-attendance',{style:'primary'})}</section>
    <div class="cards">${stat('전체 학생',items.length,'남학생 '+items.filter(item=>item.person.sex==='M').length+'명 · 여학생 '+items.filter(item=>item.person.sex==='F').length+'명')}
    ${stat('입실 완료',arrived,'실제 입실 시간 기록',true)}${stat('확인 필요',review,'외박·지연 입실 사유')}
@@ -85,7 +93,7 @@ function studentHome(){
  const person=myStudent();
  const row=getRecord(person.id);
  return title('내 생활관',label(person),weekControl())+
-  `<section class="hero"><div class="hero-content"><p class="school">나의 생활관</p><h2>${e(residence(person))}</h2>
+  `<section class="hero"><div class="hero-content"><h2>${e(residence(person))}</h2>
   <p class="subtle">${day(sunday)} 일요일 오후 8시 입실 마감</p></div>${button('입실·외박 보기','go-attendance',{style:'primary'})}</section>
   <div class="grid-two">${panel('이번 입실 상태',statusBadges(row)+`<p>${row?.actualAt?'실제 입실 '+clock(row.actualAt):'아직 실제 입실 시간이 기록되지 않았습니다.'}</p>`)}
   ${panel('누적 벌점',`<div class="stat highlight"><strong>${points(person.id)}<small>점</small></strong></div>`,button('내역 보기','go-penalties',{style:'plain small'}))}</div>`;
@@ -201,7 +209,7 @@ function draw(){
  const isStaff=state.grant.roster;
  const list=isStaff?tabs:studentTabs;
  $('account-name').textContent=state.user.name+' · '+(isStaff?roleLabels[state.user.role]:'학생');
- $('nav').innerHTML=Object.entries(list).map(([key,[glyph,caption]])=>`<button type="button" class="nav-item" data-nav="${key}" ${view===key?'aria-current="page"':''}><span class="nav-glyph" aria-hidden="true">${glyph}</span>${caption}</button>`).join('');
+ $('nav').innerHTML=Object.entries(list).map(([key,caption])=>`<button type="button" class="nav-item" data-nav="${key}" ${view===key?'aria-current="page"':''}><svg class="nav-glyph" viewBox="0 0 24 24" aria-hidden="true">${navIcons[key]}</svg>${caption}</button>`).join('');
  $('content').innerHTML=({home:dashboard,students:studentsView,penalties:penaltiesView,attendance:attendanceView,settings})[view]();
  renderStudentsIfNeeded();
 }
@@ -210,7 +218,26 @@ function renderStudentsIfNeeded(){
  if(view==='penalties')renderPenalties();
  if(view==='attendance'&&state.grant.roster)renderAttendance();
 }
-function go(page){view=page;draw();window.scrollTo(0,0);}
+let requestedView=location.hash.slice(1) || 'home';
+function allowedView(page){return Object.hasOwn(state.grant.roster?tabs:studentTabs,page);}
+function go(page, restoring=false){
+ if(!allowedView(page)||page===view)return;
+ view=page;draw();window.scrollTo(0,0);
+ if(integrated&&!restoring)window.parent.postMessage({type:'ieum-dorm-navigation',view},location.origin);
+}
+if(integrated){
+ window.addEventListener('message',event=>{
+  if(event.source!==window.parent||event.origin!==location.origin||event.data?.type!=='ieum-dorm-restore')return;
+  requestedView=event.data.view;
+  if(state)go(requestedView,true);
+ });
+ document.addEventListener('keydown',event=>{
+  if(!event.altKey||event.key!=='ArrowLeft')return;
+  event.preventDefault();
+  if($('dialog').open)$('dialog').close();
+  else window.parent.postMessage({type:'ieum-dorm-back'},location.origin);
+ });
+}
 let requestSequence=0;
 function ieumRequest(path,body){
  if(window.parent===window)return Promise.reject(new Error('이음에서 로그인한 뒤 교내 프로그램의 보금자리를 열어 주세요.'));
@@ -255,7 +282,7 @@ function signInScreen(message){
  $('login-form').reset();
 }
 async function enter(){
- state=await api('state');sunday=state.sunday;view='home';
+ state=await api('state');sunday=state.sunday;view=allowedView(requestedView)?requestedView:'home';
  studentFilter={};penaltyFilter={};attendanceFilter={};
  if($('signin'))$('signin').hidden=true;
  $('ieum-message').hidden=true;$('shell').hidden=false;draw();
