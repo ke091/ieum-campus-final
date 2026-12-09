@@ -63,7 +63,7 @@
   const menu = document.createElement('dialog');
   menu.id = 'ieumWebMenu';
   menu.setAttribute('aria-labelledby', 'ieumWebMenuTitle');
-  menu.innerHTML = `<header class="ieum-web-menu-head"><h2 id="ieumWebMenuTitle">이음 메뉴</h2>
+  menu.innerHTML = `<header class="ieum-web-menu-head"><h2 id="ieumWebMenuTitle">전체 메뉴</h2>
     <button type="button" class="icon-btn" aria-label="메뉴 닫기" data-web-menu-close>×</button></header>`;
   document.body.append(menu);
 
@@ -131,7 +131,9 @@
     document.querySelectorAll('[aria-controls="ieumWebMenu"][aria-expanded="true"]').forEach(button => button.setAttribute('aria-expanded','false'));
   });
   menu.addEventListener('click', event => {
-    if (event.target === menu || event.target.closest('[data-web-menu-close], #campusNav button')) menu.close();
+    const {left,right,top,bottom}=menu.getBoundingClientRect();
+    const backdrop=event.target===menu && (event.clientX<left || event.clientX>right || event.clientY<top || event.clientY>bottom);
+    if (backdrop || event.target.closest('[data-web-menu-close], #campusNav button')) menu.close();
   });
 
   const changes = new MutationObserver(syncDock);
