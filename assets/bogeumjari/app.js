@@ -542,7 +542,6 @@ $('login-form')?.addEventListener('submit',async event=>{
 });
 if(integrated){
  $('dorm-logout').hidden=true;
- $('ieum-message').hidden=false;
 }
 enter().catch(error=>{
  if(integrated)signInScreen(error.message);

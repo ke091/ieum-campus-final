@@ -134,7 +134,7 @@
   positionNavigation();
   syncDock();
 
-  const navigation = '#campusNav button, [data-campus-tab], [data-campus-event], [data-campus-notice], [data-event-proposal], [data-school-section], [data-announcement-room], [data-linked-announcement]';
+  const navigation = '#campusNav button, [data-campus-tab], [data-campus-event], [data-campus-notice], [data-event-proposal], [data-suggestion-view], [data-school-section], [data-announcement-room], [data-linked-announcement]';
   document.addEventListener('click', event => {
     if (event.target.closest('[data-ieum-home-link]') || (compact.matches && event.target.closest(navigation))) {
       window.scrollTo({ top: 0, behavior: 'instant' });
