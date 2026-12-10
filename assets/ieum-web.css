@@ -332,9 +332,10 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .ieum-calendar-day.is-adjusted::after { background: #248476; }
 .ieum-calendar-source.is-adjusted { background: #e0f5ee; color: #175d50; margin-inline: 4px; }
 .ieum-schedule-edit { margin-inline-start: 4px; min-height: 40px; padding-inline: 8px; }
-.ieum-song-content { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.ieum-song-content { display: grid; justify-items: start; gap: 8px; margin: 0 0 8px; }
 .ieum-song-content strong, .ieum-song-content .ieum-song-artist { display: block; }
 .ieum-song-cover { flex: none; width: 76px; height: 76px; object-fit: cover; border-radius: 10px; background: var(--ieum-tint); }
+#pinnedSong .ieum-song-cover { width: min(100%, 136px); height: auto; aspect-ratio: 1; }
 
 #ieumWebMenu .ieum-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 #ieumWebMenu .ieum-menu-group {
@@ -474,7 +475,35 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .home-feed .campus-tile { padding: 11px 0; border: 0; border-top: 1px solid var(--ieum-line); border-radius: 0; }
 .home-feed .campus-tile:hover { background: var(--ieum-bg); }
 .home-feed .campus-tile span { display: block; }
-.home-event-link { margin-top: 12px; }
+.home-feed .ieum-home-event {
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 12px;
+  text-align: start;
+}
+.home-feed .ieum-home-event-poster {
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 62px;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--ieum-tint);
+  color: var(--ieum-accent);
+}
+.ieum-home-event-poster img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ieum-home-event-copy { min-width: 0; overflow-wrap: anywhere; }
+.ieum-home-event-copy small { display: block; margin-block: 2px; color: var(--ieum-muted); }
+.home-feed .ieum-home-event-copy > span {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  color: var(--ieum-muted);
+  font-size: .8125rem;
+}
+.ieum-home-event > svg { height: 15px; width: 15px; color: var(--ieum-accent); }
 .ieum-home-page :is(.ieum-program-directory, .home-external, .ieum-participation) { margin-block: 22px; }
 .ieum-home-page .ieum-program-directory { padding-bottom: 12px; }
 .ieum-home-page .ieum-participation { padding: 22px; }
