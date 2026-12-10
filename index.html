@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6oeYBYrO7cygML0nVnA04h6h+q8OLYGsq3sSF3ceP1M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-647wGEQfiy2J0HtIjx2WCwfScQi7KHKl39M0C7AmqmY='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -549,7 +549,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=suggestions-1">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=campus-home-2">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -744,6 +744,10 @@ html{scrollbar-gutter:stable}
       </div>
     </div>
     <div id="scheduleCalendar" class="ieum-calendar" role="img" aria-label="학사일정 달력"></div>
+    <div class="ieum-schedule-tools">
+      <span class="ieum-calendar-source is-adjusted"><span aria-hidden="true">●</span> 이음 수정 일정</span>
+      <button type="button" class="btn secondary hidden" id="scheduleAdd" data-schedule-add>일정 추가</button>
+    </div>
     <ul id="scheduleEvents" class="ieum-event-list"></ul>
     <p class="campus-status small" id="scheduleStatus" role="status"></p>
     <div class="campus-field-row">
@@ -751,6 +755,24 @@ html{scrollbar-gutter:stable}
       <a class="meal-source small" href="https://open.neis.go.kr/portal/data/service/selectServicePage.do?infId=OPEN17220190722175038389180&amp;infSeq=2" target="_blank" rel="noopener noreferrer">출처 · 나이스 학사일정</a>
     </div>
   </div>
+</dialog>
+<dialog id="scheduleEditDialog" class="modal" aria-labelledby="scheduleEditTitle">
+  <form id="scheduleEditForm">
+    <div class="modal-head"><h2 id="scheduleEditTitle">학사일정 수정</h2>
+      <button type="button" class="icon-btn" data-close="scheduleEditDialog" aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="modal-body stack">
+      <label class="field">일정 이름<input name="name" maxlength="260" required></label>
+      <div class="ieum-event-times">
+        <label class="field">시작 날짜<input name="date" type="date" min="2000-01-01" max="2099-12-31" required></label>
+        <label class="field">종료 날짜<input name="endDate" type="date" min="2000-01-01" max="2099-12-31"></label>
+      </div>
+      <p class="form-error" id="scheduleEditStatus" role="alert"></p>
+    </div>
+    <div class="modal-footer">
+      <button formnovalidate type="submit" class="btn secondary hidden" name="action" value="restore" id="scheduleRestore">원본으로 복원</button>
+      <button type="submit" class="btn primary" name="action" value="save">저장</button>
+    </div>
+  </form>
 </dialog>
 <dialog id="timetableDialog" class="modal" aria-labelledby="timetableTitle">
   <div class="modal-head">
@@ -1565,6 +1587,8 @@ const campusLabels = { notices: '교내 소식', board: '학생 자유 소통', 
 const campusStatuses = { received: '접수', reviewing: '검토 중', answered: '답변 완료' };
 let mealRequest = 0;
 let scheduleRequest = 0;
+let shownSchedule = [];
+let scheduleEdit = null;
 const councilRoleLabels = { president:'학생회장', vice_1:'1학년 부회장', vice_2:'2학년 부회장',
   teacher_1:'담당교사 1', teacher_2:'담당교사 2', head:'부장', member:'부원', vice:'기존 부회장', teacher:'기존 담당교사' };
 const isTeacherSlot = role => role === 'teacher_1' || role === 'teacher_2';
@@ -1575,6 +1599,19 @@ const councilAccount = () => service.user?.kind === 'council';
 const teacherAccount = () => service.user?.kind === 'teacher';
 const canOpenDocumentRoom = () => councilAccount() && !['teacher', 'teacher_1', 'teacher_2'].includes(service.user.roleId);
 const ieumDocumentOrigin = 'https://studoc-cnm-student-council.kimm2112.chatgpt.site';
+window.addEventListener('message',async event=>{
+  if(event.origin!==ieumDocumentOrigin||event.data?.type!=='ieum-document-request'||
+      !/^[a-f0-9-]{36}$/.test(event.data.id||''))return;
+  const frame=document.querySelector('.ieum-docs-frame');
+  if(campus.page!=='documents'||!frame||event.source!==frame.contentWindow||!canOpenDocumentRoom())return;
+  const token=service.token;
+  const grant={type:'ieum-document-grant',id:event.data.id};
+  try{
+    const {code}=await post('/campus/document-room/session',{});
+    grant.code=code;
+  }catch(error){grant.error=error.message;}
+  if(frame.isConnected&&service.token===token)frame.contentWindow.postMessage(grant,ieumDocumentOrigin);
+});
 const personalAccount = () => service.user?.kind === 'personal';
 const studentLikeAccount = () => Boolean(ownStudent || teacherAccount());
 const campusParticipant = () => studentLikeAccount() || councilAccount();
@@ -1958,23 +1995,11 @@ async function showCampus(page, message = '', target, fromBack = false) {
   if (page === 'messages') { showDmPage(request); return; }
   if (page === 'manage') { showCampusManagement(request); return; }
   if (page === 'documents') {
-    const connection = new URLSearchParams(window.location.hash.slice(1));
-    const session = campusNavigationId();
-    const source = new URL(ieumDocumentOrigin);
-    const frameParams = new URLSearchParams({ieum:session});
-    if (connection.has('studoc')) {
-      const code = connection.get('studoc');
-      if (connection.get('ieum')===session && /^[a-f0-9]{48}$/.test(code)) frameParams.set('code',code);
-      const destination = new URL(window.location.href);
-      destination.hash = '';
-      history.replaceState(history.state,'',destination);
-    }
-    source.hash=frameParams.toString();
     $('campusContent').innerHTML = `<section class="ieum-docs-launch" data-ieum-theme="document" aria-labelledby="ieumDocsHeading">
       <header class="ieum-program-heading"><span class="ieum-program-glyph" aria-hidden="true">${icon('folder')}</span>
         <div><h1 id="ieumDocsHeading">글마루</h1><p>충남반도체마이스터고 학생회 문서실</p></div></header>
-      <iframe class="ieum-docs-frame" title="글마루 학생회 문서실" src="${esc(source.href)}" referrerpolicy="no-referrer"
-        sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals allow-top-navigation-by-user-activation"></iframe>
+      <iframe class="ieum-docs-frame" title="글마루 학생회 문서실" src="${ieumDocumentOrigin}/#ieum" referrerpolicy="no-referrer"
+        sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
     </section>`;
     return;
   }
@@ -1989,7 +2014,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   if (page === 'home') {
     $('campusContent').innerHTML = workspaceHome();
     renderCampusIdentity();
-    if(!personal)loadWorkspaceHome();
+    if(!personal){loadWorkspaceHome();loadSchoolAlbum(request);}
     if (fromDiscipline) bareun.focus();
     return;
   }
@@ -2197,8 +2222,10 @@ function renderCalendar(month, events, prefix = 'schedule', holidays = []) {
     const vacation=matches.find(event=>event.vacation);
     const calendarEvent=matches.some(event=>event.source==='student-council'||/캠프|camp\b|행사|축제|체육대회|체험학습|설명회|발표회|콘서트/i.test(event.name));
     const weekdayHoliday=day>0&&day<6&&redDays.has(date);
-    const tint=vacation?' is-vacation':weekdayHoliday?' is-weekday-holiday':calendarEvent?' is-calendar-event':day===0?' is-holiday':day===6?' is-saturday':'';
-    return `<span class="ieum-calendar-day${matches.length ? ' has-event' : ''}${date === today ? ' is-today' : ''}${tint}" data-date="${date}"${vacation ? ` title="${esc(vacation.name)}" aria-label="${number}월 ${index + 1}일 ${esc(vacation.name)}"` : ''}>${index + 1}</span>`;
+    const adjusted=matches.filter(event=>event.changed);
+    const tint=adjusted.length?' is-adjusted':vacation?' is-vacation':weekdayHoliday?' is-weekday-holiday':calendarEvent?' is-calendar-event':day===0?' is-holiday':day===6?' is-saturday':'';
+    const label=adjusted.length ? adjusted.map(event=>event.name).join(', ') : vacation?.name;
+    return `<span class="ieum-calendar-day${matches.length ? ' has-event' : ''}${date === today ? ' is-today' : ''}${tint}" data-date="${date}"${label ? ` title="${esc(label)}" aria-label="${number}월 ${index + 1}일 ${esc(label)}"` : ''}>${index + 1}</span>`;
   }).join('');
   $(prefix + 'Calendar').innerHTML = weekday + blanks + cells;
   $(prefix + 'Calendar').setAttribute('aria-label', `${year}년 ${number}월 달력`);
@@ -2206,10 +2233,13 @@ function renderCalendar(month, events, prefix = 'schedule', holidays = []) {
     const [,month,day]=date.split('-').map(Number);
     return `<time datetime="${esc(date)}">${month}월 ${day}일</time>`;
   };
-  $(prefix + 'Events').innerHTML = events.map(event => `<li${event.vacation ? ' class="ieum-calendar-vacation"' : ''}>
+  $(prefix + 'Events').innerHTML = events.map((event,index) => `<li${event.vacation ? ' class="ieum-calendar-vacation"' : ''}>
     <span class="ieum-calendar-date">${calendarDate(event.date)}${event.endDate ? ' ~ '+calendarDate(event.endDate) : ''}</span> · ${event.source==='student-council'
       ? `<button type="button" class="text-btn ieum-calendar-event-link" data-campus-event="${Number(event.eventId)}">${esc(event.name)}</button> <span class="ieum-calendar-source is-council">학생회 행사</span>`
-      : esc(event.name)+(event.source==='school' ? ' <span class="ieum-calendar-source">누리집</span>' : '')}</li>`).join('');
+      : esc(event.name)+(event.source==='school' ? ' <span class="ieum-calendar-source">누리집</span>' : '')}
+    ${event.changed ? '<span class="ieum-calendar-source is-adjusted">이음 수정</span>' : ''}
+    ${prefix==='schedule' && canPublish() && event.editKey ? `<button class="text-btn ieum-schedule-edit" type="button"
+      data-schedule-edit="${index}" aria-label="${esc(event.name)} 수정">수정</button>` : ''}</li>`).join('');
 }
 
 function scheduleStatusText(data) {
@@ -2229,10 +2259,12 @@ async function loadSchedule() {
     return;
   }
   renderCalendar(month, []);
+  shownSchedule = [];
   $('scheduleStatus').textContent = '나이스 학사일정 확인 중…';
   try {
     const data = await api('/campus/schedule?month=' + encodeURIComponent(month), { signal: AbortSignal.timeout(16000) });
     if (request !== scheduleRequest) return;
+    shownSchedule = data.events;
     renderCalendar(month, data.events,'schedule',data.holidays);
     $('scheduleStatus').textContent = scheduleStatusText(data);
   } catch (error) {
@@ -2243,9 +2275,48 @@ async function loadSchedule() {
 function openSchedule() {
   if (!service.user) return;
   $('scheduleMonth').value = schoolDate().slice(0, 7);
+  $('scheduleAdd').classList.toggle('hidden',!canPublish());
   showDialog('scheduleDialog');
   loadSchedule();
 }
+
+function openScheduleEdit(item) {
+  if(!canPublish())return;
+  scheduleEdit = item ?? null;
+  const form = $('scheduleEditForm');
+  form.reset();
+  form.elements.name.value=item?.name||'';
+  const month=$('scheduleMonth').value;
+  form.elements.date.value=item?.date||(schoolDate().startsWith(month)?schoolDate():month+'-01');
+  form.elements.endDate.value=item?.endDate||'';
+  $('scheduleEditTitle').textContent=item?'학사일정 수정':'학사일정 추가';
+  $('scheduleRestore').classList.toggle('hidden',!item?.changed);
+  $('scheduleRestore').textContent=item?.editKey?.startsWith('custom:')?'일정 삭제':'원본으로 복원';
+  $('scheduleEditStatus').textContent='';
+  showDialog('scheduleEditDialog');
+}
+
+async function saveScheduleEdit(event) {
+  event.preventDefault();
+  if(!canPublish())return;
+  const form=event.currentTarget, submitter=event.submitter;
+  const {name,date,endDate}=Object.fromEntries(new FormData(form));
+  const action=submitter?.value||'save', item=scheduleEdit;
+  if(action==='restore'&&!confirm($('scheduleRestore').textContent+'할까요?'))return;
+  const buttons=[...form.querySelectorAll('[type=submit]')];
+  buttons.forEach(button=>button.disabled=true);
+  $('scheduleEditStatus').textContent='';
+  try{
+    await post('/campus/schedule/adjustments',{action,key:item?.editKey||'',version:item?.version||0,
+      originalDate:item?.date,originalEndDate:item?.endDate||item?.date,name,date,endDate});
+    closeDialog('scheduleEditDialog');
+    if(action==='save')$('scheduleMonth').value=date.slice(0,7);
+    await loadSchedule();
+    if(campus.page==='home'&&!$('pinnedCalendar').closest('.hidden'))loadPinnedCalendar(workspace.month||schoolDate().slice(0,7),true);
+  }catch(error){$('scheduleEditStatus').textContent=error.message;}
+  finally{buttons.forEach(button=>button.disabled=false);}
+}
+$('scheduleEditForm').addEventListener('submit',saveScheduleEdit);
 
 function updateDepartment(select) {
   const field = select.form.querySelector('[data-department-field]');
@@ -2499,6 +2570,12 @@ function initCampus() {
     }
   });
   document.addEventListener('click', event => {
+    const calendarEdit=event.target.closest('[data-schedule-edit],[data-schedule-add]');
+    if(calendarEdit){
+      const index=calendarEdit.dataset.scheduleEdit;
+      if(index===undefined||shownSchedule[Number(index)])openScheduleEdit(shownSchedule[Number(index)]);
+      return;
+    }
     const albumButton = event.target.closest('[data-album-scroll]');
     if (albumButton) {
       const photos = $('ieumAlbumPhotos');
@@ -2920,7 +2997,6 @@ function workspacePrograms() {
     ['길벗', '금요일 통학버스', 'bus', '', canUseBus() && 'data-campus-tab="bus"'],
     ['보금자리', '기숙사 관리', 'home', 'lavender', canOpenDorm() && 'data-ieum-dorm'],
     ['글마루', '문서 작성과 보관', 'folder', 'document', canOpenDocumentRoom() && 'data-campus-tab="documents"'],
-    ['문자', '교내 메시지', 'message', '', canUseMessages() && 'data-campus-tab="messages"'],
   ];
   const links = programs.filter(program => program[4]).map(([name, description, glyph, theme, action]) => `
     <li><button type="button" class="ieum-program" ${theme ? `data-ieum-theme="${theme}"` : ''} ${action}>
@@ -2972,6 +3048,7 @@ function workspaceHome() {
     <ul class="home-link-list">
       ${homeLink('users','자유 소통','글과 댓글로 학교생활 이야기 나누기','data-campus-tab="board"')}
       ${homeLink('message','채팅방','주제별 대화에 참여하기','data-campus-tab="chat"')}
+      ${canUseMessages() ? homeLink('message','문자','개인 메시지와 단체 대화방','data-campus-tab="messages"') : ''}
       ${homeLink('folder','건의함','학생회에 건의하고 답변 확인하기','data-campus-tab="suggestions"')}
     </ul>
     <div class="home-prompt"><p>${weekPrompt()}</p><button type="button" class="text-btn" data-ieum-prompt="question">자유 소통에 한마디 남기기 ${icon('arrow')}</button></div>
@@ -2979,7 +3056,8 @@ function workspaceHome() {
   const bulletin = `<div class="home-columns home-bulletin">
     <section class="home-block"><header><h2>교내 소식</h2><div class="ieum-section-actions">
       ${canPublish()?editorButton('notices','소식 올리기'):''}<button type="button" class="text-btn" data-campus-tab="notices">전체 보기</button></div></header>
-    <div id="workspaceNews" class="campus-items home-feed" aria-live="polite"><p class="small muted">불러오는 중…</p></div></section>
+    <div id="workspaceNews" class="campus-items home-feed" aria-live="polite"><p class="small muted">불러오는 중…</p></div>
+    ${schoolAlbumCard(true)}</section>
     <section class="home-block"><h2>학생회 행사</h2>
     <button type="button" class="btn secondary home-event-link" data-campus-tab="events">행사 안내판 바로가기 ${icon('arrow')}</button></section></div>`;
   return masthead+`<div class="home-columns">${guide}${communication}</div>`+bulletin+workspacePrograms()+participationCards()+shortcuts;
@@ -2996,9 +3074,9 @@ function youtubeTrackUrl(value) {
   return '';
 }
 
-function schoolAlbumCard() {
-  return `<section class="ieum-desk-section ieum-album"><header class="ieum-album-heading">
-    <h2>학교 앨범</h2><div class="ieum-album-controls">
+function schoolAlbumCard(onHome = false) {
+  return `<section class="ieum-album ${onHome ? 'ieum-home-album' : 'ieum-desk-section'}"><header class="ieum-album-heading">
+    ${onHome ? '<h3>학교 앨범</h3>' : '<h2>학교 앨범</h2>'}<div class="ieum-album-controls">
       <button class="icon-btn" type="button" data-album-scroll="-1" aria-label="앞 사진" aria-controls="ieumAlbumPhotos"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
       <button class="icon-btn" type="button" data-album-scroll="1" aria-label="다음 사진" aria-controls="ieumAlbumPhotos"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button>
     </div></header>
@@ -3081,8 +3159,10 @@ async function loadPinnedSong(request) {
     if (request !== campus.request) return;
     workspace.song = song;
     const youtube = song && (youtubeTrackUrl(song.url) || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist));
-    panel.innerHTML = header + (song ? `<strong>${esc(song.title)}</strong><span class="ieum-song-artist">${esc(song.artist)}</span>
-      <p>${esc(song.note)}</p><a class="btn secondary" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">유튜브에서 듣기 ↗</a>`
+    panel.innerHTML = header + (song ? `<div class="ieum-song-content">
+      ${song.artwork ? `<img class="ieum-song-cover" src="${esc(song.artwork)}" alt="" width="76" height="76">` : ''}
+      <div><strong>${esc(song.title)}</strong><span class="ieum-song-artist">${esc(song.artist)}</span><p>${esc(song.note)}</p></div></div>
+      <a class="btn secondary" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">유튜브에서 듣기 ↗</a>`
       : '<p>이번 주 추천곡을 기다리고 있어요.</p>') + `<div class="ieum-item-actions">
       <button type="button" class="text-btn" data-ieum-prompt="song">노래 추천하기</button>
       ${canPublish() ? editorButton('song','추천곡 편집')+ (song ? moderationButton('song') : '') : ''}</div>`;
@@ -3181,6 +3261,27 @@ function eventTimeInput(value) {
   return Number.isFinite(time) ? new Date(time+9*3600000).toISOString().slice(0,16) : '';
 }
 
+async function songArtwork(file) {
+  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>10*1024*1024)
+    throw Error('10MB 이하의 JPG, PNG 또는 WebP 이미지를 선택하세요.');
+  const image=await createImageBitmap(file);
+  try{
+    const scale=Math.min(1,420/Math.max(image.width,image.height));
+    const canvas=document.createElement('canvas');
+    canvas.width=Math.max(1,Math.round(image.width*scale));
+    canvas.height=Math.max(1,Math.round(image.height*scale));
+    const context=canvas.getContext('2d',{alpha:false});
+    context.fillStyle='#fff';
+    context.fillRect(0,0,canvas.width,canvas.height);
+    context.drawImage(image,0,0,canvas.width,canvas.height);
+    for(const quality of [0.84,0.62,0.42]){
+      const result=canvas.toDataURL('image/jpeg',quality);
+      if(result.length<=110000)return result;
+    }
+    throw Error('이미지를 줄여 다시 선택하세요.');
+  }finally{image.close();}
+}
+
 function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
   if (!campusParticipant() || (!['board','reply'].includes(kind) && !canPublish())) return;
   const item = kind === 'song' ? workspace.song : kind === 'reply' ?
@@ -3212,6 +3313,9 @@ function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
   } else if (kind === 'song') {
     fields = textField('곡명','title',item?.title,100) + textField('가수','artist',item?.artist,100) +
       bodyField('추천 이유','note',item?.note,400) + textField('유튜브 영상 링크 · 선택','url',youtubeTrackUrl(item?.url),500,'url',false);
+    fields += `<label class="field">추천곡 이미지 · 선택<input type="file" name="songImage" accept="image/jpeg,image/png,image/webp"></label>
+      <img id="songImagePreview" class="ieum-song-cover ${item?.artwork ? '' : 'hidden'}" ${item?.artwork ? 'src="'+esc(item.artwork)+'"' : ''} alt="추천곡 이미지 미리보기">
+      ${item?.artwork ? '<label class="campus-field-row"><input type="checkbox" name="removeArtwork"> 기존 이미지 삭제</label>' : ''}`;
   } else if (kind === 'reply') {
     fields = bodyField('댓글','content',item?.content,600);
   } else {
@@ -3220,6 +3324,20 @@ function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
   }
   if (kind === 'notices') fields += announcementChatField(item?.chatRoom);
   $('ieumEditFields').innerHTML = fields;
+  if(kind==='song')form.elements.songImage.addEventListener('change',async event=>{
+    const input=event.currentTarget, file=input.files[0];
+    const preview=$('songImagePreview');
+    $('ieumEditStatus').textContent='';
+    try{
+      const source=file?await songArtwork(file):item?.artwork||'';
+      if(!input.isConnected||file!==input.files[0])return;
+      if(source)preview.src=source;
+      else preview.removeAttribute('src');
+      preview.classList.toggle('hidden',!source);
+    }catch(error){
+      if(input.isConnected&&file===input.files[0])$('ieumEditStatus').textContent=error.message;
+    }
+  });
   showDialog('ieumEditDialog');
 }
 
@@ -3273,6 +3391,12 @@ async function saveWorkspaceEditor(event) {
   const button = event.submitter;
   button.disabled = true;
   try {
+    if (kind === 'song') {
+      delete payload.songImage;
+      delete payload.removeArtwork;
+      if(values.songImage?.name)payload.artwork=await songArtwork(values.songImage);
+      else if(values.removeArtwork==='on')payload.artwork='';
+    }
     if (kind === 'events') {
       const result = await fetch(API_ROOT + route,{method:'POST',credentials:'omit',headers:{Authorization:'Bearer ' + service.token},body:data});
       if (!result.ok) throw Error((await result.json()).error || '행사를 저장하지 못했습니다.');

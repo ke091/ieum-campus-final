@@ -322,6 +322,19 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   color: var(--ieum-accent);
 }
 .ieum-album-image img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.ieum-home-album { margin-top: 16px; padding-top: 11px; border-top: 1px solid var(--ieum-line); }
+.ieum-home-album .ieum-album-heading h3 { font-size: .95rem; }
+.ieum-home-album .ieum-album-photos li { flex-basis: 124px; }
+.ieum-home-album .ieum-album-image { height: 80px; }
+.ieum-home-album .ieum-album-photos strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
+.ieum-schedule-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
+.ieum-calendar-day.is-adjusted { background: #d5f4eb; color: #146351; }
+.ieum-calendar-day.is-adjusted::after { background: #248476; }
+.ieum-calendar-source.is-adjusted { background: #e0f5ee; color: #175d50; margin-inline: 4px; }
+.ieum-schedule-edit { margin-inline-start: 4px; min-height: 40px; padding-inline: 8px; }
+.ieum-song-content { display: flex; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.ieum-song-content strong, .ieum-song-content .ieum-song-artist { display: block; }
+.ieum-song-cover { flex: none; width: 76px; height: 76px; object-fit: cover; border-radius: 10px; background: var(--ieum-tint); }
 
 #ieumWebMenu .ieum-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 #ieumWebMenu .ieum-menu-group {
