@@ -9,13 +9,17 @@
   --ieum-bg: #f1f4f8;
   --ieum-paper: #fff;
   --ieum-line: #d7e0eb;
-  --ieum-control-line: #a8bbcf;
+  --ieum-control-line: #7186a2;
   --ieum-focus: #206cb5;
   --ieum-danger: #a4384a;
-  --ieum-radius: 14px;
+  --ieum-radius: 12px;
   --ieum-control-radius: 8px;
   --ieum-heading: clamp(1.75rem, 2.5vw, 2.375rem);
-  --ieum-section-heading: 1.125rem;
+  --ieum-section-heading: 1.25rem;
+  --ieum-bus-accent: #745100;
+  --ieum-bus-wash: #fff5d9;
+  --ieum-document-accent: #573690;
+  --ieum-document-wash: #f2edfb;
   --ieum-program-ink: var(--ieum-navy);
   --ieum-program-accent: var(--ieum-accent);
   --ieum-program-tint: var(--ieum-tint);
@@ -25,18 +29,34 @@
 
 [data-ieum-theme="green"] {
   --ieum-program-ink: #174738;
-  --ieum-program-accent: #206650;
-  --ieum-program-tint: #e3f1eb;
+  --ieum-program-accent: #106451;
+  --ieum-program-tint: #e8f5ef;
   --ieum-program-wash: #f0f6f3;
   --ieum-program-line: #d1e1d9;
 }
 
 [data-ieum-theme="lavender"] {
   --ieum-program-ink: #382850;
-  --ieum-program-accent: #65468f;
-  --ieum-program-tint: #efe7fa;
+  --ieum-program-accent: #453493;
+  --ieum-program-tint: #efedfc;
   --ieum-program-wash: #f7f4fb;
   --ieum-program-line: #e2d7ef;
+}
+
+#ieumBusProgram,
+:is(.ieum-nav button, .ieum-program)[data-campus-tab="bus"] {
+  --ieum-program-ink: var(--ieum-bus-accent);
+  --ieum-program-accent: var(--ieum-bus-accent);
+  --ieum-program-tint: var(--ieum-bus-wash);
+  --ieum-program-wash: var(--ieum-bus-wash);
+}
+
+:is(.ieum-nav button, .ieum-program)[data-ieum-theme="document"],
+[data-program="documents"] {
+  --ieum-program-ink: var(--ieum-document-accent);
+  --ieum-program-accent: var(--ieum-document-accent);
+  --ieum-program-tint: var(--ieum-document-wash);
+  --ieum-program-wash: var(--ieum-document-wash);
 }
 
 ::selection { background: #c8def5; color: var(--ieum-navy); }

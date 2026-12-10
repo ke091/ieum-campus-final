@@ -65,6 +65,7 @@
   menu.setAttribute('aria-labelledby', 'ieumWebMenuTitle');
   menu.innerHTML = `<header class="ieum-web-menu-head"><h2 id="ieumWebMenuTitle">전체 메뉴</h2>
     <button type="button" class="icon-btn" aria-label="메뉴 닫기" data-web-menu-close>×</button></header>`;
+  menu.append(rail);
   document.body.append(menu);
 
   const messages = dock.querySelector('[data-campus-tab=messages]');
@@ -93,17 +94,7 @@
     else messages.removeAttribute('aria-label');
   }
 
-  function positionRail() {
-    if (compact.matches || workspace.classList.contains('ieum-home-page')) {
-      menu.append(rail);
-    } else {
-      if (menu.open) menu.close();
-      workspace.prepend(rail);
-    }
-  }
-
   function positionNavigation() {
-    positionRail();
     if (compact.matches) main.append(extras);
     else workspace.insertBefore(extras,dock);
     if (campusParticipant() || personalAccount()) showCampusExtras(campus.request);
@@ -139,19 +130,14 @@
   const changes = new MutationObserver(syncDock);
   changes.observe(sourceNav, { subtree: true, childList: true, characterData: true,
     attributes: true, attributeFilter: ['aria-current', 'aria-label', 'class'] });
-  let homeLayout = workspace.classList.contains('ieum-home-page');
-  new MutationObserver(() => {
-    const nextHomeLayout = workspace.classList.contains('ieum-home-page');
-    if (nextHomeLayout === homeLayout) return;
-    homeLayout = nextHomeLayout;
-    positionRail();
-  }).observe(workspace,{attributes:true,attributeFilter:['class']});
   compact.addEventListener('change', positionNavigation);
   positionNavigation();
   syncDock();
 
   const navigation = '#campusNav button, [data-campus-tab], [data-campus-event], [data-campus-notice], [data-event-proposal], [data-school-section], [data-announcement-room], [data-linked-announcement]';
   document.addEventListener('click', event => {
-    if (compact.matches && event.target.closest(navigation)) window.scrollTo({ top: 0, behavior: 'instant' });
+    if (event.target.closest('[data-ieum-home-link]') || (compact.matches && event.target.closest(navigation))) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
   });
 })();

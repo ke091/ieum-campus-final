@@ -5,17 +5,20 @@
   --bus-line: var(--ieum-line);
   --bus-paper: var(--ieum-paper);
   --bus-track: var(--ieum-tint);
-  --bus-accent: var(--ieum-accent);
+  --bus-accent: var(--ieum-program-accent);
   --bus-bg: var(--ieum-bg);
   --green: var(--bus-accent);
-  --green-dark: var(--ieum-accent-dark);
-  --mint: var(--ieum-tint);
+  --green-dark: #563b00;
+  --mint: var(--ieum-program-tint);
   --line: var(--bus-line);
   max-width: 1080px;
   min-width: 0;
   margin: 0 auto;
   color: var(--bus-ink);
 }
+
+/* The program landmark receives focus on entry. Its controls keep their focus rings. */
+#ieumBusProgram:focus { outline: none; }
 
 .bus-program-nav { display: flex; margin-bottom: 12px; }
 .bus-workspace { display: grid; gap: 16px; min-width: 0; }
@@ -36,7 +39,7 @@
 .bus-operating-day { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; min-width: 0; }
 .bus-week-label {
   flex: none; padding: 5px 10px; border-radius: 999px;
-  background: #dceafe; color: #194d98; font-size: 13px; font-weight: 750; white-space: nowrap;
+  background: var(--ieum-program-tint); color: var(--bus-accent); font-size: 13px; font-weight: 750; white-space: nowrap;
 }
 .bus-toolbar label,
 .bus-adjust label { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; font-size: 14px; font-weight: 650; }

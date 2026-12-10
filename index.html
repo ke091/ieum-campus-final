@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-R9KulXlZMGHdjBEfcJ2yjwCJQDYOcfN8t93uLdxTjBE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-kUwVMXltIWqJCKlFdruUJgCSu0qhCPxUd1ERBI0X3bc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; frame-src 'self' blob:; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -551,9 +551,9 @@ html{scrollbar-gutter:stable}
 .ieum-first-setup .ieum-reveal-password{display:flex;align-items:center;gap:6px;width:max-content;max-width:100%;min-height:28px;font-size:13px;color:var(--ink);cursor:pointer}
 .ieum-first-setup .ieum-reveal-password input{width:auto;min-width:0;min-height:0;margin:0;accent-color:#195cb4}
 </style>
-<link rel="stylesheet" href="./assets/ieum-design.css">
-<link rel="stylesheet" href="./assets/ieum-bus.css?v=design-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=home-4">
+<link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
+<link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=workspace-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -595,7 +595,7 @@ html{scrollbar-gutter:stable}
  <div class="profile"><div class="avatar" id="profileAvatar">바</div><div class="grow"><div class="profile-name" id="profileName">시작하기</div><div class="profile-role" id="profileRole">학생 생활지도</div></div><button class="icon-btn" data-action="logout" aria-label="로그아웃" title="로그아웃"><svg><use href="#i-logout"/></svg></button></div></div>
 </aside>
 <div class="shell" id="appShell" data-ieum-theme="green">
- <header class="topbar"><div class="flex gap"><button class="icon-btn mobile-menu" data-action="menu" aria-label="메뉴 열기" aria-expanded="false" id="menuButton"><svg><use href="#i-menu"/></svg></button><div class="school-identity"><img class="school-logo" data-school-logo width="38" height="38" alt="학교 로고"><span>충남반도체마이스터고등학교</span></div></div><div class="flex ieum-bareun-actions"><button type="button" class="icon-btn ieum-back hidden" id="ieumBareunBack" data-campus-back aria-label="뒤로 가기" title="뒤로 가기">←</button><div class="top-date"><svg><use href="#i-calendar"/></svg><span id="todayLabel"></span></div><span class="save-state" id="saveState" role="status">이 기기에 저장됨</span></div></header>
+ <header class="topbar"><div class="flex gap"><button class="icon-btn mobile-menu" data-action="menu" aria-label="메뉴 열기" aria-expanded="false" id="menuButton"><svg><use href="#i-menu"/></svg></button><button type="button" class="school-identity ieum-home-brand" data-ieum-home-link data-ieum-staff-home="open" aria-label="충남반도체마이스터고등학교 · 이음 홈"><img class="school-logo" data-school-logo width="38" height="38" alt=""><span>충남반도체마이스터고등학교</span></button></div><div class="flex ieum-bareun-actions"><button type="button" class="icon-btn ieum-back hidden" id="ieumBareunBack" data-campus-back aria-label="뒤로 가기" title="뒤로 가기">←</button><div class="top-date"><svg><use href="#i-calendar"/></svg><span id="todayLabel"></span></div><span class="save-state" id="saveState" role="status">이 기기에 저장됨</span></div></header>
  <main class="main" id="main" tabindex="-1">
 
   <div class="notice hidden" id="storageNotice" role="alert"></div>
@@ -614,7 +614,14 @@ html{scrollbar-gutter:stable}
   <footer class="footer"><span>바른 © <span id="footerYear"></span></span><span id="footerCount">학생 0명 / 기록 0건</span></footer>
  </main>
 </div>
-<section id="studentPortal" class="student-portal hidden" aria-label="이음 학생 소통방"><header class="own-topbar"><div class="school-identity"><img class="school-logo" data-school-logo width="38" height="38" alt="학교 로고"><span>충남반도체마이스터고등학교</span></div><div class="flex gap"><button type="button" class="icon-btn ieum-back hidden" data-campus-back aria-label="뒤로 가기" title="뒤로 가기"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><span class="own-brand ieum-wordmark" id="ownBrand">이음</span><button type="button" class="btn secondary ieum-desktop-home-menu" data-web-menu-toggle aria-controls="ieumWebMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>전체 메뉴</button><button class="icon-btn" data-action="student-logout" aria-label="로그아웃"><svg><use href="#i-logout"/></svg></button></div></header><main class="own-main" id="ieumStudentMain" tabindex="-1">
+<section id="studentPortal" class="student-portal hidden" aria-label="이음 학생 소통방">
+ <header class="own-topbar">
+  <div class="ieum-topbar-inner">
+   <button type="button" class="school-identity ieum-home-brand" data-ieum-home-link data-campus-tab="home" aria-label="충남반도체마이스터고등학교 · 이음 홈"><img class="school-logo" data-school-logo width="38" height="38" alt=""><span>충남반도체마이스터고등학교</span></button>
+   <div class="flex gap ieum-topbar-actions"><button type="button" class="icon-btn ieum-back hidden" data-campus-back aria-label="뒤로 가기" title="뒤로 가기"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><span class="own-brand ieum-wordmark" id="ownBrand">이음</span><button type="button" class="btn secondary ieum-desktop-home-menu" data-web-menu-toggle aria-controls="ieumWebMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>전체 메뉴</button><button class="icon-btn" data-action="student-logout" aria-label="로그아웃"><svg><use href="#i-logout"/></svg></button></div>
+  </div>
+ </header>
+ <main class="own-main" id="ieumStudentMain" tabindex="-1">
   <section id="ieumBusProgram" class="hidden" tabindex="-1" aria-label="길벗">
     <nav class="bus-program-nav" aria-label="프로그램 이동"><button type="button" class="btn ieum-home-back" data-campus-tab="home"><svg aria-hidden="true"><use href="#i-chevron"/></svg>이음 홈</button></nav>
     <div id="ieumBusContent"></div>
@@ -623,28 +630,35 @@ html{scrollbar-gutter:stable}
   <aside class="ieum-rail">
     <div class="ieum-rail-brand"><span><svg aria-hidden="true"><use href="#i-grid"/></svg></span><div><strong>이음</strong><small>우리 학교 소통방</small></div></div>
     <nav class="ieum-nav" aria-label="이음 메뉴" id="campusNav">
-      <span class="ieum-nav-label">학교생활</span>
-      <button type="button" data-campus-tab="home" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>홈</button>
-      <button type="button" data-campus-tab="notices"><svg aria-hidden="true"><use href="#i-file"/></svg>교내 소식</button>
-      <button type="button" data-campus-tab="nurijip"><svg aria-hidden="true"><use href="#i-folder"/></svg>학교 누리집</button>
-      <button type="button" data-campus-tab="events"><svg aria-hidden="true"><use href="#i-calendar"/></svg>학생회 행사 안내판</button>
-      <button type="button" data-campus-tab="suggestions" id="campusSuggestionNav"><svg aria-hidden="true"><use href="#i-folder"/></svg>건의함</button>
-      <button type="button" data-campus-tab="board"><svg aria-hidden="true"><use href="#i-users"/></svg>학생 자유 소통</button>
-      <button type="button" id="ieumDataEntry" class="hidden" data-campus-tab="manage"><svg aria-hidden="true"><use href="#i-settings"/></svg>데이터 관리</button>
-      <span class="ieum-nav-label" id="ieumProgramsNavLabel">교내 프로그램</span>
-      <button type="button" id="ieumBareunEntry" data-ieum-theme="green"><svg aria-hidden="true"><use href="#i-leaf"/></svg>바른</button>
-      <button type="button" class="hidden" id="ieumBusEntry" data-campus-tab="bus"><svg aria-hidden="true"><use href="#i-bus"/></svg>길벗</button>
-      <button type="button" class="hidden" id="ieumDormEntry" data-ieum-dorm data-ieum-theme="lavender"><svg aria-hidden="true"><use href="#i-home"/></svg>보금자리</button>
-      <button type="button" class="hidden" id="ieumDocEntry" data-document-room><svg aria-hidden="true"><use href="#i-folder"/></svg>글마루</button>
-      <button type="button" class="hidden" id="ieumMessagesEntry" data-campus-tab="messages">
-        <svg aria-hidden="true"><use href="#i-message"/></svg>
-        문자 <span class="ieum-message-badge hidden" data-message-badge></span>
-      </button>
-      <span class="ieum-nav-label ieum-nav-account-label" id="ieumAccountNavLabel">계정 관리</span>
-      <button type="button" id="ieumPasswordEntry">
-        <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>
-        비밀번호 변경
-      </button>
+      <section class="ieum-menu-group" aria-labelledby="ieumSchoolNavLabel">
+        <h3 class="ieum-nav-label" id="ieumSchoolNavLabel">학교생활</h3>
+        <button type="button" data-campus-tab="home" aria-current="page"><svg aria-hidden="true"><use href="#i-grid"/></svg>홈</button>
+        <button type="button" data-campus-meals><svg aria-hidden="true"><use href="#i-meal"/></svg>급식</button>
+        <button type="button" data-school-timetable><svg aria-hidden="true"><use href="#i-file"/></svg>시간표</button>
+        <button type="button" data-campus-calendar><svg aria-hidden="true"><use href="#i-calendar"/></svg>학사일정</button>
+        <button type="button" data-campus-tab="nurijip"><svg aria-hidden="true"><use href="#i-folder"/></svg>학교 누리집</button>
+      </section>
+      <section class="ieum-menu-group" aria-labelledby="ieumCommunityNavLabel">
+        <h3 class="ieum-nav-label" id="ieumCommunityNavLabel">소식과 소통</h3>
+        <button type="button" data-campus-tab="notices"><svg aria-hidden="true"><use href="#i-file"/></svg>교내 소식</button>
+        <button type="button" data-campus-tab="events"><svg aria-hidden="true"><use href="#i-calendar"/></svg>학생회 행사 안내판</button>
+        <button type="button" data-campus-tab="board"><svg aria-hidden="true"><use href="#i-users"/></svg>학생 자유 소통</button>
+        <button type="button" data-campus-tab="chat"><svg aria-hidden="true"><use href="#i-message"/></svg>분야별 채팅방</button>
+        <button type="button" data-campus-tab="suggestions" id="campusSuggestionNav"><svg aria-hidden="true"><use href="#i-folder"/></svg>건의함</button>
+        <button type="button" class="hidden" id="ieumMessagesEntry" data-campus-tab="messages"><svg aria-hidden="true"><use href="#i-message"/></svg>문자 <span class="ieum-message-badge hidden" data-message-badge></span></button>
+      </section>
+      <section class="ieum-menu-group" aria-labelledby="ieumProgramsNavLabel">
+        <h3 class="ieum-nav-label" id="ieumProgramsNavLabel">교내 프로그램</h3>
+        <button type="button" id="ieumBareunEntry" data-ieum-theme="green"><svg aria-hidden="true"><use href="#i-leaf"/></svg>바른</button>
+        <button type="button" class="hidden" id="ieumBusEntry" data-campus-tab="bus"><svg aria-hidden="true"><use href="#i-bus"/></svg>길벗</button>
+        <button type="button" class="hidden" id="ieumDormEntry" data-ieum-dorm data-ieum-theme="lavender"><svg aria-hidden="true"><use href="#i-home"/></svg>보금자리</button>
+        <button type="button" class="hidden" id="ieumDocEntry" data-campus-tab="documents" data-ieum-theme="document"><svg aria-hidden="true"><use href="#i-folder"/></svg>글마루</button>
+      </section>
+      <section class="ieum-menu-group" aria-labelledby="ieumAccountNavLabel">
+        <h3 class="ieum-nav-label" id="ieumAccountNavLabel">계정과 관리</h3>
+        <button type="button" id="ieumPasswordEntry"><svg aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="10" width="14" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3m-4 4v3"/></svg>비밀번호 변경</button>
+        <button type="button" id="ieumDataEntry" class="hidden" data-campus-tab="manage"><svg aria-hidden="true"><use href="#i-settings"/></svg>데이터 관리</button>
+      </section>
     </nav>
     <div id="ieumRailIdentity" class="ieum-rail-identity"></div>
   </aside>
@@ -674,7 +688,7 @@ html{scrollbar-gutter:stable}
   <section id="bareunCouncilPanel" class="ieum-bareun-council hidden"><h2>학생회 생활지도</h2><p id="bareunCouncilRole"></p><button type="button" class="btn primary ieum-duty-register" id="bareunRecordEntry">생활지도 기록 등록</button></section><div id="bareunOwnRecords"><div class="flex between gap own-heading"><div><span class="pill green" id="ownMode">학생 전용</span><h2>내 지도 기록</h2><p><strong id="ownName"></strong><span id="ownIdentity"></span></p></div><button class="btn secondary" data-action="student-refresh"><svg><use href="#i-clock"/></svg>새로고침</button></div><div class="month-toolbar own-period"><button id="ownPrev" class="icon-btn" data-action="own-prev" aria-label="이전 월"><svg style="transform:rotate(180deg)"><use href="#i-chevron"/></svg></button><input id="ownMonth" type="month" min="2026-11" aria-label="조회할 월"><button class="icon-btn" id="ownNext" data-action="own-next" aria-label="다음 월"><svg><use href="#i-chevron"/></svg></button><button class="period-all" id="ownAll" data-action="own-all">전체</button></div><div id="ownStats" class="stats own-stats"></div><section class="panel"><div class="panel-head"><h2>지도 기록<span class="count-badge" id="ownCount">0</span></h2></div><div id="ownHistory"></div></section><p id="ownError" class="form-error" role="alert"></p><footer class="footer"><span>바른 · 본인 기록 조회</span><span id="ownUpdate"></span></footer></div></section></main></section>
 <section id="ieumStaffHome" class="student-portal hidden" aria-labelledby="ieumStaffHeading">
   <header class="own-topbar">
-    <div class="school-identity"><img class="school-logo" data-school-logo width="38" height="38" alt="학교 로고"><span>충남반도체마이스터고등학교</span></div>
+    <button type="button" class="school-identity ieum-home-brand" data-ieum-home-link data-ieum-staff-home="open" aria-label="충남반도체마이스터고등학교 · 이음 홈"><img class="school-logo" data-school-logo width="38" height="38" alt=""><span>충남반도체마이스터고등학교</span></button>
     <div class="flex gap"><button type="button" class="icon-btn ieum-back hidden" data-campus-back aria-label="뒤로 가기" title="뒤로 가기"><svg aria-hidden="true"><use href="#i-chevron"/></svg></button><span class="own-brand ieum-wordmark">이음</span><button class="icon-btn" type="button" data-action="logout" aria-label="로그아웃"><svg><use href="#i-logout"/></svg></button></div>
   </header>
   <main class="own-main" id="ieumStaffMain" tabindex="-1">
@@ -1639,7 +1653,12 @@ const canManageCampusData = () => councilAccount() && service.user.canModerate =
 const canManageSchool = () => service.user?.kind === 'staff' || canManageCampusData();
 const canEditManagedBareun = () => councilAccount() || service.user?.kind==='staff';
 const canUseManagedBareun = () => teacherAccount() || canEditManagedBareun();
-const signedInCampusPage = () => canUseBus() && new URLSearchParams(location.search).get('program')==='gilbeot' ? 'bus' : 'home';
+function signedInCampusPage() {
+  const program = new URLSearchParams(location.search).get('program');
+  if (program === 'gilbeot' && canUseBus()) return 'bus';
+  if (program === 'geulmaru' && canOpenDocumentRoom()) return 'documents';
+  return 'home';
+}
 
 function campusNavigationId() {
   if (campus.navigationId) return campus.navigationId;
@@ -1663,7 +1682,8 @@ function writeCampusEntry(next) {
   }
   const url = new URL(window.location.href);
   if (next.page === 'bus' && !next.managed) url.searchParams.set('program','gilbeot');
-  else if (url.searchParams.get('program') === 'gilbeot') url.searchParams.delete('program');
+  else if (next.page === 'documents' && !next.managed) url.searchParams.set('program','geulmaru');
+  else if (['gilbeot','geulmaru'].includes(url.searchParams.get('program'))) url.searchParams.delete('program');
   const entry = { ...next, session:campusNavigationId(), depth:previous ? previous.depth + 1 : 0 };
   history[previous ? 'pushState' : 'replaceState']({ ...history.state, ieum:entry }, '', url);
   syncCampusBack();
@@ -1841,8 +1861,9 @@ window.addEventListener('popstate', () => {
 async function showCampus(page, message = '', target, fromBack = false) {
   const personal = personalAccount();
   if (!campusParticipant() && !(personal && ['home','nurijip'].includes(page))) return;
-  if (!['home', 'discipline', 'nurijip', 'chat', 'messages', 'manage', 'bus', ...Object.keys(campusRoutes)].includes(page)) return;
+  if (!['home', 'discipline', 'nurijip', 'chat', 'messages', 'manage', 'bus', 'documents', ...Object.keys(campusRoutes)].includes(page)) return;
   if (page === 'bus' && !canUseBus()) return;
+  if (page === 'documents' && (!service.token || !canOpenDocumentRoom())) return;
   if (page==='discipline' && teacherAccount()) return;
   if (page === 'manage' && !canManageCampusData()) return;
   stopChat();
@@ -1865,6 +1886,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   campus.page = page;
   campus.target = location;
   $('ieumWorkspace').classList.toggle('ieum-home-page', page === 'home');
+  $('ieumWorkspace').classList.toggle('ieum-detail-page', page !== 'home');
   showCampusExtras(request);
   if (locationChanged) {
     $('campusSurface').scrollTop=0;
@@ -1874,10 +1896,10 @@ async function showCampus(page, message = '', target, fromBack = false) {
   workspace.items = [];
   showMessageBadge();
   for (const button of $('campusNav').querySelectorAll('[data-campus-tab]')) {
-    const active = page === 'council' ? 'suggestions' : page === 'chat' ? 'board' : page;
+    const active = page === 'council' ? 'suggestions' : page;
     if (button.dataset.campusTab === active) button.setAttribute('aria-current', 'page');
     else button.removeAttribute('aria-current');
-    if (['notices','events','board'].includes(button.dataset.campusTab)) button.classList.toggle('hidden',personal);
+    if (['notices','events','board','chat'].includes(button.dataset.campusTab)) button.classList.toggle('hidden',personal);
   }
   const discipline = page === 'discipline';
   $('ieumWorkspace').classList.toggle('hidden', discipline || bus);
@@ -1900,8 +1922,8 @@ async function showCampus(page, message = '', target, fromBack = false) {
   bareun.classList.toggle('hidden',personal);
   if (canUseManagedBareun()) { bareun.setAttribute('data-ieum-bareun',''); bareun.removeAttribute('data-campus-tab'); }
   else { bareun.dataset.campusTab = 'discipline'; bareun.removeAttribute('data-ieum-bareun'); }
-  $('ownBrand').dataset.program = discipline ? 'bareun' : bus ? 'bus' : 'ieum';
-  $('ownBrand').textContent = discipline ? '바른' : bus ? '길벗' : '이음';
+  $('ownBrand').dataset.program = discipline ? 'bareun' : bus ? 'bus' : page === 'documents' ? 'documents' : 'ieum';
+  $('ownBrand').textContent = discipline ? '바른' : bus ? '길벗' : page === 'documents' ? '글마루' : '이음';
   $('ownDiscipline').classList.toggle('hidden', !discipline);
   $('campusStatus').textContent = message;
   if (discipline) {
@@ -1919,6 +1941,14 @@ async function showCampus(page, message = '', target, fromBack = false) {
   if (page === 'chat') { openChatRoom(location.room); return; }
   if (page === 'messages') { showDmPage(request); return; }
   if (page === 'manage') { showCampusManagement(request); return; }
+  if (page === 'documents') {
+    $('campusContent').innerHTML = `<section class="home-block ieum-docs-launch" data-ieum-theme="document" aria-labelledby="ieumDocsHeading">
+      <header class="ieum-program-heading"><span class="ieum-program-glyph" aria-hidden="true">${icon('folder')}</span>
+        <div><h1 id="ieumDocsHeading">글마루</h1><p>충남반도체마이스터고 학생회 문서실</p></div></header>
+      <a class="btn primary" href="https://studoc-cnm-student-council.kimm2112.chatgpt.site/" target="_blank" rel="noopener noreferrer">웹 문서실 열기 <span class="small">(새 탭)</span></a>
+    </section>`;
+    return;
+  }
   if (bus) {
     window.mountIeumBus({
       host: $('ieumBusContent'), get: path => api(path, {signal:AbortSignal.timeout(12000)}), post, escape: esc,
@@ -1980,9 +2010,8 @@ async function showCampus(page, message = '', target, fromBack = false) {
 
 function showCampusExtras(request) {
   const extras = $('ieumHomeExtras');
-  const visible = campus.page !== 'discipline' && campus.page !== 'bus' &&
-    (campus.page === 'home' || extras.parentElement === $('ieumWorkspace'));
-  const showCalendar = visible && campus.page !== 'home';
+  const visible = campus.page === 'home';
+  const showCalendar = visible && extras.parentElement === $('ieumWorkspace');
   const showSong = visible && !personalAccount();
   extras.classList.toggle('hidden', !showCalendar && !showSong);
   $('ieumPinned').classList.toggle('hidden', !showCalendar);
@@ -2407,14 +2436,6 @@ function revokeCouncilAccount(button) {
   }, '해제');
 }
 
-async function openDocumentRoom(button) {
-  if (!canOpenDocumentRoom()) return;
-  button.disabled = true;
-  try { await post('/campus/document-room/open', {}); toast('글마루를 열었습니다.'); }
-  catch (error) { toast(error.message, 'error'); }
-  finally { button.disabled = false; }
-}
-
 function initCampus() {
   initEventQuestions();
   $('teacherInviteForm').addEventListener('submit',event=>{
@@ -2442,7 +2463,7 @@ function initCampus() {
     }
   });
   document.addEventListener('click', event => {
-    const button = event.target.closest('[data-campus-back],[data-campus-tab],[data-campus-notice],[data-campus-event],[data-campus-reload],[data-campus-meals],[data-campus-calendar],[data-ieum-staff-home],[data-ieum-bareun],[data-ieum-dorm],[data-document-room],[data-council-accounts],[data-council-edit],[data-council-revoke],[data-school-password],[data-schedule-shift],[data-schedule-today],[data-own-suggestion-delete]');
+    const button = event.target.closest('[data-campus-back],[data-campus-tab],[data-campus-notice],[data-campus-event],[data-campus-reload],[data-campus-meals],[data-campus-calendar],[data-ieum-staff-home],[data-ieum-bareun],[data-ieum-dorm],[data-council-accounts],[data-council-edit],[data-council-revoke],[data-school-password],[data-schedule-shift],[data-schedule-today],[data-own-suggestion-delete]');
     if (!button || button.disabled) return;
     if ('campusBack' in button.dataset) goCampusBack();
     else if ('campusNotice' in button.dataset) showCampus('notices','',{itemId:Number(button.dataset.campusNotice)});
@@ -2456,7 +2477,6 @@ function initCampus() {
     else if ('ieumStaffHome' in button.dataset) showStaffHome(button.dataset.ieumStaffHome === 'open');
     else if ('ieumBareun' in button.dataset) openManagedBareun(button.dataset.ieumBareun === 'data' ? 'data' : 'dashboard');
     else if ('ieumDorm' in button.dataset) openDorm();
-    else if ('documentRoom' in button.dataset) openDocumentRoom(button);
     else if ('schoolPassword' in button.dataset && (councilAccount()||teacherAccount())) {
       $('councilOwnPasswordForm').reset();
       $('councilOwnPasswordStatus').textContent='';
@@ -2854,7 +2874,7 @@ function workspacePrograms() {
     ['바른', '학생 생활지도', 'leaf', 'green', canUseManagedBareun() ? 'data-ieum-bareun' : 'data-campus-tab="discipline"'],
     ['길벗', '금요일 통학버스', 'bus', '', canUseBus() && 'data-campus-tab="bus"'],
     ['보금자리', '기숙사 관리', 'home', 'lavender', canOpenDorm() && 'data-ieum-dorm'],
-    ['글마루', '교내 문서 열기', 'folder', '', canOpenDocumentRoom() && 'data-document-room'],
+    ['글마루', '문서 작성과 보관', 'folder', 'document', canOpenDocumentRoom() && 'data-campus-tab="documents"'],
     ['문자', '교내 메시지', 'message', '', canUseMessages() && 'data-campus-tab="messages"'],
   ];
   const links = programs.filter(program => program[4]).map(([name, description, glyph, theme, action]) => `
@@ -5238,6 +5258,6 @@ initMessages();
 initSavedLogin();
 initApp();</script>
 <script src="./assets/ieum-xlsx.js" defer></script>
-<script src="./assets/ieum-web.js?v=home-4" defer></script>
+<script src="./assets/ieum-web.js?v=workspace-1" defer></script>
 </body>
 </html>
