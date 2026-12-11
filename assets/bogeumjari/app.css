@@ -66,6 +66,21 @@ textarea{min-height:80px;resize:vertical}.fields,.filters{display:grid;gap:10px;
 .row:last-child{border-bottom:0}.row.head{background:#f5f6fa;color:#61718a;font-size:12px;font-weight:750;border-radius:7px;padding-block:9px}
 .row.permission-row{grid-template-columns:minmax(125px,1fr) minmax(130px,1fr) auto}.row .actions{display:flex;justify-content:flex-end;gap:5px;flex-wrap:wrap}.row>div{min-width:0;overflow-wrap:anywhere}
 .row.compact{grid-template-columns:minmax(100px,.85fr) minmax(155px,1.4fr) minmax(80px,.8fr) minmax(80px,.7fr) auto}
+.row.penalty-roster{grid-template-columns:minmax(100px,.85fr) minmax(155px,1.6fr) minmax(85px,.75fr) minmax(66px,.55fr)}
+.row.penalty-personal{grid-template-columns:minmax(0,1.8fr) minmax(85px,.75fr) minmax(62px,.55fr)}
+.penalty-search{width:min(100%,380px)}
+.penalty-months{display:grid;gap:20px}
+.penalty-month{display:grid;gap:10px}
+.penalty-month + .penalty-month{border-top:1px solid var(--line);padding-top:18px}
+.penalty-month-heading{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.penalty-month-heading h3{margin:0;color:var(--purple-dark)}
+.penalty-rule-table{width:100%;border-collapse:collapse;text-align:left}
+.penalty-rule-table th,.penalty-rule-table td{padding:11px 10px;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+.penalty-rule-table thead{background:var(--pale);color:var(--purple-dark)}
+.penalty-rule-table tbody th{font-weight:500}
+.penalty-rule-table td,.penalty-rule-table thead th:last-child{text-align:right;white-space:nowrap}
+.penalty-rule-table td{font-variant-numeric:tabular-nums;font-weight:750;color:var(--purple-dark)}
+.penalty-rule-table tbody tr:last-child th,.penalty-rule-table tbody tr:last-child td{border-bottom:0}
 .row.article{grid-template-columns:minmax(112px,1fr) minmax(95px,1fr) minmax(120px,1.15fr) minmax(70px,.85fr) auto}.row .subtle{margin-top:3px}
 .text-button{padding:0;color:var(--purple-dark);background:none;border:0;text-align:left;font-weight:820;line-height:1.4}.text-button:hover{text-decoration:underline}
 .badge{display:inline-flex;width:fit-content;align-items:center;padding:4px 8px;border-radius:30px;background:#f0f2f7;color:#43516b;font-size:12px;font-weight:750;white-space:nowrap}
@@ -79,7 +94,8 @@ dialog{border:1px solid var(--line);border-radius:16px;color:var(--ink);width:mi
 @media(max-width:1050px){.shell{grid-template-columns:194px minmax(0,1fr)}.sidebar{padding-inline:12px}.grid-two{gap:12px}}
 @media(max-width:820px){.shell{display:block}.sidebar{height:auto;position:relative;gap:12px;padding:7px 13px;border-right:0;border-bottom:1px solid var(--line)}body[data-ieum=true] .sidebar .brand{display:none}.brand{padding:0 4px}.brand-mark{width:35px;height:35px}.sidebar-bottom{display:none}#nav{display:flex;overflow:auto;gap:4px;padding:2px 1px 3px}.nav-item{width:auto;flex:none;padding:8px 9px;min-height:44px;font-size:13px}.nav-item[aria-current=page]{box-shadow:none}.nav-glyph{width:17px;height:17px}.topbar{height:49px}.content{padding-top:18px}}
 @media(max-width:650px){.cards,.grid-two{grid-template-columns:repeat(2,minmax(0,1fr))}.grid-two>*{grid-column:1/-1}.filters,.filters.four,.filters.three{grid-template-columns:repeat(2,minmax(0,1fr))}.filters label:first-child{grid-column:1/-1}
- .rows .row,.rows .row.compact,.rows .row.article,.rows .row.permission-row{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-inline:0}.row.head{display:none}
+ .rows .row,.rows .row.compact,.rows .row.article,.rows .row.permission-row,.rows .row.penalty-roster,.rows .row.penalty-personal{grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;padding-inline:0}.row.head{display:none}
+ .row.penalty-personal > [data-label="항목"]{grid-column:1/-1}
  .row>.actions{grid-column:1/-1;justify-content:flex-start}.row>div[data-label]::before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;font-weight:700;margin-bottom:3px}
  .stat,.panel{padding:13px}.hero{padding:20px 15px;flex-wrap:wrap}.account{gap:5px}.account strong{font-size:12px}.detail-info{grid-template-columns:repeat(2,minmax(0,1fr))}}
 @media(max-width:355px){.signin-card{padding:22px}.content{padding-inline:11px}.nav-glyph{display:none}.nav-item{font-size:12px;padding-inline:7px}}

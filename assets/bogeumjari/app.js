@@ -19,7 +19,7 @@ const navIcons={
  settings:'<path d="M4 6h16M4 12h16M4 18h16M8 4v4m8 2v4m-5 2v4"/>',
 };
 const tabs={home:'대시보드',students:'학생 관리',penalties:'벌점 기록',attendance:'입실·외박 관리',settings:'관리 설정'};
-const studentTabs={home:'내 생활관',attendance:'입실·외박',penalties:'내 벌점 기록',settings:'내 계정'};
+const studentTabs={home:'내 생활관',attendance:'입실·외박',penalties:'내 벌점 기록'};
 let state, view='home', sunday, handler, toastTimer, loginMode='staff';
 let studentFilter={}, penaltyFilter={}, attendanceFilter={};
 const data=()=>state.data;
@@ -121,27 +121,51 @@ function renderStudents(){
 }
 const activePenalties=()=>data().penalties.filter(row=>!row.deletedAt).sort((a,b)=>b.date.localeCompare(a.date)||b.createdAt.localeCompare(a.createdAt));
 function penaltySubset(){
- return (penaltyFilter.trash?data().penalties.filter(row=>row.deletedAt).sort((a,b)=>b.deletedAt.localeCompare(a.deletedAt)):activePenalties())
-  .filter(row=>match(student(row.studentId),penaltyFilter.query)&&(!penaltyFilter.from||row.date>=penaltyFilter.from)
-   &&(!penaltyFilter.to||row.date<=penaltyFilter.to));
+ const rows=penaltyFilter.trash?data().penalties.filter(row=>row.deletedAt)
+  .sort((a,b)=>b.date.localeCompare(a.date)||b.deletedAt.localeCompare(a.deletedAt)):activePenalties();
+ return rows.filter(row=>match(student(row.studentId),penaltyFilter.query));
+}
+function penaltyRuleTable(){
+ const rules=data().rules;
+ return panel('벌점 기준표',rules.length?`<table class="penalty-rule-table" aria-label="벌점 기준표">
+  <thead><tr><th scope="col">항목</th><th scope="col">기본 벌점</th></tr></thead>
+  <tbody>${rules.map(rule=>`<tr><th scope="row">${e(rule.title)}</th><td>${e(rule.points)}점</td></tr>`).join('')}</tbody>
+  </table>`:empty('등록된 벌점 기준이 없습니다.'));
 }
 function penaltiesView(){
  const write=state.grant.write;
  const actions=`<div class="toolbar">${write?button('＋ 벌점 기록','penalty-new',{style:'primary'}):''}
   ${state.grant.roster?button('CSV 내보내기','penalty-csv',{style:'plain'}):''}
   ${write?button(penaltyFilter.trash?'일반 기록':'휴지통','penalty-trash',{style:'plain'}):''}</div>`;
- return title(state.grant.roster?'벌점 기록':'내 벌점 기록',state.grant.roster?'항목의 기본 점수를 바꿔도 이미 저장한 기록에는 기존 점수가 표시됩니다.':'누적 '+points(state.user.id)+'점',actions)+
-  panel(penaltyFilter.trash?'삭제한 벌점':'벌점 내역',`<div class="filters three" id="penalty-filters">${state.grant.roster?input('query','학생 이름 또는 학번','search',penaltyFilter.query):''}
-  ${input('from','시작 날짜','date',penaltyFilter.from)}${input('to','종료 날짜','date',penaltyFilter.to)}</div><div id="penalty-results"></div>`);
+ const search=state.grant.roster?`<div class="penalty-search" id="penalty-filters">${input('query','학생 이름 또는 학번','search',penaltyFilter.query)}</div>`:'';
+ return title(state.grant.roster?'벌점 기록':'내 벌점 기록',state.grant.roster?'':'누적 '+points(state.user.id)+'점',actions)+
+  panel(penaltyFilter.trash?'삭제한 벌점':'월별 벌점 내역',search+'<div id="penalty-results" class="penalty-months"></div>')+
+  penaltyRuleTable();
 }
 function renderPenalties(){
  const list=penaltySubset();
- $('penalty-results').innerHTML=list.length?`<div class="rows">${rowHead(['학생','항목','날짜','점수','관리'],'compact')}
-  ${list.map(row=>`<div class="row compact">${cell('학생',state.grant.roster?nameButton(student(row.studentId)):e(label(myStudent())))}
+ const months=new Map();
+ for(const row of list){
+  const key=row.date.slice(0,7);
+  if(!months.has(key))months.set(key,[]);
+  months.get(key).push(row);
+ }
+ const owner=state.grant.roster;
+ const writable=state.grant.write;
+ const headers=[...(owner?['학생']:[]),'항목','날짜','점수',...(writable?['관리']:[])];
+ const layout=owner?(writable?'compact':'penalty-roster'):'penalty-personal';
+ const record=row=>`<div class="row ${layout}">
+  ${owner?cell('학생',nameButton(student(row.studentId))):''}
   ${cell('항목','<strong>'+e(row.title)+'</strong><p class="subtle">'+e(row.author)+(row.memo?' · '+e(row.memo):'')+'</p>')}
   ${cell('날짜',day(row.date))}${cell('점수',badge(row.points+'점','violet'))}
-  <div class="actions">${state.grant.write?(row.deletedAt?button('복구','penalty-undo',{id:row.id,style:'plain small'}):
-    button('수정','penalty-edit',{id:row.id,style:'plain small'})+button('삭제','penalty-delete',{id:row.id,style:'danger small'})):''}</div></div>`).join('')}</div>`:empty('조회할 벌점 기록이 없습니다.');
+  ${writable?`<div class="actions">${row.deletedAt?button('복구','penalty-undo',{id:row.id,style:'plain small'}):
+    button('수정','penalty-edit',{id:row.id,style:'plain small'})+button('삭제','penalty-delete',{id:row.id,style:'danger small'})}</div>`:''}</div>`;
+ $('penalty-results').innerHTML=months.size?[...months].map(([key,records])=>{
+  const [year,month]=key.split('-').map(Number);
+  return `<section class="penalty-month" data-penalty-month="${e(key)}">
+    <div class="penalty-month-heading"><h3>${year}년 ${month}월</h3><span class="subtle">${records.length}건</span></div>
+    <div class="rows">${rowHead(headers,layout)}${records.map(record).join('')}</div></section>`;
+ }).join(''):empty('조회할 벌점 기록이 없습니다.');
 }
 function attendanceView(){
  if(!state.grant.roster)return studentAttendance();
@@ -192,7 +216,7 @@ function studentAttendance(){
 }
 function settings(){
  const account=panel('계정',`<p>${e(state.user.name)} · ${state.grant.roster?e(roleLabels[state.user.role]):'학생'}</p>`,integrated?'':button('비밀번호 변경','password',{style:'plain small'}));
- if(!state.grant.manage)return title(state.grant.roster?'관리 설정':'내 계정')+account;
+ if(!state.grant.manage)return title('관리 설정')+account;
  const rules=data().rules.map(rule=>`<div class="simple-row"><div><strong>${e(rule.title)}</strong><p class="subtle">기본 ${rule.points}점</p></div>
   <div class="toolbar">${button('수정','rule-edit',{id:rule.id,style:'plain small'})}${button('삭제','rule-delete',{id:rule.id,style:'danger small'})}</div></div>`).join('');
  const staffRows=state.staff.map(person=>`<div class="row permission-row"><strong>${e(person.name)}</strong><p>${e(roleLabels[person.role])}</p>

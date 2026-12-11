@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VNtuUKYr75qzg2ykhUoNU1dopYrNBHc3qBdkSvmEieM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7msgWT0Rrill75VPYYezEr3HSN6PPAPgVF/90cqgbWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -539,7 +539,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=mobile-dock-1">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=home-sections-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -1620,7 +1620,7 @@ function openDorm(view = 'home', restoring = false) {
   dormOpenCount++;
   dormInitialState = api('/campus/dorm',{signal:AbortSignal.timeout(12000)})
     .then(result=>({result}),error=>({status:error.status||503,error:error.status?error.message:'기숙사 서버에 연결할 수 없습니다.'}));
-  frame.location.replace(new URL('./assets/bogeumjari/index.html?v=entry-1#' + view, location.href));
+  frame.location.replace(new URL('./assets/bogeumjari/index.html?v=monthly-1#' + view, location.href));
   showDialog('ieumDormDialog');
 }
 $('ieumDormDialog').addEventListener('cancel', event => {
@@ -2654,7 +2654,7 @@ const participationPages = {
 };
 
 function participationCards() {
-  return `<section class="ieum-participation" aria-label="학생 참여"><h2>학생 참여</h2><div class="campus-grid">
+  return `<section id="home-participation" tabindex="-1" class="ieum-participation" aria-labelledby="homeParticipationTitle"><h2 id="homeParticipationTitle">학생 참여</h2><div class="campus-grid">
     ${Object.entries(participationPages).map(([key, [label, description]]) =>
       `<div class="participation-slot"><button type="button" class="campus-tile" data-participation-page="${key}"><strong>${label}</strong><span class="small muted">${description}</span></button></div>`).join('')}
   </div></section>`;
@@ -2980,7 +2980,7 @@ function workspacePrograms() {
     ['바른', '학생 생활지도', 'leaf', 'green', canUseManagedBareun() ? 'data-ieum-bareun' : 'data-campus-tab="discipline"'],
     ['길벗', '금요일 통학버스', 'bus', '', canUseBus() && 'data-campus-tab="bus"'],
     ['보금자리', '기숙사 관리', 'home', 'lavender', canOpenDorm() && 'data-ieum-dorm'],
-    ['글마루', '문서 작성과 보관', 'folder', 'document', canOpenDocumentRoom() && 'data-campus-tab="documents"'],
+    ['글마루', '문서 작성', 'folder', 'document', canOpenDocumentRoom() && 'data-campus-tab="documents"'],
   ];
   const links = programs.filter(program => program[4]).map(([name, description, glyph, theme, action]) => `
     <li><button type="button" class="ieum-program" ${theme ? `data-ieum-theme="${theme}"` : ''} ${action}>
@@ -3001,10 +3001,15 @@ function homeLink(glyph, label, description, action) {
 
 function workspaceHome() {
   const personal = personalAccount();
+  const sections=personal ? [
+    ['home-guide','학교생활 안내'],['home-school-info','학교 안내'],['home-shortcuts','관련 사이트'],
+  ] : [
+    ['home-guide','학교생활 안내'],['home-communication','소통방'],['home-news','교내 소식'],
+    ['home-events','학생회 행사'],['home-programs','교내 프로그램'],['home-participation','학생 참여'],
+    ['home-shortcuts','관련 사이트'],
+  ];
   const navigation = `<nav class="home-nav" aria-label="이음 홈 바로가기">
-    <button type="button" data-home-section="home-guide">학교생활 안내</button>
-    ${personal ? '' : '<button type="button" data-home-section="home-communication">소통방</button>'}
-    ${personal ? '' : '<button type="button" data-home-section="home-programs">교내 프로그램</button>'}
+    ${sections.map(([id,label])=>`<button type="button" data-home-section="${id}">${label}</button>`).join('')}
   </nav>`;
   const masthead = `<div class="home-opening">${navigation}<header class="home-masthead">
     <img class="home-cover" src="./assets/ieum-home-cover.webp" alt="벚꽃이 핀 충남반도체마이스터고등학교 전경" width="1000" height="543" fetchpriority="high">
@@ -3019,14 +3024,14 @@ function workspaceHome() {
       ${homeLink('folder','학교 누리집','학교 공지와 자료','data-campus-tab="nurijip"')}
     </ul>
   </section>`;
-  const shortcuts = `<section class="home-block home-external"><header><h2>관련 사이트</h2></header>
+  const shortcuts = `<section id="home-shortcuts" tabindex="-1" class="home-block home-external" aria-labelledby="homeShortcutsTitle"><header><h2 id="homeShortcutsTitle">관련 사이트</h2></header>
       <div class="ieum-home-shortcuts">
         <a class="btn secondary ieum-outbound" href="https://www.moducbt.com/" target="_blank" rel="noopener noreferrer">모두의 CBT <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://read365.edunet.net/" target="_blank" rel="noopener noreferrer">독서로 <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://www.1365.go.kr/vols/main.do" target="_blank" rel="noopener noreferrer">1365 자원봉사포털 <span aria-hidden="true">↗</span></a>
         <a class="btn secondary ieum-outbound" href="https://www.instagram.com/csmh_ieum/" target="_blank" rel="noopener noreferrer">학생회 인스타 <span aria-hidden="true">↗</span></a>
       </div></section>`;
-  if(personal)return masthead+`<div class="home-columns">${guide}${schoolInfoCard()}</div>`+shortcuts;
+  if(personal)return masthead+`<div class="home-columns">${guide}${schoolInfoCard(true)}</div>`+shortcuts;
   const communication = `<section id="home-communication" class="home-block home-community" tabindex="-1" aria-labelledby="homeCommunityTitle">
     <h2 id="homeCommunityTitle">소통방</h2>
     <ul class="home-link-list">
@@ -3038,11 +3043,11 @@ function workspaceHome() {
     <div class="home-prompt"><p>${weekPrompt()}</p><button type="button" class="text-btn" data-ieum-prompt="question">자유 소통에 한마디 남기기 ${icon('arrow')}</button></div>
   </section>`;
   const bulletin = `<div class="home-columns home-bulletin">
-    <section class="home-block"><header><h2>교내 소식</h2><div class="ieum-section-actions">
+    <section id="home-news" tabindex="-1" class="home-block" aria-labelledby="homeNewsTitle"><header><h2 id="homeNewsTitle">교내 소식</h2><div class="ieum-section-actions">
       ${canPublish()?editorButton('notices','소식 올리기'):''}<button type="button" class="text-btn" data-campus-tab="notices">전체 보기</button></div></header>
     <div id="workspaceNews" class="campus-items home-feed" aria-live="polite"><p class="small muted">불러오는 중…</p></div>
     ${schoolAlbumCard(true)}</section>
-    <section class="home-block"><header><h2>학생회 행사</h2><button type="button" class="text-btn home-event-link" data-campus-tab="events">전체 보기</button></header>
+    <section id="home-events" tabindex="-1" class="home-block" aria-labelledby="homeEventsTitle"><header><h2 id="homeEventsTitle">학생회 행사</h2><button type="button" class="text-btn home-event-link" data-campus-tab="events">전체 보기</button></header>
     <div id="workspaceEvents" class="campus-items home-feed" aria-live="polite"><p class="small muted">행사를 불러오는 중…</p></div></section></div>`;
   return masthead+`<div class="home-columns">${guide}${communication}</div>`+bulletin+workspacePrograms()+participationCards()+shortcuts;
 }
@@ -3089,8 +3094,8 @@ async function loadSchoolAlbum(request) {
   }
 }
 
-function schoolInfoCard() {
-  return `<section class="ieum-desk-section ieum-school-info"><header><h2>학교 안내</h2>
+function schoolInfoCard(onHome = false) {
+  return `<section class="ieum-desk-section ieum-school-info${onHome ? ' home-block' : ''}" ${onHome ? 'id="home-school-info" tabindex="-1" aria-labelledby="homeSchoolInfoTitle"' : ''}><header><h2${onHome ? ' id="homeSchoolInfoTitle"' : ''}>학교 안내</h2>
     <a class="small ieum-source" href="http://cnsm.cnehs.kr/main.do" target="_blank" rel="noopener noreferrer">학교 홈페이지 ↗</a></header>
     <dl><div><dt>주소</dt><dd>충청남도 예산군 예산읍 벚꽃로351번길 21</dd></div>
     <div><dt>대표번호</dt><dd>041-404-0061</dd></div>
