@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-xJaYxvnZZyJpBKFOWX6T/yAF2pO36w547WqFcbMqwBc='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cVl8twZ9BmcDMd4hazRZC9WaFHpYAHW7otNAyrGuGs8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site https://i.ytimg.com; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -549,7 +549,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=campus-home-3">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=programs-full-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -1739,6 +1739,7 @@ function setCouncilAccess(enabled) {
 
 function resetCampus() {
   document.body.classList.remove('bareun-teacher-view');
+  $('studentPortal').classList.remove('ieum-document-mode');
   closeDialog('ieumDormDialog');
   stopChat();
   stopDm();
@@ -1938,6 +1939,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   const fromDiscipline = campus.page === 'discipline';
   const bus = page === 'bus';
   campus.page = page;
+  $('studentPortal').classList.toggle('ieum-document-mode',page==='documents');
   campus.target = location;
   $('ieumWorkspace').classList.toggle('ieum-home-page', page === 'home');
   $('ieumWorkspace').classList.toggle('ieum-detail-page', page !== 'home');
@@ -1995,9 +1997,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   if (page === 'messages') { showDmPage(request); return; }
   if (page === 'manage') { showCampusManagement(request); return; }
   if (page === 'documents') {
-    $('campusContent').innerHTML = `<section class="ieum-docs-launch" data-ieum-theme="document" aria-labelledby="ieumDocsHeading">
-      <header class="ieum-program-heading"><span class="ieum-program-glyph" aria-hidden="true">${icon('folder')}</span>
-        <div><h1 id="ieumDocsHeading">글마루</h1><p>충남반도체마이스터고 학생회 문서실</p></div></header>
+    $('campusContent').innerHTML = `<section class="ieum-docs-launch" data-ieum-theme="document" aria-label="글마루">
       <iframe class="ieum-docs-frame" title="글마루 학생회 문서실" src="${ieumDocumentOrigin}/#ieum" referrerpolicy="no-referrer"
         sandbox="allow-scripts allow-same-origin allow-forms allow-downloads allow-modals"></iframe>
     </section>`;
@@ -3182,14 +3182,29 @@ async function loadPinnedSong(request) {
     const {song} = await api('/campus/song',{signal:AbortSignal.timeout(10000)});
     if (request !== campus.request) return;
     workspace.song = song;
-    const youtube = song && (youtubeTrackUrl(song.url) || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist));
+    const video = song && youtubeTrackUrl(song.url);
+    const youtube = song && (video || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist));
     panel.innerHTML = header + (song ? `<figure class="ieum-song-content">
-      ${song.artwork ? `<img class="ieum-song-cover" src="${esc(song.artwork)}" alt="" width="136" height="136">` : ''}
-      <figcaption><strong>${esc(song.title)}</strong><span class="ieum-song-artist">${esc(song.artist)}</span><p>${esc(song.note)}</p></figcaption></figure>
+      <div class="ieum-song-cover-frame" aria-hidden="true"><span>♪</span>
+        <img class="ieum-song-cover hidden" alt="" width="136" height="136" referrerpolicy="no-referrer"></div>
+      <figcaption><strong>${esc(song.title)}</strong><span class="ieum-song-artist">${esc(song.artist)}</span>${song.note ? `<p>${esc(song.note)}</p>` : ''}</figcaption></figure>
       <a class="btn secondary" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">유튜브에서 듣기 ↗</a>`
       : '<p>이번 주 추천곡을 기다리고 있어요.</p>') + `<div class="ieum-item-actions">
       <button type="button" class="text-btn" data-ieum-prompt="song">노래 추천하기</button>
       ${canPublish() ? editorButton('song','추천곡 편집')+ (song ? moderationButton('song') : '') : ''}</div>`;
+    if(song){
+      const image=panel.querySelector('img');
+      const videoId=video ? new URL(video).searchParams.get('v') : '';
+      const sources=[song.artwork,videoId&&'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg'].filter(Boolean);
+      const next=()=>{
+        const source=sources.shift();
+        if(source)image.src=source;
+        else image.remove();
+      };
+      image.addEventListener('load',()=>image.classList.remove('hidden'));
+      image.addEventListener('error',next);
+      next();
+    }
   } catch {
     if (request === campus.request && !panel.innerHTML) panel.innerHTML = header + '<p>추천곡을 불러오지 못했어요.</p>';
   }
@@ -3286,10 +3301,19 @@ function eventTimeInput(value) {
 }
 
 async function songArtwork(file) {
-  if(!/^image\/(jpeg|png|webp)$/.test(file.type)||file.size>10*1024*1024)
+  const supported=/^image\/(jpeg|png|webp)$/.test(file.type)||
+    (!file.type&&/\.(jpe?g|png|webp)$/i.test(file.name));
+  if(!supported||!file.size||file.size>10*1024*1024)
     throw Error('10MB 이하의 JPG, PNG 또는 WebP 이미지를 선택하세요.');
-  const image=await createImageBitmap(file);
+  let image,objectUrl;
   try{
+    try{image=await createImageBitmap(file);}
+    catch{
+      objectUrl=URL.createObjectURL(file);
+      image=new Image();
+      image.src=objectUrl;
+      await image.decode().catch(()=>{throw Error('이미지 파일을 열 수 없어요. 다른 사진을 선택하세요.');});
+    }
     const scale=Math.min(1,420/Math.max(image.width,image.height));
     const canvas=document.createElement('canvas');
     canvas.width=Math.max(1,Math.round(image.width*scale));
@@ -3303,7 +3327,10 @@ async function songArtwork(file) {
       if(result.length<=110000)return result;
     }
     throw Error('이미지를 줄여 다시 선택하세요.');
-  }finally{image.close();}
+  }finally{
+    image?.close?.();
+    if(objectUrl)URL.revokeObjectURL(objectUrl);
+  }
 }
 
 function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
@@ -3336,7 +3363,7 @@ function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
     if (item?.posterKey) fields += '<label class="campus-field-row"><input type="checkbox" name="clearPoster"> 예시 포스터 제거</label>';
   } else if (kind === 'song') {
     fields = textField('곡명','title',item?.title,100) + textField('가수','artist',item?.artist,100) +
-      bodyField('추천 이유','note',item?.note,400) + textField('유튜브 영상 링크 · 선택','url',youtubeTrackUrl(item?.url),500,'url',false);
+      bodyField('추천 이유 · 선택','note',item?.note,400,false) + textField('유튜브 영상 링크 · 선택','url',youtubeTrackUrl(item?.url),500,'url',false);
     fields += `<label class="field">추천곡 이미지 · 선택<input type="file" name="songImage" accept="image/jpeg,image/png,image/webp"></label>
       <figure id="songArtworkPreview" class="ieum-song-content ${item?.artwork ? '' : 'hidden'}">
       <img id="songImagePreview" class="ieum-song-cover" ${item?.artwork ? 'src="'+esc(item.artwork)+'"' : ''} alt="추천곡 이미지 미리보기">

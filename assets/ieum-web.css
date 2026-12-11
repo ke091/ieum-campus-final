@@ -282,16 +282,7 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .ieum-detail-page .ieum-desk-head .ieum-eyebrow { display: none; }
 .ieum-detail-page .ieum-web-dock { display: none; }
 #ownBrand[data-program="documents"] { color: var(--ieum-document-accent); }
-.ieum-docs-launch { display: grid; gap: 16px; }
-.ieum-docs-launch .ieum-program-heading { padding-block: 4px 14px; border-bottom: 1px solid var(--ieum-line); }
-.ieum-docs-frame {
-  display: block;
-  width: 100%;
-  height: max(580px, calc(100dvh - 162px));
-  border: 1px solid var(--ieum-line);
-  border-radius: var(--ieum-control-radius);
-  background: white;
-}
+.ieum-docs-frame { display: block; width: 100%; height: 100%; border: 0; background: white; }
 .ieum-album { min-width: 0; overflow: hidden; }
 .ieum-album-heading { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
 .ieum-album-controls { display: flex; gap: 5px; }
@@ -335,7 +326,19 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 .ieum-song-content { display: grid; justify-items: start; gap: 8px; margin: 0 0 8px; }
 .ieum-song-content strong, .ieum-song-content .ieum-song-artist { display: block; }
 .ieum-song-cover { flex: none; width: 76px; height: 76px; object-fit: cover; border-radius: 10px; background: var(--ieum-tint); }
-#pinnedSong .ieum-song-cover { width: min(100%, 136px); height: auto; aspect-ratio: 1; }
+.ieum-song-cover-frame {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: min(100%, 136px);
+  aspect-ratio: 1;
+  border-radius: 10px;
+  overflow: hidden;
+  background: linear-gradient(145deg,#dceaff,#d0e3f7);
+  color: #245a96;
+  font-size: 2rem;
+}
+#pinnedSong .ieum-song-cover { position: absolute; inset: 0; width: 100%; height: 100%; }
 
 #ieumWebMenu .ieum-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
 #ieumWebMenu .ieum-menu-group {
@@ -876,3 +879,25 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   .ieum-schedule-controls { grid-template-columns: minmax(0, 1fr); }
   .ieum-schedule-controls .ieum-calendar-buttons { justify-self: end; }
 }
+
+html:has(#studentPortal.ieum-document-mode:not(.hidden)) { overflow: hidden; scrollbar-gutter: auto; }
+#studentPortal.ieum-document-mode:not(.hidden):has(#ieumWorkspace.ieum-detail-page) {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+  min-height: 0;
+  height: 100dvh;
+  overflow: hidden;
+}
+#studentPortal.ieum-document-mode:has(#ieumWorkspace.ieum-detail-page) :is(#ieumStudentMain,#ieumWorkspace,#campusSurface,#campusContent,.ieum-docs-launch) {
+  display: block;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  min-height: 0;
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+}
+#studentPortal.ieum-document-mode #campusStatus { display: none; }
