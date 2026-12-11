@@ -2,9 +2,7 @@
   const workspace = document.getElementById('ieumWorkspace');
   const rail = workspace.querySelector('.ieum-rail');
   const sourceNav = document.getElementById('campusNav');
-  const compact = matchMedia('(max-width: 1023px), (max-width: 1400px) and (pointer: coarse)');
-  const main = document.getElementById('campusSurface');
-  const extras = document.getElementById('ieumHomeExtras');
+  const compact = campusCompact;
 
   let timetableFeed;
   let timetableFeedUntil = 0;
@@ -58,7 +56,7 @@
     <button type="button" data-campus-tab="events"><svg aria-hidden="true"><use href="#i-calendar"/></svg>행사</button>
     <button type="button" data-campus-tab="messages"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4 10 15m11-11-7 17-4-6-7-4Z"/></svg>문자<span class="ieum-message-badge hidden" aria-hidden="true"></span></button>
     <button type="button" aria-controls="ieumWebMenu" aria-expanded="false"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></svg>전체 메뉴</button>`;
-  workspace.append(dock);
+  document.getElementById('studentPortal').append(dock);
 
   const menu = document.createElement('dialog');
   menu.id = 'ieumWebMenu';
@@ -95,9 +93,7 @@
   }
 
   function positionNavigation() {
-    if (compact.matches) main.append(extras);
-    else workspace.insertBefore(extras,dock);
-    if (campusParticipant() || personalAccount()) showCampusExtras(campus.request);
+    showCampusExtras();
   }
 
   document.addEventListener('click', event => {

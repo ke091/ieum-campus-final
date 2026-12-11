@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-cVl8twZ9BmcDMd4hazRZC9WaFHpYAHW7otNAyrGuGs8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site https://i.ytimg.com; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-VNtuUKYr75qzg2ykhUoNU1dopYrNBHc3qBdkSvmEieM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -157,16 +157,6 @@ html{scrollbar-gutter:stable}
 .ieum-duty-picture{margin:0;overflow:auto;max-height:70vh;border:1px solid #cde6db;border-radius:10px;background:white}
 .ieum-duty-picture img{display:block;margin:auto;width:100%;height:auto}
 .ieum-duty-picture.is-expanded img{width:auto;max-width:none}
-.ieum-pinned-song{padding:14px 12px;border:1px solid #d6e7fa;border-radius:14px;background:linear-gradient(135deg,#eef6ff,#fff);overflow-wrap:anywhere}
-.ieum-pinned-song:empty{display:none}
-.ieum-pinned-song header{display:flex;align-items:center;gap:7px;margin-bottom:9px}
-.ieum-pinned-song header span{display:grid;place-items:center;width:28px;height:28px;flex:none;border-radius:8px;background:#dcecff;color:#07539d;font-size:17px}
-.ieum-pinned-song header h2{margin:0;color:#194b7e;font-size:13px}
-.ieum-pinned-song>strong{display:block;color:#143962}
-.ieum-song-artist,.ieum-pinned-song p{color:#476681;font-size:12px}
-.ieum-pinned-song p{margin:4px 0 8px}
-.ieum-pinned-song .btn{min-height:30px;padding:4px 8px}
-.ieum-pinned-song .text-btn{color:#174d86}
 .ieum-issued-password{padding:10px;border:1px solid #bfd8f4;border-radius:9px;background:#eef6ff;color:#174d86;user-select:text}
 .ieum-council-memberships{min-width:0;margin:0;padding:7px 10px;border:1px solid #dce8f7;border-radius:8px}
 .ieum-council-memberships legend{padding:0 4px;color:#24466b;font-size:13px;font-weight:650}
@@ -549,7 +539,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=programs-full-1">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=mobile-dock-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -661,7 +651,7 @@ html{scrollbar-gutter:stable}
     <div id="campusContent"></div>
     <p class="campus-status small" id="campusStatus" role="status"></p>
   </section>
-  <aside class="ieum-home-extras hidden" id="ieumHomeExtras" aria-label="학교 일정과 추천곡">
+  <aside class="ieum-home-extras hidden" id="ieumHomeExtras" aria-label="학사일정">
     <section id="ieumPinned" class="ieum-pinned" aria-label="고정 학사일정">
     <div class="ieum-pinned-head"><div><span>학교 일정</span><h2>학사일정</h2></div><button type="button" class="icon-btn" data-campus-calendar aria-label="큰 달력 열기"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button></div>
     <div class="ieum-month"><strong id="pinnedMonth"></strong><div class="ieum-calendar-buttons" aria-label="달력 이동">
@@ -672,7 +662,6 @@ html{scrollbar-gutter:stable}
     <p class="small muted" id="pinnedStatus" role="status"></p>
     <a class="small ieum-source" href="http://cnsm.cnehs.kr/schdList.do?m=1202&amp;s=yes" target="_blank" rel="noopener noreferrer">학교 누리집 학사일정 ↗</a>
     </section>
-    <section id="pinnedSong" class="ieum-pinned-song" aria-label="이번 주 학생 추천 노래"></section>
   </aside>
 </div><section id="ownDiscipline" class="hidden" aria-label="바른 학생 생활지도" tabindex="-1" data-ieum-theme="green">
   <div class="ieum-bareun-bar">
@@ -1575,6 +1564,7 @@ function exportRecords(filtered=false){const rows=filtered?filteredRecords():all
 const timetableClassSnapshot = {"2026":[{"grade":1,"room":1},{"grade":1,"room":2},{"grade":1,"room":3},{"grade":2,"room":1},{"grade":2,"room":2},{"grade":2,"room":3},{"grade":3,"room":1}]};
 
 const campus = { page: 'home', target: null, bareun: null, council: false, request: 0, refresh: null };
+const campusCompact = matchMedia('(max-width: 1023px), (max-width: 1400px) and (pointer: coarse)');
 const campusNavigationKey = 'ieum_navigation';
 const campusRoutes = {
   notices: '/campus/notices',
@@ -1943,7 +1933,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   campus.target = location;
   $('ieumWorkspace').classList.toggle('ieum-home-page', page === 'home');
   $('ieumWorkspace').classList.toggle('ieum-detail-page', page !== 'home');
-  showCampusExtras(request);
+  showCampusExtras();
   if (locationChanged) {
     $('campusSurface').scrollTop=0;
     window.scrollTo(0,0);
@@ -2070,17 +2060,11 @@ async function showCampus(page, message = '', target, fromBack = false) {
   await loadItems(true);
 }
 
-function showCampusExtras(request) {
+function showCampusExtras() {
   const extras = $('ieumHomeExtras');
-  const visible = campus.page === 'home';
-  const showCalendar = visible && extras.parentElement === $('ieumWorkspace');
-  const showSong = visible && !personalAccount();
-  extras.classList.toggle('hidden', !showCalendar && !showSong);
-  $('ieumPinned').classList.toggle('hidden', !showCalendar);
-  $('pinnedSong').classList.toggle('hidden', !showSong);
-  if (!visible || $('studentPortal').classList.contains('hidden')) return;
-  if (showCalendar && !workspace.month) loadPinnedCalendar();
-  if (showSong) loadPinnedSong(request);
+  const showCalendar = campus.page==='home' && !campusCompact.matches && !$('studentPortal').classList.contains('hidden');
+  extras.classList.toggle('hidden', !showCalendar);
+  if(showCalendar && !workspace.month)loadPinnedCalendar();
 }
 
 function showStaffHome(open, restoring = false) {
@@ -2929,7 +2913,7 @@ function initParticipation() {
   $('participationDialog').addEventListener('close', resetParticipation);
 }
 
-const workspace = { items: [], replies: new Map(), song: null, month: '', pinRequest: 0, calendarChecked: 0, calendarData: '' };
+const workspace = { items: [], replies: new Map(), month: '', pinRequest: 0, calendarChecked: 0, calendarData: '' };
 
 const canPublish = () => councilAccount();
 
@@ -3063,17 +3047,6 @@ function workspaceHome() {
   return masthead+`<div class="home-columns">${guide}${communication}</div>`+bulletin+workspacePrograms()+participationCards()+shortcuts;
 }
 
-function youtubeTrackUrl(value) {
-  try {
-    const url = new URL(value);
-    if (url.protocol !== 'https:') return '';
-    const id = url.hostname === 'youtu.be' ? url.pathname.slice(1) :
-      ['www.youtube.com','youtube.com','m.youtube.com'].includes(url.hostname) ? url.searchParams.get('v') : '';
-    if (/^[\w-]{11}$/.test(id || '')) return 'https://www.youtube.com/watch?v=' + id;
-  } catch { /* An optional link can be left blank. */ }
-  return '';
-}
-
 function schoolAlbumCard(onHome = false) {
   return `<section class="ieum-album ${onHome ? 'ieum-home-album' : 'ieum-desk-section'}"><header class="ieum-album-heading">
     ${onHome ? '<h3>학교 앨범</h3>' : '<h2>학교 앨범</h2>'}<div class="ieum-album-controls">
@@ -3175,41 +3148,6 @@ async function loadWorkspaceHome() {
   await refreshHome(true);
 }
 
-async function loadPinnedSong(request) {
-  const panel = $('pinnedSong');
-  const header = '<header><span aria-hidden="true">♪</span><h2>이번 주 학생 추천 노래</h2></header>';
-  try {
-    const {song} = await api('/campus/song',{signal:AbortSignal.timeout(10000)});
-    if (request !== campus.request) return;
-    workspace.song = song;
-    const video = song && youtubeTrackUrl(song.url);
-    const youtube = song && (video || 'https://www.youtube.com/results?search_query=' + encodeURIComponent(song.title + ' ' + song.artist));
-    panel.innerHTML = header + (song ? `<figure class="ieum-song-content">
-      <div class="ieum-song-cover-frame" aria-hidden="true"><span>♪</span>
-        <img class="ieum-song-cover hidden" alt="" width="136" height="136" referrerpolicy="no-referrer"></div>
-      <figcaption><strong>${esc(song.title)}</strong><span class="ieum-song-artist">${esc(song.artist)}</span>${song.note ? `<p>${esc(song.note)}</p>` : ''}</figcaption></figure>
-      <a class="btn secondary" href="${esc(youtube)}" target="_blank" rel="noopener noreferrer">유튜브에서 듣기 ↗</a>`
-      : '<p>이번 주 추천곡을 기다리고 있어요.</p>') + `<div class="ieum-item-actions">
-      <button type="button" class="text-btn" data-ieum-prompt="song">노래 추천하기</button>
-      ${canPublish() ? editorButton('song','추천곡 편집')+ (song ? moderationButton('song') : '') : ''}</div>`;
-    if(song){
-      const image=panel.querySelector('img');
-      const videoId=video ? new URL(video).searchParams.get('v') : '';
-      const sources=[song.artwork,videoId&&'https://i.ytimg.com/vi/'+videoId+'/hqdefault.jpg'].filter(Boolean);
-      const next=()=>{
-        const source=sources.shift();
-        if(source)image.src=source;
-        else image.remove();
-      };
-      image.addEventListener('load',()=>image.classList.remove('hidden'));
-      image.addEventListener('error',next);
-      next();
-    }
-  } catch {
-    if (request === campus.request && !panel.innerHTML) panel.innerHTML = header + '<p>추천곡을 불러오지 못했어요.</p>';
-  }
-}
-
 async function showCampusManagement(request) {
   $('campusContent').innerHTML = workspaceHeader('데이터 관리','학생회장과 담당교사 전용 관리창',
     '<button type="button" class="btn secondary" data-campus-reload>새로고침</button>') +
@@ -3300,46 +3238,13 @@ function eventTimeInput(value) {
   return Number.isFinite(time) ? new Date(time+9*3600000).toISOString().slice(0,16) : '';
 }
 
-async function songArtwork(file) {
-  const supported=/^image\/(jpeg|png|webp)$/.test(file.type)||
-    (!file.type&&/\.(jpe?g|png|webp)$/i.test(file.name));
-  if(!supported||!file.size||file.size>10*1024*1024)
-    throw Error('10MB 이하의 JPG, PNG 또는 WebP 이미지를 선택하세요.');
-  let image,objectUrl;
-  try{
-    try{image=await createImageBitmap(file);}
-    catch{
-      objectUrl=URL.createObjectURL(file);
-      image=new Image();
-      image.src=objectUrl;
-      await image.decode().catch(()=>{throw Error('이미지 파일을 열 수 없어요. 다른 사진을 선택하세요.');});
-    }
-    const scale=Math.min(1,420/Math.max(image.width,image.height));
-    const canvas=document.createElement('canvas');
-    canvas.width=Math.max(1,Math.round(image.width*scale));
-    canvas.height=Math.max(1,Math.round(image.height*scale));
-    const context=canvas.getContext('2d',{alpha:false});
-    context.fillStyle='#fff';
-    context.fillRect(0,0,canvas.width,canvas.height);
-    context.drawImage(image,0,0,canvas.width,canvas.height);
-    for(const quality of [0.84,0.62,0.42]){
-      const result=canvas.toDataURL('image/jpeg',quality);
-      if(result.length<=110000)return result;
-    }
-    throw Error('이미지를 줄여 다시 선택하세요.');
-  }finally{
-    image?.close?.();
-    if(objectUrl)URL.revokeObjectURL(objectUrl);
-  }
-}
-
 function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
   if (!campusParticipant() || (!['board','reply'].includes(kind) && !canPublish())) return;
-  const item = kind === 'song' ? workspace.song : kind === 'reply' ?
+  const item = kind === 'reply' ?
     workspace.replies.get(postId)?.find(row => row.id === id) : workspace.items.find(row => row.id === id);
   if (id && !item) return;
   if (id && ['board','notices','reply'].includes(kind) && !item.editable) return;
-  const title = { notices:'교내 소식', events:'행사 안내', board:'자유 소통 글', song:'이번 주 추천곡', reply:'댓글' }[kind];
+  const title = { notices:'교내 소식', events:'행사 안내', board:'자유 소통 글', reply:'댓글' }[kind];
   if (!title) return;
   const form = $('ieumEditForm');
   Object.assign(form.dataset, { kind, id, postId });
@@ -3361,14 +3266,6 @@ function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
       <span class="small muted">최대 3개 · 파일당 5MB</span></label><ul id="ieumDraftFiles" class="ieum-attachments" aria-label="선택한 첨부파일"></ul>`;
     fields += (item?.attachments || []).map(file => `<div class="campus-field-row"><label class="campus-field-row"><input type="checkbox" name="removeFile" value="${esc(file.id)}"> ${esc(file.name)} 첨부 제거</label>${eventFileButton(file,item.id,'preview')}</div>`).join('');
     if (item?.posterKey) fields += '<label class="campus-field-row"><input type="checkbox" name="clearPoster"> 예시 포스터 제거</label>';
-  } else if (kind === 'song') {
-    fields = textField('곡명','title',item?.title,100) + textField('가수','artist',item?.artist,100) +
-      bodyField('추천 이유 · 선택','note',item?.note,400,false) + textField('유튜브 영상 링크 · 선택','url',youtubeTrackUrl(item?.url),500,'url',false);
-    fields += `<label class="field">추천곡 이미지 · 선택<input type="file" name="songImage" accept="image/jpeg,image/png,image/webp"></label>
-      <figure id="songArtworkPreview" class="ieum-song-content ${item?.artwork ? '' : 'hidden'}">
-      <img id="songImagePreview" class="ieum-song-cover" ${item?.artwork ? 'src="'+esc(item.artwork)+'"' : ''} alt="추천곡 이미지 미리보기">
-      <figcaption id="songTitlePreview">${esc(item?.title)}</figcaption></figure>
-      ${item?.artwork ? '<label class="campus-field-row"><input type="checkbox" name="removeArtwork"> 기존 이미지 삭제</label>' : ''}`;
   } else if (kind === 'reply') {
     fields = bodyField('댓글','content',item?.content,600);
   } else {
@@ -3377,23 +3274,6 @@ function openWorkspaceEditor(kind, id = 0, postId = 0, draftTitle = '') {
   }
   if (kind === 'notices') fields += announcementChatField(item?.chatRoom);
   $('ieumEditFields').innerHTML = fields;
-  if(kind==='song')form.elements.title.addEventListener('input',event=>{
-    $('songTitlePreview').textContent=event.target.value.trim();
-  });
-  if(kind==='song')form.elements.songImage.addEventListener('change',async event=>{
-    const input=event.currentTarget, file=input.files[0];
-    const preview=$('songImagePreview');
-    $('ieumEditStatus').textContent='';
-    try{
-      const source=file?await songArtwork(file):item?.artwork||'';
-      if(!input.isConnected||file!==input.files[0])return;
-      if(source)preview.src=source;
-      else preview.removeAttribute('src');
-      $('songArtworkPreview').classList.toggle('hidden',!source);
-    }catch(error){
-      if(input.isConnected&&file===input.files[0])$('ieumEditStatus').textContent=error.message;
-    }
-  });
   showDialog('ieumEditDialog');
 }
 
@@ -3447,12 +3327,6 @@ async function saveWorkspaceEditor(event) {
   const button = event.submitter;
   button.disabled = true;
   try {
-    if (kind === 'song') {
-      delete payload.songImage;
-      delete payload.removeArtwork;
-      if(values.songImage?.name)payload.artwork=await songArtwork(values.songImage);
-      else if(values.removeArtwork==='on')payload.artwork='';
-    }
     if (kind === 'events') {
       const result = await fetch(API_ROOT + route,{method:'POST',credentials:'omit',headers:{Authorization:'Bearer ' + service.token},body:data});
       if (!result.ok) throw Error((await result.json()).error || '행사를 저장하지 못했습니다.');
@@ -3472,19 +3346,19 @@ async function saveWorkspaceEditor(event) {
 function resetWorkspace() {
   workspace.items = [];
   workspace.replies.clear();
-  workspace.song = null;
   workspace.month = '';
   workspace.pinRequest++;
   if ($('ieumPreviewDialog').open) closeDialog('ieumPreviewDialog');
   resetEventPreview();
   workspace.calendarChecked = 0;
   workspace.calendarData = '';
-  for (const id of ['pinnedCalendar','pinnedEvents','pinnedStatus','pinnedSong','ieumEditFields']) $(id).replaceChildren();
+  for (const id of ['pinnedCalendar','pinnedEvents','pinnedStatus','ieumEditFields']) $(id).replaceChildren();
 }
 
 function initWorkspace() {
   setInterval(() => {
-    if (workspace.month && campusParticipant() && !document.hidden && Date.now()-workspace.calendarChecked>=30000) {
+    if (workspace.month && campusParticipant() && !$('ieumHomeExtras').classList.contains('hidden') &&
+        !document.hidden && Date.now()-workspace.calendarChecked>=30000) {
       loadPinnedCalendar(workspace.month,true);
     }
   },5000);
@@ -3502,7 +3376,7 @@ function initWorkspace() {
     else if (button.dataset.ieumEdit) openWorkspaceEditor(button.dataset.ieumEdit,Number(button.dataset.id),Number(button.dataset.postId));
     else if (button.dataset.ieumPrompt) {
       await showCampus('board');
-      openWorkspaceEditor('board',0,0,button.dataset.ieumPrompt === 'song' ? '이번 주 추천곡' : '이번 주 한마디');
+      openWorkspaceEditor('board',0,0,'이번 주 한마디');
     } else if (workspace.month) {
       const [year, number] = workspace.month.split('-').map(Number);
       const month = new Date(Date.UTC(year,number - 1 + Number(button.dataset.pinShift),1));
@@ -5538,6 +5412,6 @@ initMessages();
 initSavedLogin();
 initApp();</script>
 <script src="./assets/ieum-xlsx.js" defer></script>
-<script src="./assets/ieum-web.js?v=suggestions-1" defer></script>
+<script src="./assets/ieum-web.js?v=mobile-dock-1" defer></script>
 </body>
 </html>
