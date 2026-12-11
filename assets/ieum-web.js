@@ -92,10 +92,6 @@
     else messages.removeAttribute('aria-label');
   }
 
-  function positionNavigation() {
-    showCampusExtras();
-  }
-
   document.addEventListener('click', event => {
     const toggle = event.target.closest('[aria-controls="ieumWebMenu"]');
     if (toggle && !menu.open) {
@@ -126,8 +122,6 @@
   const changes = new MutationObserver(syncDock);
   changes.observe(sourceNav, { subtree: true, childList: true, characterData: true,
     attributes: true, attributeFilter: ['aria-current', 'aria-label', 'class'] });
-  compact.addEventListener('change', positionNavigation);
-  positionNavigation();
   syncDock();
 
   const navigation = '#campusNav button, [data-campus-tab], [data-campus-event], [data-campus-notice], [data-event-proposal], [data-suggestion-view], [data-school-section], [data-announcement-room], [data-linked-announcement]';

@@ -95,7 +95,7 @@ function studentHome(){
  return title('내 생활관',label(person),weekControl())+
   `<section class="hero"><div class="hero-content"><h2>${e(residence(person))}</h2>
   <p class="subtle">${day(sunday)} 일요일 오후 8시 입실 마감</p></div>${button('입실·외박 보기','go-attendance',{style:'primary'})}</section>
-  <div class="grid-two">${panel('이번 입실 상태',statusBadges(row)+`<p>${row?.actualAt?'실제 입실 '+clock(row.actualAt):'아직 실제 입실 시간이 기록되지 않았습니다.'}</p>`)}
+  <div class="grid-two student-summary">${panel('이번 입실 상태',statusBadges(row)+`<p>${row?.actualAt?'실제 입실 '+clock(row.actualAt):'아직 실제 입실 시간이 기록되지 않았습니다.'}</p>`)}
   ${panel('누적 벌점',`<div class="stat highlight"><strong>${points(person.id)}<small>점</small></strong></div>`,button('내역 보기','go-penalties',{style:'plain small'}))}</div>`;
 }
 function studentsView(){

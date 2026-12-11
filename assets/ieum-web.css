@@ -147,13 +147,11 @@ body :is(button, a, summary, input, select, textarea):focus-visible {
 }
 .ieum-visibility { color: #475569; background: #edf1f6; }
 .ieum-visibility[data-visibility="public"] { color: var(--ieum-accent-dark); background: var(--ieum-tint); }
-.ieum-rail, .ieum-pinned, .ieum-desk-section {
+.ieum-rail, .ieum-desk-section {
   border-color: var(--ieum-line);
   border-radius: var(--ieum-radius);
   background: var(--ieum-paper);
 }
-.ieum-home-extras { align-content: start; }
-.ieum-pinned-head > div > span { display: none; }
 .ieum-nav-label { margin-top: 4px; }
 .ieum-nav button { min-height: 40px; border-radius: var(--ieum-control-radius); color: var(--ieum-ink); }
 .ieum-nav button svg { color: var(--ieum-program-accent); }
@@ -169,7 +167,7 @@ body :is(button, a, summary, input, select, textarea):focus-visible {
 .ieum-desk-head h1 { color: var(--ieum-navy); font-size: var(--ieum-heading); letter-spacing: -0.035em; }
 .ieum-desk-head p { color: var(--ieum-muted); }
 .ieum-desk-head .btn { color: var(--ieum-accent-dark); }
-.ieum-desk-section h2, .ieum-pinned h2 { font-size: var(--ieum-section-heading); color: var(--ieum-navy); }
+.ieum-desk-section h2 { font-size: var(--ieum-section-heading); color: var(--ieum-navy); }
 .ieum-program-directory { padding-bottom: 5px; }
 .ieum-program-grid:is(ul) {
   display: grid;
@@ -240,7 +238,6 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
 }
 .ieum-dorm-dialog::backdrop { background: rgb(34 28 48 / 32%); backdrop-filter: none; }
 .ieum-dorm-bar { min-height: 45px; padding-inline: 16px; border-color: var(--ieum-program-line); }
-.ieum-dorm-bar strong { color: var(--ieum-program-ink); font-size: 0.875rem; }
 
 /* The home page uses a reading layout while program screens keep their task navigation. */
 #studentPortal:not(.hidden):has(#ieumWorkspace.ieum-home-page:not(.hidden)) {
@@ -257,19 +254,9 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   padding-inline: var(--ieum-safe-left) var(--ieum-safe-right);
 }
 #ieumWorkspace.ieum-home-page:not(.hidden) { grid-template-columns: minmax(0, 1fr); gap: 22px; }
-#ieumWorkspace.ieum-home-page:has(> .ieum-home-extras:not(.hidden)) {
-  grid-template-columns: minmax(0, 1fr) clamp(240px, 24vw, 310px);
-  align-items: start;
-}
-#ieumWorkspace.ieum-home-page :is(.ieum-desk-main, .ieum-home-extras) {
+#ieumWorkspace.ieum-home-page .ieum-desk-main {
   overflow: visible;
   scrollbar-gutter: auto;
-}
-#ieumWorkspace.ieum-home-page > .ieum-home-extras:not(.hidden) {
-  position: sticky;
-  inset-block-start: calc(65px + env(safe-area-inset-top));
-  grid-template-columns: minmax(0, 1fr);
-  align-self: start;
 }
 .ieum-desktop-home-menu { display: inline-flex; }
 
@@ -284,7 +271,7 @@ html:has(#ieumDormDialog[open]) { overflow: hidden; scrollbar-gutter: auto; }
   padding-inline: var(--ieum-safe-left) var(--ieum-safe-right);
 }
 #ieumWorkspace.ieum-detail-page:not(.hidden) { grid-template-columns: minmax(0, 1fr); }
-#ieumWorkspace.ieum-detail-page :is(.ieum-desk-main, .ieum-home-extras) { overflow: visible; scrollbar-gutter: auto; }
+#ieumWorkspace.ieum-detail-page .ieum-desk-main { overflow: visible; scrollbar-gutter: auto; }
 .ieum-detail-page .ieum-desk-head { flex-wrap: wrap; gap: 14px; padding: 12px 0 22px; }
 .ieum-detail-page .ieum-desk-head > div { min-width: 0; }
 .ieum-detail-page .ieum-desk-head p { margin-top: 8px; line-height: 1.6; }
@@ -342,10 +329,9 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
 .ieum-home-album .ieum-album-photos li { flex-basis: 124px; }
 .ieum-home-album .ieum-album-image { height: 80px; }
 .ieum-home-album .ieum-album-photos strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
-.ieum-schedule-tools { display: flex; align-items: center; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 12px; }
-.ieum-calendar-day.is-adjusted { background: #d5f4eb; color: #146351; }
-.ieum-calendar-day.is-adjusted::after { background: #248476; }
-.ieum-calendar-source.is-adjusted { background: #e0f5ee; color: #175d50; margin-inline: 4px; }
+.ieum-schedule-add { display: flex; width: fit-content; min-height: 44px; margin: 12px 0 0 auto; }
+.ieum-calendar-day.is-adjusted { background: #e4eeff; color: #1e4f93; }
+.ieum-calendar-day.is-adjusted::after { background: #316abf; }
 .ieum-schedule-edit { margin-inline-start: 4px; min-height: 40px; padding-inline: 8px; }
 
 #ieumWebMenu .ieum-nav { display: grid; grid-template-columns: minmax(0, 1fr); gap: 13px; }
@@ -842,9 +828,6 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
   .ieum-chat-form textarea,
   .ieum-dm :is(input, textarea) { min-width: 0; max-width: 100%; font-size: 16px; }
 
-  .ieum-calendar-buttons { grid-template-columns: repeat(3, minmax(37px, auto)); }
-  .ieum-calendar-buttons .btn { width: auto; }
-
   .ieum-timetable-scroll {
     max-width: 100%;
     overflow-x: auto;
@@ -879,10 +862,24 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
     overscroll-behavior: contain;
   }
 
-  .ieum-meal-date-controls input,
-  .ieum-schedule-controls input { min-width: 0; max-width: 100%; }
+  .ieum-meal-toolbar,
+  .ieum-schedule-controls { grid-template-columns: minmax(0, 1fr); }
+  .ieum-meal-date-controls { grid-template-columns: 44px minmax(0, 1fr) 44px; }
+  .ieum-meal-actions,
+  .ieum-calendar-buttons { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ieum-calendar-buttons { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  dialog.modal :is(.ieum-meal-toolbar, .ieum-schedule-controls, .ieum-timetable-controls) :is(input, select, .btn) {
+    box-sizing: border-box;
+    width: 100%;
+    min-width: 0;
+    min-height: 44px;
+    font-size: 16px;
+  }
+  :is(.ieum-meal-date-controls, .ieum-schedule-controls) input::-webkit-date-and-time-value { text-align: start; }
   .ieum-timetable-scroll .ieum-timetable { min-width: 520px; }
-  .ieum-timetable-controls .field { flex: 1; }
+  .ieum-timetable-controls { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .ieum-timetable-controls .field { min-width: 0; }
+  .ieum-timetable-period { grid-column: 1 / -1; margin-left: 0; }
   .ieum-dm-panel { height: clamp(320px, calc(100dvh - 216px), 670px); }
 
   .ieum-dm-peer { flex-wrap: wrap; }
@@ -895,8 +892,6 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
 
 @media (max-width: 390px) {
   #studentPortal .own-topbar .school-identity span { font-size: 11px; }
-  .ieum-schedule-controls { grid-template-columns: minmax(0, 1fr); }
-  .ieum-schedule-controls .ieum-calendar-buttons { justify-self: end; }
 }
 
 html:has(#studentPortal.ieum-document-mode:not(.hidden)) { overflow: hidden; scrollbar-gutter: auto; }

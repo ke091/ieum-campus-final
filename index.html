@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-7msgWT0Rrill75VPYYezEr3HSN6PPAPgVF/90cqgbWE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-vbb5GpVUxqyEWypKavYMVh7rGwrDXabJiW0LlZfIB0M='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -62,7 +62,6 @@ html{scrollbar-gutter:stable}
 .ieum-meal-toolbar input{width:100%;min-width:0}
 .ieum-meal-date-controls .btn{display:grid;place-items:center;padding:0;font-size:20px;line-height:1}
 .ieum-meal-actions .btn{padding:0 12px;white-space:nowrap}
-@media(max-width:470px){.ieum-meal-toolbar{grid-template-columns:minmax(0,1fr)}.ieum-meal-actions{justify-content:flex-end}}
 .meal-card ul{margin:5px 0;padding-left:20px}
 .meal-card li{overflow-wrap:anywhere}
 .meal-source{display:inline-block;margin-top:12px;color:#023f8f;text-decoration:underline}
@@ -271,9 +270,10 @@ html{scrollbar-gutter:stable}
 .ieum-program-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:8px}
 .modal.ieum-dorm-dialog{width:min(1240px,calc(100% - 28px));max-width:none;height:min(900px,calc(100dvh - 28px));max-height:none;margin:auto;overflow:hidden;background:#f3f4f9}
 .ieum-dorm-layout{height:100%;display:grid;grid-template-rows:auto minmax(0,1fr)}
-.ieum-dorm-bar{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 14px;background:#fff;border-bottom:1px solid #dfe3ed}
+.ieum-dorm-bar{display:flex;align-items:center;padding:4px 14px;background:#fff;border-bottom:1px solid #dfe3ed}
+.ieum-dorm-bar .ieum-home-brand{min-width:44px;min-height:44px;justify-content:center}
 .ieum-dorm-frame{width:100%;height:100%;border:0}
-@media(max-width:620px){.modal.ieum-dorm-dialog{width:100%;height:100dvh;margin:0;border:0;border-radius:0}.ieum-dorm-bar{padding-top:max(8px,env(safe-area-inset-top))}}
+@media(max-width:620px){.modal.ieum-dorm-dialog{width:100%;height:100dvh;margin:0;border:0;border-radius:0}.ieum-dorm-bar{padding-top:max(4px,env(safe-area-inset-top));padding-inline:max(12px,env(safe-area-inset-left)) max(12px,env(safe-area-inset-right))}}
 .ieum-home-links{margin-top:10px}
 .ieum-calendar{margin-top:12px;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:3px;text-align:center}
 .ieum-calendar>span{border-radius:5px;padding:5px 0;min-height:28px}
@@ -320,15 +320,14 @@ html{scrollbar-gutter:stable}
 
 #ieumStudentMain{max-width:1480px;padding:20px 24px 38px}
 .ieum-workspace{display:grid;grid-template-columns:200px minmax(0,1fr) minmax(258px,296px);gap:18px;align-items:start;--green:#023f8f;--green-dark:#082f62;--mint:#e8f2ff;--line:#dfebf8}
-.ieum-rail,#ieumWorkspace > .ieum-home-extras{position:sticky;top:80px}
-.ieum-home-extras{display:grid;gap:14px;min-width:0}
+.ieum-rail{position:sticky;top:80px}
 #eventQuestionsDialog{width:min(640px,calc(100% - 24px));max-width:640px}
 .ieum-event-question-heading{display:flex;align-items:center;justify-content:space-between;gap:8px}
 .ieum-event-question-heading h3{margin:0}
 .ieum-event-question p{white-space:pre-wrap;overflow-wrap:anywhere}
 .ieum-event-answer{border-left:3px solid #a5c8f0;background:#edf5ff;border-radius:8px;padding:9px 12px;margin-top:8px}
 .ieum-event-answer p{margin:4px 0 0}
-.ieum-rail,.ieum-pinned{padding:14px 12px;border:1px solid #dce8f7;border-radius:14px;background:#fff}
+.ieum-rail{padding:14px 12px;border:1px solid #dce8f7;border-radius:14px;background:#fff}
 .ieum-rail-brand{display:flex;align-items:center;gap:8px;padding:7px 6px 15px}
 .ieum-rail-brand>span,.ieum-feature-icon{display:grid;place-items:center;flex:0 0 32px;width:32px;height:32px;border-radius:9px;color:#023f8f;background:#e8f2ff}
 .ieum-rail-brand strong,.ieum-rail-brand small{display:block}
@@ -358,19 +357,17 @@ html{scrollbar-gutter:stable}
 .ieum-workspace .ieum-participation .campus-tile:hover{background:#f8fbff;box-shadow:0 2px 8px #174d861a}
 .ieum-home-shortcuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,155px),1fr));gap:8px;margin-top:9px}
 .ieum-home-shortcuts .btn{display:flex;justify-content:space-between;min-height:40px;text-align:left;color:#164979}
-.ieum-desk-section h2,.ieum-pinned h2{margin:0;color:#023f8f;font-size:15px}
+.ieum-desk-section h2{margin:0;color:#023f8f;font-size:15px}
 .ieum-desk-section p{margin:5px 0}
 .ieum-desk-section .text-btn,.ieum-source{color:#023f8f}
 .ieum-desk-section h3{overflow-wrap:anywhere}
-.ieum-desk-section header,.ieum-pinned-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
-.ieum-pinned-head span{font-size:11px;color:#516a86}
-.ieum-month{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:9px;color:#24466b}
-.ieum-month strong{font-size:13px;white-space:nowrap}
-.ieum-calendar-buttons{display:grid;grid-template-columns:repeat(3,36px);gap:4px;flex:none}
-.ieum-calendar-buttons .btn{display:grid;place-items:center;width:36px;height:36px;min-height:36px;padding:0;line-height:1;font-size:13px;color:#023f8f;white-space:nowrap}
+.ieum-desk-section header{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.ieum-calendar-buttons{display:grid;grid-template-columns:repeat(3,40px);gap:6px}
+.ieum-calendar-buttons .btn{display:grid;place-items:center;width:100%;min-height:40px;padding:0;line-height:1;font-size:13px;color:#023f8f;white-space:nowrap}
 .ieum-calendar-buttons .btn[aria-label]{font-size:20px}
 .ieum-schedule-controls{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:end}
-.ieum-schedule-controls input{height:36px;min-height:36px;min-width:0}
+.ieum-schedule-controls .field{min-width:0}
+.ieum-schedule-controls input{width:100%;height:40px;min-height:40px;min-width:0;margin:0}
 #studentPortal .own-topbar{padding-inline:clamp(14px,2vw,26px)}
 .ieum-bareun-actions{align-items:center;gap:10px}
 .ieum-manage-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(175px,100%),1fr));gap:9px}
@@ -412,8 +409,6 @@ html{scrollbar-gutter:stable}
 @media(max-width:680px){.ieum-student-row{grid-template-columns:minmax(75px,.6fr) minmax(100px,1fr)}.ieum-student-state,.ieum-student-actions{grid-column:1/-1}}
 .ieum-attachments .text-btn{color:#023f8f;text-align:left}
 .ieum-delete{color:#9a333b}
-.ieum-pinned .ieum-event-list{max-height:125px;overflow:auto;font-size:12px}
-.ieum-pinned #pinnedStatus{margin:8px 0 3px}
 .ieum-replies{margin-top:9px;border-top:1px solid #e3edf8;padding-top:6px}
 .ieum-replies summary{font-size:13px;color:#023f8f;font-weight:650;cursor:pointer}
 .ieum-replies .campus-item{padding:6px 8px;margin:4px 0;background:#f5f9ff}
@@ -517,13 +512,12 @@ html{scrollbar-gutter:stable}
   #ieumStudentMain:has(#ieumWorkspace:not(.hidden)){display:flex;flex:1;min-height:0;width:100%}
   #ieumWorkspace:not(.hidden){width:100%;min-height:0;align-items:stretch}
   #ieumWorkspace .ieum-rail{position:static;min-height:0;align-self:start;max-height:100%;overflow-y:auto}
-  #ieumWorkspace > .ieum-home-extras{position:static}
-  #ieumWorkspace .ieum-desk-main,#ieumWorkspace > .ieum-home-extras{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
+  #ieumWorkspace .ieum-desk-main{min-height:0;min-width:0;overflow-y:auto;overflow-x:hidden;
     overscroll-behavior-y:contain;scrollbar-gutter:stable}
 }
 @media(max-width:760px){
   .ieum-workspace{grid-template-columns:minmax(0,1fr)}
-  .ieum-rail,#ieumWorkspace > .ieum-home-extras{position:static}
+  .ieum-rail{position:static}
   .ieum-nav{display:flex;flex-wrap:wrap}
   .ieum-nav-label{width:100%}
   .ieum-desk-head{padding:13px}
@@ -539,7 +533,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=home-sections-1">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=calendar-button-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -651,18 +645,6 @@ html{scrollbar-gutter:stable}
     <div id="campusContent"></div>
     <p class="campus-status small" id="campusStatus" role="status"></p>
   </section>
-  <aside class="ieum-home-extras hidden" id="ieumHomeExtras" aria-label="학사일정">
-    <section id="ieumPinned" class="ieum-pinned" aria-label="고정 학사일정">
-    <div class="ieum-pinned-head"><div><span>학교 일정</span><h2>학사일정</h2></div><button type="button" class="icon-btn" data-campus-calendar aria-label="큰 달력 열기"><svg aria-hidden="true"><use href="#i-calendar"/></svg></button></div>
-    <div class="ieum-month"><strong id="pinnedMonth"></strong><div class="ieum-calendar-buttons" aria-label="달력 이동">
-      <button type="button" class="btn secondary" data-pin-shift="-1" aria-label="이전 달">‹</button><button type="button" class="btn secondary" data-pin-today>오늘</button><button type="button" class="btn secondary" data-pin-shift="1" aria-label="다음 달">›</button>
-    </div></div>
-    <div id="pinnedCalendar" class="ieum-calendar" role="img" aria-label="학사일정 달력"></div>
-    <ul id="pinnedEvents" class="ieum-event-list"></ul>
-    <p class="small muted" id="pinnedStatus" role="status"></p>
-    <a class="small ieum-source" href="http://cnsm.cnehs.kr/schdList.do?m=1202&amp;s=yes" target="_blank" rel="noopener noreferrer">학교 누리집 학사일정 ↗</a>
-    </section>
-  </aside>
 </div><section id="ownDiscipline" class="hidden" aria-label="바른 학생 생활지도" tabindex="-1" data-ieum-theme="green">
   <div class="ieum-bareun-bar">
     <header class="ieum-bareun-heading"><div class="ieum-program-heading">
@@ -733,10 +715,7 @@ html{scrollbar-gutter:stable}
       </div>
     </div>
     <div id="scheduleCalendar" class="ieum-calendar" role="img" aria-label="학사일정 달력"></div>
-    <div class="ieum-schedule-tools">
-      <span class="ieum-calendar-source is-adjusted"><span aria-hidden="true">●</span> 이음 수정 일정</span>
-      <button type="button" class="btn secondary hidden" id="scheduleAdd" data-schedule-add>일정 추가</button>
-    </div>
+    <button type="button" class="btn secondary ieum-schedule-add hidden" id="scheduleAdd" data-schedule-add>일정 추가</button>
     <ul id="scheduleEvents" class="ieum-event-list"></ul>
     <p class="campus-status small" id="scheduleStatus" role="status"></p>
     <div class="campus-field-row">
@@ -1052,9 +1031,9 @@ html{scrollbar-gutter:stable}
 
 <dialog id="ownPasswordDialog" class="modal" aria-labelledby="ownPasswordTitle"><form id="ownPasswordForm"><div class="modal-head"><h2 id="ownPasswordTitle">비밀번호 변경</h2><button class="icon-btn" type="button" data-close="ownPasswordDialog" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div><div class="modal-body stack"><div class="field"><label for="ownCurrentPassword">현재 비밀번호</label><input id="ownCurrentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="ownNewPassword">새 비밀번호 · 4자 이상</label><input id="ownNewPassword" type="password" minlength="4" autocomplete="new-password" required></div><div class="field"><label for="ownConfirmPassword">새 비밀번호 확인</label><input id="ownConfirmPassword" type="password" minlength="4" autocomplete="new-password" required></div><p id="ownPasswordError" class="form-error" role="alert"></p></div><div class="modal-footer"><button class="btn primary">변경</button></div></form></dialog>
 <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
-<dialog id="ieumDormDialog" class="modal ieum-dorm-dialog" data-ieum-theme="lavender" aria-labelledby="ieumDormTitle">
+<dialog id="ieumDormDialog" class="modal ieum-dorm-dialog" data-ieum-theme="lavender" aria-label="보금자리">
   <div class="ieum-dorm-layout"><header class="ieum-dorm-bar">
-    <strong id="ieumDormTitle">보금자리</strong></header>
+    <button type="button" class="school-identity ieum-home-brand" data-ieum-home-link aria-label="충남반도체마이스터고등학교 · 이음 홈"><img class="school-logo" data-school-logo width="38" height="38" alt=""></button></header>
     <iframe id="ieumDormFrame" class="ieum-dorm-frame" title="보금자리 기숙사 관리" referrerpolicy="no-referrer"></iframe>
   </div>
 </dialog>
@@ -1620,7 +1599,7 @@ function openDorm(view = 'home', restoring = false) {
   dormOpenCount++;
   dormInitialState = api('/campus/dorm',{signal:AbortSignal.timeout(12000)})
     .then(result=>({result}),error=>({status:error.status||503,error:error.status?error.message:'기숙사 서버에 연결할 수 없습니다.'}));
-  frame.location.replace(new URL('./assets/bogeumjari/index.html?v=monthly-1#' + view, location.href));
+  frame.location.replace(new URL('./assets/bogeumjari/index.html?v=summary-1#' + view, location.href));
   showDialog('ieumDormDialog');
 }
 $('ieumDormDialog').addEventListener('cancel', event => {
@@ -1745,7 +1724,6 @@ function resetCampus() {
   setCouncilAccess(false);
   showMessageBadge();
   $('campusContent').replaceChildren();
-  $('ieumHomeExtras').classList.add('hidden');
   $('managedDutyRegister').classList.add('hidden');
   $('ieumStaffExtras').replaceChildren();
   $('councilAccountRows').replaceChildren();
@@ -1840,6 +1818,7 @@ function campusSuggestions(suggestions, manage, eventProposal = false, publicVie
 
 function goIeumHome() {
   if (!service.token) return;
+  if ($('ieumDormDialog').open) closeDialog('ieumDormDialog');
   if (service.user?.kind === 'staff') showStaffHome(true);
   else showOwnPortal('home', {});
   window.scrollTo({top:0, behavior:'instant'});
@@ -1933,7 +1912,6 @@ async function showCampus(page, message = '', target, fromBack = false) {
   campus.target = location;
   $('ieumWorkspace').classList.toggle('ieum-home-page', page === 'home');
   $('ieumWorkspace').classList.toggle('ieum-detail-page', page !== 'home');
-  showCampusExtras();
   if (locationChanged) {
     $('campusSurface').scrollTop=0;
     window.scrollTo(0,0);
@@ -2060,13 +2038,6 @@ async function showCampus(page, message = '', target, fromBack = false) {
   await loadItems(true);
 }
 
-function showCampusExtras() {
-  const extras = $('ieumHomeExtras');
-  const showCalendar = campus.page==='home' && !campusCompact.matches && !$('studentPortal').classList.contains('hidden');
-  extras.classList.toggle('hidden', !showCalendar);
-  if(showCalendar && !workspace.month)loadPinnedCalendar();
-}
-
 function showStaffHome(open, restoring = false) {
   if (open && (councilAccount() || teacherAccount())) {
     showOwnPortal('home');
@@ -2191,7 +2162,7 @@ function shiftMealDate(days) {
   }
 }
 
-function renderCalendar(month, events, prefix = 'schedule', holidays = []) {
+function renderCalendar(month, events, holidays = []) {
   const [year, number] = month.split('-').map(Number);
   const first = new Date(Date.UTC(year, number - 1, 1)).getUTCDay();
   const days = new Date(Date.UTC(year, number, 0)).getUTCDate();
@@ -2206,23 +2177,22 @@ function renderCalendar(month, events, prefix = 'schedule', holidays = []) {
     const vacation=matches.find(event=>event.vacation);
     const calendarEvent=matches.some(event=>event.source==='student-council'||/캠프|camp\b|행사|축제|체육대회|체험학습|설명회|발표회|콘서트/i.test(event.name));
     const weekdayHoliday=day>0&&day<6&&redDays.has(date);
-    const adjusted=matches.filter(event=>event.changed);
-    const tint=adjusted.length?' is-adjusted':vacation?' is-vacation':weekdayHoliday?' is-weekday-holiday':calendarEvent?' is-calendar-event':day===0?' is-holiday':day===6?' is-saturday':'';
-    const label=adjusted.length ? adjusted.map(event=>event.name).join(', ') : vacation?.name;
+    const adjusted=matches.some(event=>event.changed);
+    const tint=adjusted?' is-adjusted':vacation?' is-vacation':weekdayHoliday?' is-weekday-holiday':calendarEvent?' is-calendar-event':day===0?' is-holiday':day===6?' is-saturday':'';
+    const label=vacation?.name;
     return `<span class="ieum-calendar-day${matches.length ? ' has-event' : ''}${date === today ? ' is-today' : ''}${tint}" data-date="${date}"${label ? ` title="${esc(label)}" aria-label="${number}월 ${index + 1}일 ${esc(label)}"` : ''}>${index + 1}</span>`;
   }).join('');
-  $(prefix + 'Calendar').innerHTML = weekday + blanks + cells;
-  $(prefix + 'Calendar').setAttribute('aria-label', `${year}년 ${number}월 달력`);
+  $('scheduleCalendar').innerHTML = weekday + blanks + cells;
+  $('scheduleCalendar').setAttribute('aria-label', `${year}년 ${number}월 달력`);
   const calendarDate=date=>{
     const [,month,day]=date.split('-').map(Number);
     return `<time datetime="${esc(date)}">${month}월 ${day}일</time>`;
   };
-  $(prefix + 'Events').innerHTML = events.map((event,index) => `<li${event.vacation ? ' class="ieum-calendar-vacation"' : ''}>
+  $('scheduleEvents').innerHTML = events.map((event,index) => `<li${event.vacation ? ' class="ieum-calendar-vacation"' : ''}>
     <span class="ieum-calendar-date">${calendarDate(event.date)}${event.endDate ? ' ~ '+calendarDate(event.endDate) : ''}</span> · ${event.source==='student-council'
       ? `<button type="button" class="text-btn ieum-calendar-event-link" data-campus-event="${Number(event.eventId)}">${esc(event.name)}</button> <span class="ieum-calendar-source is-council">학생회 행사</span>`
       : esc(event.name)+(event.source==='school' ? ' <span class="ieum-calendar-source">누리집</span>' : '')}
-    ${event.changed ? '<span class="ieum-calendar-source is-adjusted">이음 수정</span>' : ''}
-    ${prefix==='schedule' && canPublish() && event.editKey ? `<button class="text-btn ieum-schedule-edit" type="button"
+    ${canPublish() && event.editKey ? `<button class="text-btn ieum-schedule-edit" type="button"
       data-schedule-edit="${index}" aria-label="${esc(event.name)} 수정">수정</button>` : ''}</li>`).join('');
 }
 
@@ -2249,7 +2219,7 @@ async function loadSchedule() {
     const data = await api('/campus/schedule?month=' + encodeURIComponent(month), { signal: AbortSignal.timeout(16000) });
     if (request !== scheduleRequest) return;
     shownSchedule = data.events;
-    renderCalendar(month, data.events,'schedule',data.holidays);
+    renderCalendar(month, data.events,data.holidays);
     $('scheduleStatus').textContent = scheduleStatusText(data);
   } catch (error) {
     if (request === scheduleRequest) $('scheduleStatus').textContent = error.message;
@@ -2296,7 +2266,6 @@ async function saveScheduleEdit(event) {
     closeDialog('scheduleEditDialog');
     if(action==='save')$('scheduleMonth').value=date.slice(0,7);
     await loadSchedule();
-    if(campus.page==='home'&&!$('pinnedCalendar').closest('.hidden'))loadPinnedCalendar(workspace.month||schoolDate().slice(0,7),true);
   }catch(error){$('scheduleEditStatus').textContent=error.message;}
   finally{buttons.forEach(button=>button.disabled=false);}
 }
@@ -2913,7 +2882,7 @@ function initParticipation() {
   $('participationDialog').addEventListener('close', resetParticipation);
 }
 
-const workspace = { items: [], replies: new Map(), month: '', pinRequest: 0, calendarChecked: 0, calendarData: '' };
+const workspace = { items: [], replies: new Map() };
 
 const canPublish = () => councilAccount();
 
@@ -2954,7 +2923,6 @@ async function deleteCampusItem(button) {
       const events = target === 'events';
       await post(events ? '/campus/events' : '/campus/moderation', {target,id:Number(id),room,action:'delete'});
       if (request !== campus.request) return;
-      if (events) loadPinnedCalendar(workspace.month || undefined);
       if (target === 'chat') refreshChat();
       else if (target === 'reply') {
         const thread = document.querySelector(`[data-ieum-thread="${Number(postId)}"]`);
@@ -3180,27 +3148,6 @@ async function showCampusManagement(request) {
   } catch (error) { if (request === campus.request) $('ieumDataCounts').textContent = error.message; }
 }
 
-async function loadPinnedCalendar(month = schoolDate().slice(0, 7), quiet = false) {
-  const request = ++workspace.pinRequest;
-  const changed = month !== workspace.month;
-  workspace.month = month;
-  workspace.calendarChecked = Date.now();
-  const [year, number] = month.split('-').map(Number);
-  $('pinnedMonth').textContent = `${year}년 ${number}월`;
-  if (!quiet) $('pinnedStatus').textContent = '일정 확인 중…';
-  if (changed) { workspace.calendarData = ''; renderCalendar(month, [], 'pinned'); }
-  try {
-    const data = await api('/campus/schedule?month=' + encodeURIComponent(month), { signal: AbortSignal.timeout(16000) });
-    if (request !== workspace.pinRequest) return;
-    const signature=JSON.stringify([data.events,data.holidays]);
-    if (signature !== workspace.calendarData) {
-      renderCalendar(month, data.events, 'pinned',data.holidays);
-      workspace.calendarData=signature;
-    }
-    $('pinnedStatus').textContent = scheduleStatusText(data);
-  } catch (error) { if (request === workspace.pinRequest) $('pinnedStatus').textContent = error.message; }
-}
-
 function workspaceEventCards(items) {
   if (!items.length) return '<p class="muted">등록된 행사가 없습니다.</p>';
   return items.map(item => `<article class="campus-item">
@@ -3341,7 +3288,6 @@ async function saveWorkspaceEditor(event) {
       const thread = document.querySelector(`[data-ieum-thread="${Number(postId)}"]`);
       if (thread) loadWorkspaceReplies(thread);
     } else {
-      if (kind === 'events') loadPinnedCalendar(workspace.month || undefined);
       showCampus(campus.page,'저장했습니다.');
     }
   } catch (error) { $('ieumEditStatus').textContent = error.message; }
@@ -3351,24 +3297,14 @@ async function saveWorkspaceEditor(event) {
 function resetWorkspace() {
   workspace.items = [];
   workspace.replies.clear();
-  workspace.month = '';
-  workspace.pinRequest++;
   if ($('ieumPreviewDialog').open) closeDialog('ieumPreviewDialog');
   resetEventPreview();
-  workspace.calendarChecked = 0;
-  workspace.calendarData = '';
-  for (const id of ['pinnedCalendar','pinnedEvents','pinnedStatus','ieumEditFields']) $(id).replaceChildren();
+  $('ieumEditFields').replaceChildren();
 }
 
 function initWorkspace() {
-  setInterval(() => {
-    if (workspace.month && campusParticipant() && !$('ieumHomeExtras').classList.contains('hidden') &&
-        !document.hidden && Date.now()-workspace.calendarChecked>=30000) {
-      loadPinnedCalendar(workspace.month,true);
-    }
-  },5000);
   document.addEventListener('click', async event => {
-    const button = event.target.closest('[data-ieum-edit],[data-ieum-prompt],[data-pin-shift],[data-pin-today],[data-ieum-delete],[data-event-file],[data-draft-preview]');
+    const button = event.target.closest('[data-ieum-edit],[data-ieum-prompt],[data-ieum-delete],[data-event-file],[data-draft-preview]');
     if (!button || !service.user) return;
     if (button.dataset.ieumDelete) deleteCampusItem(button);
     else if (button.dataset.eventFileAction === 'preview') showEventPreview(button.dataset.fileName,()=>fetchEventFile(button),true);
@@ -3377,15 +3313,10 @@ function initWorkspace() {
       const file = $('ieumEditForm').elements.files.files[Number(button.dataset.draftPreview)];
       if (file) showEventPreview(file.name,()=>file,false);
     }
-    else if ('pinToday' in button.dataset) loadPinnedCalendar();
     else if (button.dataset.ieumEdit) openWorkspaceEditor(button.dataset.ieumEdit,Number(button.dataset.id),Number(button.dataset.postId));
     else if (button.dataset.ieumPrompt) {
       await showCampus('board');
       openWorkspaceEditor('board',0,0,'이번 주 한마디');
-    } else if (workspace.month) {
-      const [year, number] = workspace.month.split('-').map(Number);
-      const month = new Date(Date.UTC(year,number - 1 + Number(button.dataset.pinShift),1));
-      if (month.getUTCFullYear() >= 2000 && month.getUTCFullYear() <= 2099) loadPinnedCalendar(month.toISOString().slice(0,7));
     }
   });
   document.addEventListener('toggle', event => {
@@ -3972,8 +3903,6 @@ function initChatAndNurijip() {
   const refreshSchoolSources = () => {
     if (document.hidden || !service.user) return;
     if (campus.page==='nurijip') recheckNurijip?.();
-    if (!$('ieumWorkspace').classList.contains('hidden') && workspace.month &&
-        Date.now()-workspace.calendarChecked >= 5*60000) loadPinnedCalendar(workspace.month);
   };
   window.addEventListener('focus',refreshSchoolSources);
   document.addEventListener('visibilitychange',refreshSchoolSources);
@@ -5417,6 +5346,6 @@ initMessages();
 initSavedLogin();
 initApp();</script>
 <script src="./assets/ieum-xlsx.js" defer></script>
-<script src="./assets/ieum-web.js?v=mobile-dock-1" defer></script>
+<script src="./assets/ieum-web.js?v=calendar-button-1" defer></script>
 </body>
 </html>
