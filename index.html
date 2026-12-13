@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-pzwpcYw0ODoOFA7B2t+OSS6w60n6V0IdSdzOKM28nlk='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6Yub3fba7BEKPn6GHvndqKGeEKENXwNF1A8Ubk348J0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -533,7 +533,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=records-2">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=records-3">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -713,6 +713,15 @@ html{scrollbar-gutter:stable}
         </div>
       </div>
     </form>
+    <div class="ieum-history-selection" id="campusHistorySelection" hidden>
+      <strong id="campusHistorySelected" aria-live="polite">0건 선택</strong>
+      <div class="ieum-history-file-actions">
+        <button type="button" class="btn secondary" id="campusHistorySelectPage">보이는 기록 선택</button>
+        <button type="button" class="btn secondary" id="campusHistoryClear">선택 해제</button>
+        <button type="button" class="btn primary" id="campusHistoryBackup">선택 백업 ZIP</button>
+        <button type="button" class="btn secondary ieum-delete" id="campusHistoryDelete">백업한 기록 삭제</button>
+      </div>
+    </div>
     <p class="small muted" id="campusHistoryStatus" role="status"></p>
     <ul class="ieum-history-list" id="campusHistoryRows"></ul>
     <button type="button" class="btn secondary ieum-history-more" id="campusHistoryMore" hidden>이전 기록 더 보기</button>
@@ -1392,6 +1401,7 @@ async function showSchoolSignup(invite,form){
   }
 }
 function setAuthTab(tab){
+  hidePasswords($('loginDialog'));
   if(tab==='staff')tab='council';
   authTab=tab;
   for(const [name,id] of Object.entries({choose:'entryChoose',council:'councilLoginForm',student:'studentLoginForm',teacher:'teacherLoginForm',register:'registrationForm'})){
@@ -1422,6 +1432,48 @@ function setAuthTab(tab){
   ['studentLoginError','councilLoginError','teacherLoginError','registrationError'].forEach(id=>$(id).textContent='');
   loadSavedLogin(tab);
 }
+function setPasswordVisibility(button,visible) {
+  const input = $(button.getAttribute('aria-controls'));
+  input.type = visible ? 'text' : 'password';
+  button.setAttribute('aria-pressed',String(visible));
+  button.setAttribute('aria-label',visible?'비밀번호 숨기기':'비밀번호 표시');
+}
+
+function hidePasswords(container) {
+  container.querySelectorAll?.('.ieum-password-toggle[aria-pressed=true]').forEach(button=>setPasswordVisibility(button,false));
+}
+
+function initPasswordVisibility() {
+  const fields = document.querySelectorAll('input[type=password]:not(#registrationPassword)');
+  for (const [index,input] of fields.entries()) {
+    if (!input.id) input.id = 'ieumPasswordField'+index;
+    const label = input.parentElement;
+    if (label.matches('label.field')) {
+      const container = document.createElement('div');
+      container.className = label.className;
+      label.removeAttribute('class');
+      label.htmlFor = input.id;
+      label.before(container);
+      container.append(label,input);
+    }
+    const row = document.createElement('span');
+    row.className = 'ieum-password-row';
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'ieum-password-toggle';
+    button.setAttribute('aria-controls',input.id);
+    button.setAttribute('aria-pressed','false');
+    button.setAttribute('aria-label','비밀번호 표시');
+    button.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 12s3.6-6.5 10-6.5S22 12 22 12s-3.6 6.5-10 6.5S2 12 2 12Z"/><circle cx="12" cy="12" r="2.6"/><path d="m4 4 16 16" stroke-linecap="round"/></svg>';
+    button.addEventListener('click',()=>setPasswordVisibility(button,input.type==='password'));
+    input.before(row);
+    row.append(input,button);
+  }
+  for (const eventName of ['close','reset','submit']) {
+    document.addEventListener(eventName,event=>hidePasswords(event.target),true);
+  }
+}
+
 function renderLogin(){
   if(pendingSchoolInvite()!==null||location.hash==='#register')setAuthTab('register');
   else if(location.hash==='#council-setup')setAuthTab('council');
@@ -2024,8 +2076,8 @@ async function showCampus(page, message = '', target, fromBack = false) {
   const ownHistory = ['notices','events'].includes(page) ? `<button type="button" class="btn secondary" data-campus-history="${page}">지난 기록</button>` : '';
   const header = eventProposal ? workspaceHeader('행사 제안',page==='council'?'학생이 제안한 행사를 확인하고 답변해요.':'학교에서 열렸으면 하는 행사를 학생회에 제안해요.',
     '<button type="button" class="btn secondary" data-campus-tab="suggestions">전체 건의</button>') :
-    workspaceHeader(campusLabels[page],publicView ? '학생들이 공개한 건의를 확인해요.' : descriptions[page],ownHistory + (canEdit ? editorButton(page,labels[page]) :
-      suggestionPage && !publicView?'<button type="button" class="btn secondary" data-event-proposal>행사 제안</button>':''));
+    workspaceHeader(campusLabels[page],publicView ? '학생들이 공개한 건의를 확인해요.' : descriptions[page],canEdit ? editorButton(page,labels[page]) :
+      suggestionPage && !publicView?'<button type="button" class="btn secondary" data-event-proposal>행사 제안</button>':'');
   const suggestionTabs = suggestionPage && (studentLikeAccount() || page === 'council') ? `
     <div class="ieum-suggestion-tabs" role="group" aria-label="건의 목록">
       <button type="button" class="btn secondary" data-suggestion-view="own" aria-pressed="${!publicView}">${page==='council'?'접수된 건의':'내 건의'}</button>
@@ -2037,7 +2089,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
     ${suggestionTabs}
     ${page === 'suggestions' && !publicView ? suggestionEditor(eventProposal) : ''}
     <section class="panel"><div class="panel-head"><h3>${itemId ? {events:'행사 상세',notices:'소식 상세',board:'게시글 상세'}[page] : publicView ? '전체 학생 공개 목록' : eventProposal ? (page==='council'?'접수된 행사 제안':'내 행사 제안') : page === 'council' ? '학생 건의 처리' : '최근 목록'}</h3>
-    ${itemId ? `<button type="button" class="btn secondary" data-campus-tab="${page}">전체 목록</button>` : '<button type="button" class="btn secondary" data-campus-reload>새로고침</button>'}</div>
+    <div class="ieum-history-file-actions">${ownHistory}${itemId ? `<button type="button" class="btn secondary" data-campus-tab="${page}">전체 목록</button>` : '<button type="button" class="btn secondary" data-campus-reload>새로고침</button>'}</div></div>
     <div class="panel-body campus-items" id="campusItems" aria-live="polite"><p class="muted">불러오는 중…</p></div></section>`;
   let previous = '';
   const query = itemId ? '?id='+itemId : eventProposal ? '?'+new URLSearchParams({category:'행사'}) : '';
@@ -2532,6 +2584,13 @@ function revokeCouncilAccount(button) {
 function initCampus() {
   $('campusHistoryForm').addEventListener('submit',event=>{event.preventDefault(); loadCampusHistory();});
   $('campusHistoryMore').addEventListener('click',()=>loadCampusHistory(true));
+  $('campusHistorySelectPage').addEventListener('click',()=>selectHistoryPage());
+  $('campusHistoryClear').addEventListener('click',()=>clearHistorySelection());
+  $('campusHistoryBackup').addEventListener('click',backupHistorySelection);
+  $('campusHistoryDelete').addEventListener('click',deleteHistorySelection);
+  $('campusHistoryRows').addEventListener('change',event=>{
+    if (event.target.matches('[data-history-select]')) selectHistoryRecord(event.target);
+  });
   $('campusHistoryRows').addEventListener('toggle',event=>{
     if (event.target.matches('details[data-history-files]') && event.target.open) loadHistoryFiles(event.target);
   },true);
@@ -3186,7 +3245,7 @@ function openCampusHistory(kind) {
   const manage = kind === 'manage';
   if (!campusParticipant() || (manage && !canManageCampusData())) return;
   campusHistoryView?.controller?.abort();
-  campusHistoryView = {kind:manage?'notices':kind, manage, title:'', count:0, next:null};
+  campusHistoryView = {kind:manage?'notices':kind, manage, title:'', count:0, next:null,selected:new Map(),backup:null};
   $('campusHistoryForm').reset();
   $('campusHistoryForm').querySelector('[type=submit]').disabled = false;
   showDialog('campusHistoryDialog');
@@ -3195,11 +3254,12 @@ function openCampusHistory(kind) {
 
 function switchCampusHistory(kind) {
   const view = campusHistoryView;
-  if (!view || view.exporting || !['notices','events'].includes(kind)) return;
+  if (!view || view.exporting || view.batchBusy || !['notices','events'].includes(kind)) return;
   view.kind = kind;
   view.title = kind==='events'?'학생회 행사 기록':'교내 소식 기록';
   $('campusHistoryTitle').textContent = view.manage ? '기록 관리' : view.title;
   $('campusHistoryKinds').hidden = !view.manage;
+  $('campusHistorySelection').hidden = !view.manage;
   $('campusHistoryKinds').querySelectorAll('[data-history-kind]').forEach(button=>{
     button.setAttribute('aria-pressed',String(button.dataset.historyKind===kind));
   });
@@ -3268,7 +3328,7 @@ function historyExportButtons() {
 
 async function loadCampusHistory(more = false) {
   const view = campusHistoryView;
-  if (!view || view.exporting || (more && !view.next)) return;
+  if (!view || view.exporting || view.batchBusy || (more && !view.next)) return;
   const filters = new URLSearchParams(new FormData($('campusHistoryForm')));
   const from = filters.get('from'), to = filters.get('to');
   if (!more && from && to && from > to) {
@@ -3284,6 +3344,7 @@ async function loadCampusHistory(more = false) {
     view.filters = filters;
     $('campusHistoryRows').replaceChildren();
   }
+  updateHistorySelection(view);
   $('campusHistoryMore').disabled = true;
   $('campusHistoryMore').hidden = !view.next;
   historyExportButtons().forEach(button=>button.disabled=true);
@@ -3292,6 +3353,8 @@ async function loadCampusHistory(more = false) {
     const {items,next} = await fetchCampusHistory(view,view.next,controller.signal);
     if (campusHistoryView !== view || controller.signal.aborted) return;
     $('campusHistoryRows').insertAdjacentHTML('beforeend',items.map(item=>`<li class="ieum-history-record">
+      ${view.manage ? `<input type="checkbox" class="ieum-history-checkbox" data-history-select="${Number(item.id)}"
+        aria-label="${esc(item.title || '제목 없는 기록')} 선택">` : ''}
       <button type="button" class="ieum-history-item" data-history-item="${Number(item.id)}">
         <strong>${esc(item.title || '제목 없는 기록')}</strong>
         <span>${esc(item.date ? (view.kind === 'events' ? item.date.replace('T',' ').slice(0,16) : formatCampusTime(item.date)) : '일정 미정')}${item.author ? ' · '+esc(item.author) : ''}</span>
@@ -3314,14 +3377,16 @@ async function loadCampusHistory(more = false) {
       $('campusHistoryMore').hidden = !view.next;
       $('campusHistoryMore').disabled = false;
       historyExportButtons().forEach(button=>button.disabled=!view.count);
+      updateHistorySelection(view);
     }
   }
 }
 
 async function exportCampusHistory(format) {
   const view = campusHistoryView;
-  if (!view?.count || view.exporting || !canManageCampusData()) return;
+  if (!view?.count || view.exporting || view.batchBusy || !canManageCampusData()) return;
   view.exporting = true;
+  updateHistorySelection(view);
   historyExportButtons().forEach(button=>button.disabled=true);
   $('campusHistoryForm').querySelector('[type=submit]').disabled = true;
   $('campusHistoryMore').disabled = true;
@@ -3370,19 +3435,22 @@ async function exportCampusHistory(format) {
       $('campusHistoryForm').querySelector('[type=submit]').disabled = false;
       historyExportButtons().forEach(button=>button.disabled=false);
       $('campusHistoryMore').disabled = false;
+      updateHistorySelection(view);
     }
   }
 }
 
-async function collectHistoryOriginals(records,signal) {
+async function collectHistoryOriginals(records,signal,hasMetadata = false) {
   const withFiles = records.filter(record=>record.attachments.length);
   const count = withFiles.reduce((total,record)=>total+record.attachments.length,0);
+  if (!count && hasMetadata) return [];
   if (!count) throw Error('조회 범위에 첨부파일이 있는 행사가 없어요.');
   if (count>60) throw Error('한 번에 첨부파일 60개까지 받을 수 있어요. 조회 기간을 좁혀 주세요.');
   const entries = [];
   let totalBytes = 0;
-  for (const {id} of withFiles) {
-    const {attachments=[]} = await fetchHistoryRecord('events',id,signal);
+  for (const record of withFiles) {
+    const {id} = record;
+    const {attachments=[]} = hasMetadata ? record : await fetchHistoryRecord('events',id,signal);
     for (const [index,file] of attachments.entries()) {
       const original = await fetchEventFile({dataset:{eventId:id,eventFile:file.id}},signal);
       totalBytes += original.size;
@@ -3395,6 +3463,106 @@ async function collectHistoryOriginals(records,signal) {
   }
   if (!entries.length) throw Error('첨부파일이 변경됐어요. 다시 조회해 주세요.');
   return entries;
+}
+
+const historySelectionLimit = 40;
+
+function updateHistorySelection(view) {
+  if (!view.manage || campusHistoryView!==view) return;
+  const inputs = [...$('campusHistoryRows').querySelectorAll('[data-history-select]')];
+  const locked = view.batchBusy || view.exporting;
+  for (const input of inputs) {
+    input.checked = view.selected.has(view.kind+':'+input.dataset.historySelect);
+    input.disabled = Boolean(locked);
+  }
+  $('campusHistorySelected').textContent = view.selected.size+'건 선택';
+  $('campusHistorySelectPage').disabled = Boolean(locked || inputs.every(input=>input.checked));
+  $('campusHistoryClear').disabled = Boolean(locked || !view.selected.size);
+  $('campusHistoryBackup').disabled = Boolean(locked || !view.selected.size);
+  $('campusHistoryDelete').disabled = Boolean(locked || !view.backup);
+}
+
+function selectHistoryRecords(inputs,checked) {
+  const view = campusHistoryView;
+  if (!view?.manage || view.batchBusy || view.exporting) return;
+  const updated = new Map(view.selected);
+  for (const input of inputs) {
+    const id = Number(input.dataset.historySelect);
+    const key = view.kind+':'+id;
+    if (checked) updated.set(key,{kind:view.kind,id});
+    else updated.delete(key);
+  }
+  if (updated.size <= historySelectionLimit) {
+    view.selected = updated;
+    view.backup = null;
+  } else toast('한 번에 40건까지 선택할 수 있어요. 일부 선택을 해제해 주세요.','error');
+  updateHistorySelection(view);
+}
+
+function selectHistoryRecord(input) { selectHistoryRecords([input],input.checked); }
+function selectHistoryPage() { selectHistoryRecords($('campusHistoryRows').querySelectorAll('[data-history-select]'),true); }
+
+function clearHistorySelection() {
+  const view = campusHistoryView;
+  if (!view?.manage || view.batchBusy || view.exporting) return;
+  view.selected.clear();
+  view.backup = null;
+  updateHistorySelection(view);
+}
+
+async function backupHistorySelection() {
+  const view = campusHistoryView;
+  if (!view?.manage || !canManageCampusData() || view.batchBusy || view.exporting || !view.selected.size) return;
+  view.batchBusy = true;
+  view.backup = null;
+  updateHistorySelection(view);
+  $('campusHistoryStatus').textContent = '선택한 기록과 첨부파일 원본을 모으는 중…';
+  try {
+    const {records} = await post('/campus/record-backup',{action:'backup',records:[...view.selected.values()]});
+    if (campusHistoryView!==view) return;
+    const signal = view.controller.signal;
+    const {makeHistoryZip} = await import('./assets/ieum-history-export.js?v=1');
+    const originals = await collectHistoryOriginals(records,signal,true);
+    if (campusHistoryView!==view || signal.aborted) return;
+    const headers = ['종류','번호','제목','날짜','작성자·부서','장소','내용','첨부파일'];
+    const rows = records.map(row=>[row.kind==='events'?'학생회 행사':'교내 소식',row.id,row.title,
+      row.createdAt?formatCampusTime(row.createdAt):row.beginsAt,row.author||row.department,row.location,row.content,
+      row.attachments.map(file=>file.name).join(', ')]);
+    const spreadsheet = new Uint8Array(XLSX.write(rosterWorkbook(headers,rows,'선택 기록'),{type:'array',bookType:'xlsx'}));
+    const summary = new TextEncoder().encode(JSON.stringify({version:1,exportedAt:new Date().toISOString(),records},null,2));
+    const filename = '이음 기록 백업 '+schoolDate()+' '+records.length+'건.zip';
+    saveEventFile(makeHistoryZip([{path:'선택 기록.xlsx',bytes:spreadsheet},{path:'기록.json',bytes:summary},...originals]),filename);
+    view.backup = {filename,records:records.map(({kind,id,version})=>({kind,id,version}))};
+    $('campusHistoryStatus').textContent = `기록 ${records.length}건과 첨부파일 ${originals.length}개를 준비했어요. ZIP이 저장됐는지 확인해 주세요.`;
+  } catch(error) {
+    if (campusHistoryView===view) $('campusHistoryStatus').textContent = error.message;
+  } finally {
+    view.batchBusy = false;
+    updateHistorySelection(view);
+  }
+}
+
+function deleteHistorySelection() {
+  const view = campusHistoryView;
+  const backup = view?.backup;
+  if (!backup || !canManageCampusData() || view.batchBusy || view.exporting) return;
+  confirmBox(`백업한 기록 ${backup.records.length}건을 삭제할까요?`,
+    `‘${backup.filename}’ 파일이 저장되고 열리는지 먼저 확인하세요. 백업 이후 바뀐 기록은 삭제 목록에서 건너뜁니다.`,async()=>{
+      if (campusHistoryView!==view || view.backup!==backup) return;
+      view.batchBusy = true;
+      updateHistorySelection(view);
+      try {
+        const {removed,skipped} = await post('/campus/record-backup',{action:'delete',downloadConfirmed:true,records:backup.records});
+        for (const record of removed) view.selected.delete(record.kind+':'+record.id);
+        view.backup = null;
+        if (campusHistoryView===view) toast(`${removed.length}건 삭제했어요.${skipped?` 변경되었거나 찾을 수 없는 기록 ${skipped}건은 건너뛰었어요.`:''}`);
+      } catch(error) {
+        if (campusHistoryView===view) toast(error.message,'error');
+      } finally {
+        view.batchBusy = false;
+        if (campusHistoryView===view) loadCampusHistory();
+      }
+    },'백업 확인 후 삭제');
 }
 
 async function showCampusManagement(request) {
@@ -5627,6 +5795,7 @@ function initSavedLogin() {
     form.querySelector('[data-save-login]').checked=true;
   });
 }
+initPasswordVisibility();
 initCampus();
 initParticipation();
 initWorkspace();

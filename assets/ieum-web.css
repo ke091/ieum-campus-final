@@ -356,6 +356,21 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
 .ieum-history-file { display: flex; align-items: center; flex-wrap: wrap; gap: 6px 10px; padding: 5px 0; }
 .ieum-history-file > span { min-width: 0; overflow-wrap: anywhere; }
 .ieum-history-more { justify-self: center; }
+.ieum-history-selection { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; padding: 9px 10px;
+  border: 1px solid #cfdef1; border-radius: 10px; background: #f5f9ff; }
+.ieum-history-selection strong { color: #174981; font-size: 14px; white-space: nowrap; }
+.ieum-history-selection .btn { min-height: 40px; padding-inline: 9px; }
+.ieum-history-record > .ieum-history-checkbox { width: 20px; height: 20px; margin: 0; accent-color: #1c62ad; flex: none; }
+.ieum-password-row { position: relative; display: block; min-width: 0; }
+.ieum-password-row > input { width: 100%; padding-inline-end: 49px !important; }
+.ieum-password-row > input::-ms-reveal { display: none; }
+.ieum-password-toggle { position: absolute; inset-inline-end: 1px; top: 50%; transform: translateY(-50%);
+  display: grid; place-items: center; width: 44px; height: 40px; border: 0; border-radius: 8px;
+  color: #3e5b7c; background: transparent; cursor: pointer; }
+.ieum-password-toggle svg { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 1.8; }
+.ieum-password-toggle:hover, .ieum-password-toggle[aria-pressed=true] { color: #174981; background: #eaf2ff; }
+.ieum-password-toggle path:last-child { display: none; }
+.ieum-password-toggle[aria-pressed=true] path:last-child { display: initial; }
 @media(max-width:580px) {
   .ieum-history-filters { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .ieum-history-search { grid-column: 1 / -1; }
