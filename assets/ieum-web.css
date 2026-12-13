@@ -330,6 +330,19 @@ dialog.modal > .modal-head + .panel-body { padding-block-start: 16px; }
 .ieum-home-album .ieum-album-image { height: 80px; }
 .ieum-home-album .ieum-album-photos strong { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden; }
 .ieum-schedule-add { display: flex; width: fit-content; min-height: 44px; margin: 12px 0 0 auto; }
+#campusHistoryDialog { width: min(720px, calc(100% - 24px)); }
+.ieum-history-filters { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.ieum-history-filters .field, .ieum-history-filters input { min-width: 0; width: 100%; }
+.ieum-history-keyword { grid-column: 1 / -1; }
+.ieum-history-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.ieum-history-actions [hidden] { display: none; }
+.ieum-history-list { display: grid; gap: 5px; padding: 0; margin: 0; list-style: none; }
+.ieum-history-item {
+  display: grid; width: 100%; gap: 4px; padding: 12px; border: 1px solid var(--ieum-line, #dce5ee);
+  border-radius: 10px; background: #fff; color: inherit; cursor: pointer; text-align: start; overflow-wrap: anywhere;
+}
+.ieum-history-item span { color: #526781; font-size: 0.82rem; }
+.ieum-history-item:hover { background: #f2f7ff; }
 .ieum-calendar-day.is-adjusted { background: #e4eeff; color: #1e4f93; }
 .ieum-calendar-day.is-adjusted::after { background: #316abf; }
 .ieum-schedule-edit { margin-inline-start: 4px; min-height: 40px; padding-inline: 8px; }
