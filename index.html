@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,interactive-widget=resizes-content">
 <meta name="color-scheme" content="light"><meta name="robots" content="noindex,nofollow">
 <title>이음 · 충남반도체마이스터고등학교</title>
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-6Yub3fba7BEKPn6GHvndqKGeEKENXwNF1A8Ubk348J0='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'sha256-PWQeZvAPq1dlnBpuTli+RffJGDdEwywDclt4fTHgAr8='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://bareun-csmh-student-care.kimm2112.chatgpt.site; frame-src 'self' blob: https://studoc-cnm-student-council.kimm2112.chatgpt.site; connect-src 'self' https://bareun-csmh-student-care.kimm2112.chatgpt.site https://raw.githubusercontent.com; base-uri 'none'; object-src 'none'; form-action 'none'">
   <meta name="referrer" content="no-referrer">
   <meta name="description" content="충남반도체마이스터고등학교의 소통 공간 이음에서 교내 소식, 학사일정, 시간표와 급식을 확인해요.">
   <meta property="og:title" content="이음 · 충남반도체마이스터고등학교">
@@ -533,7 +533,7 @@ html{scrollbar-gutter:stable}
 </style>
 <link rel="stylesheet" href="./assets/ieum-design.css?v=workspace-1">
 <link rel="stylesheet" href="./assets/ieum-bus.css?v=workspace-1">
-<link rel="stylesheet" href="./assets/ieum-web.css?v=records-3">
+<link rel="stylesheet" href="./assets/ieum-web.css?v=teacher-notices-1">
 </head>
 <body class="auth-mode" data-entry="choose" data-sync="shared" data-web-timetable>
 <svg aria-hidden="true" style="position:absolute;width:0;height:0;overflow:hidden"><defs>
@@ -598,7 +598,7 @@ html{scrollbar-gutter:stable}
  <header class="own-topbar">
   <div class="ieum-topbar-inner">
    <button type="button" class="school-identity ieum-home-brand" data-ieum-home-link aria-label="충남반도체마이스터고등학교 · 이음 홈"><img class="school-logo" data-school-logo width="38" height="38" alt=""><span>충남반도체마이스터고등학교</span></button>
-   <div class="flex ieum-topbar-actions"><button type="button" class="own-brand ieum-wordmark" id="ownBrand" data-ieum-home-link aria-label="이음 홈">이음</button><button type="button" class="btn secondary ieum-desktop-home-menu" data-web-menu-toggle aria-controls="ieumWebMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>전체 메뉴</button><button class="icon-btn" data-action="student-logout" aria-label="로그아웃"><svg><use href="#i-logout"/></svg></button></div>
+   <div class="flex ieum-topbar-actions"><button type="button" class="own-brand ieum-wordmark" id="ownBrand" data-ieum-home-link aria-label="이음 홈">이음</button><button type="button" class="icon-btn ieum-notice-bell hidden" data-campus-tab="teacher-notices" data-teacher-notice-trigger aria-label="공지함"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M18 8a6 6 0 0 0-12 0c0 7-3 7-3 9h18c0-2-3-2-3-9m-8 12a2 2 0 0 0 4 0"/></svg><span class="ieum-notice-badge hidden" data-notice-badge></span></button><button type="button" class="btn secondary ieum-desktop-home-menu" data-web-menu-toggle aria-controls="ieumWebMenu" aria-expanded="false"><svg aria-hidden="true"><use href="#i-menu"/></svg>전체 메뉴</button><button class="icon-btn" data-action="student-logout" aria-label="로그아웃"><svg><use href="#i-logout"/></svg></button></div>
   </div>
  </header>
  <main class="own-main" id="ieumStudentMain" tabindex="-1">
@@ -619,6 +619,7 @@ html{scrollbar-gutter:stable}
       </section>
       <section class="ieum-menu-group" aria-labelledby="ieumCommunityNavLabel">
         <h3 class="ieum-nav-label" id="ieumCommunityNavLabel">소식과 소통</h3>
+        <button type="button" class="hidden" data-campus-tab="teacher-notices" data-teacher-notice-trigger><svg aria-hidden="true"><use href="#i-file"/></svg>공지함 <span class="ieum-notice-badge hidden" data-notice-badge></span></button>
         <button type="button" data-campus-tab="notices"><svg aria-hidden="true"><use href="#i-file"/></svg>교내 소식</button>
         <button type="button" data-campus-tab="events"><svg aria-hidden="true"><use href="#i-calendar"/></svg>학생회 행사 안내판</button>
         <button type="button" data-campus-tab="board"><svg aria-hidden="true"><use href="#i-users"/></svg>학생 자유 소통</button>
@@ -1071,6 +1072,39 @@ html{scrollbar-gutter:stable}
 <dialog id="importDialog" class="modal" aria-labelledby="importTitle"><div class="modal-head"><div><h2 id="importTitle">가져오기 확인</h2><p id="importDescription"></p></div><button class="icon-btn" data-close="importDialog" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div><div class="modal-body"><div class="field hidden" id="restoreModeField"><label for="restoreMode">복원 방식</label><select id="restoreMode"><option value="merge">현재 데이터와 합치기</option><option value="replace">백업 데이터로 전체 교체</option></select><p class="field-help">합치기: 같은 학번의 기존 학생 정보는 유지하고, 새로운 학생과 새 ID의 기록만 추가합니다. 교체: 현재 목록을 백업 내용으로 바꿉니다.</p></div><div class="import-preview" id="importPreview"></div><p class="form-error" id="importError" role="alert" style="margin-top:10px"></p></div><div class="modal-footer"><button class="btn secondary" data-close="importDialog">취소</button><button class="btn primary" id="importAccept">가져오기</button></div></dialog>
 
 <dialog id="ownPasswordDialog" class="modal" aria-labelledby="ownPasswordTitle"><form id="ownPasswordForm"><div class="modal-head"><h2 id="ownPasswordTitle">비밀번호 변경</h2><button class="icon-btn" type="button" data-close="ownPasswordDialog" aria-label="닫기"><svg><use href="#i-close"/></svg></button></div><div class="modal-body stack"><div class="field"><label for="ownCurrentPassword">현재 비밀번호</label><input id="ownCurrentPassword" type="password" autocomplete="current-password" required></div><div class="field"><label for="ownNewPassword">새 비밀번호 · 4자 이상</label><input id="ownNewPassword" type="password" minlength="4" autocomplete="new-password" required></div><div class="field"><label for="ownConfirmPassword">새 비밀번호 확인</label><input id="ownConfirmPassword" type="password" minlength="4" autocomplete="new-password" required></div><p id="ownPasswordError" class="form-error" role="alert"></p></div><div class="modal-footer"><button class="btn primary">변경</button></div></form></dialog>
+<dialog id="teacherNoticeCompose" class="modal ieum-notice-dialog" aria-labelledby="teacherNoticeComposeTitle">
+  <form id="teacherNoticeComposeForm">
+    <div class="modal-head"><h2 id="teacherNoticeComposeTitle">교사 공지 작성</h2><button type="button" class="icon-btn" data-close="teacherNoticeCompose" aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+    <div class="panel-body stack">
+      <fieldset class="ieum-notice-scope"><legend>받는 대상</legend>
+        <div class="ieum-notice-choices">
+          <label><input type="radio" name="scope" value="all" required> 이음 전체</label>
+          <label><input type="radio" name="scope" value="targeted" checked> 대상 지정</label>
+        </div>
+        <div class="stack" id="teacherNoticeTargets">
+          <div class="ieum-notice-filters">
+            <div class="field"><label for="teacherNoticeGrade">학생 범위</label><select id="teacherNoticeGrade" name="grade"><option value="">선택 안 함</option><option value="all">학생 전체</option><option value="1">1학년</option><option value="2">2학년</option><option value="3">3학년</option></select></div>
+            <div class="field"><label for="teacherNoticeClass">반</label><select id="teacherNoticeClass" name="section" disabled><option value="">학년 전체</option><option value="1">1반</option><option value="2">2반</option><option value="3">3반</option><option value="4">4반</option><option value="5">5반</option><option value="6">6반</option><option value="7">7반</option><option value="8">8반</option><option value="9">9반</option></select></div>
+          </div>
+          <div class="ieum-notice-choices"><label><input type="checkbox" name="teachers"> 선생님</label><label><input type="checkbox" name="council"> 학생회</label></div>
+          <label class="field">특정 학생 학번<input name="studentIds" maxlength="400" placeholder="예: 2101, 2102" autocomplete="off"><span class="small muted">쉼표나 공백으로 구분해 최대 50명까지 추가할 수 있어요.</span></label>
+        </div>
+      </fieldset>
+      <label class="field">제목<input name="title" required maxlength="100"></label>
+      <label class="field">공지 내용<textarea name="content" rows="6" required maxlength="4000"></textarea></label>
+      <p class="form-error" id="teacherNoticeSendStatus" role="alert"></p>
+    </div>
+    <div class="modal-footer"><button type="button" class="btn secondary" data-close="teacherNoticeCompose">취소</button><button type="submit" class="btn primary">선택 대상에 보내기</button></div>
+  </form>
+</dialog>
+<dialog id="teacherNoticeDetail" class="modal ieum-notice-dialog" aria-labelledby="teacherNoticeDetailTitle">
+  <div class="modal-head"><h2 id="teacherNoticeDetailTitle">교사 공지</h2><button type="button" class="icon-btn" data-close="teacherNoticeDetail" aria-label="닫기"><svg aria-hidden="true"><use href="#i-close"/></svg></button></div>
+  <div class="panel-body stack"><p class="small muted" id="teacherNoticeDetailMeta"></p><p class="ieum-notice-detail-text" id="teacherNoticeDetailBody"></p><p class="form-error" id="teacherNoticeDetailStatus" role="status"></p><div><button type="button" class="btn secondary" data-notice-inbox>공지함 열기</button></div></div>
+</dialog>
+<aside id="teacherNoticeAlert" class="ieum-notice-alert" aria-label="새 교사 공지" hidden>
+  <div role="status"><strong id="teacherNoticeAlertTitle"></strong><p id="teacherNoticeAlertText"></p></div>
+  <div class="ieum-item-actions"><button type="button" class="btn primary" id="teacherNoticeAlertOpen">공지 보기</button><button type="button" class="btn secondary" id="teacherNoticeAlertClose">닫기</button></div>
+</aside>
 <div id="toastRegion" class="toast-region" role="status" aria-live="polite"></div>
 <dialog id="ieumDormDialog" class="modal ieum-dorm-dialog" data-ieum-theme="lavender" aria-label="보금자리">
   <div class="ieum-dorm-layout"><header class="ieum-dorm-bar">
@@ -1364,6 +1398,7 @@ const TOKEN_KEY='bareun_access_v4';
 function clearAccess(){
   const token=service.token;
   service.token=null;service.user=null;service.keepSignedIn=false;
+  clearTeacherNoticeSession();
   campus.navigationId=null;
   try{sessionStorage.removeItem(TOKEN_KEY);sessionStorage.removeItem(campusNavigationKey);}catch{}
   try{
@@ -1966,7 +2001,7 @@ window.addEventListener('popstate', () => {
 async function showCampus(page, message = '', target, fromBack = false) {
   const personal = personalAccount();
   if (!campusParticipant() && !(personal && ['home','nurijip'].includes(page))) return;
-  if (!['home', 'discipline', 'nurijip', 'chat', 'messages', 'manage', 'bus', 'documents', ...Object.keys(campusRoutes)].includes(page)) return;
+  if (!['home', 'discipline', 'nurijip', 'chat', 'messages', 'teacher-notices', 'manage', 'bus', 'documents', ...Object.keys(campusRoutes)].includes(page)) return;
   if (page === 'bus' && !canUseBus()) return;
   if (page === 'documents' && (!service.token || !canOpenDocumentRoom())) return;
   if (page==='discipline' && teacherAccount()) return;
@@ -2002,6 +2037,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   }
   workspace.items = [];
   showMessageBadge();
+  refreshTeacherNoticeSummary();
   for (const button of $('campusNav').querySelectorAll('[data-campus-tab]')) {
     const active = page === 'council' ? 'suggestions' : page;
     if (button.dataset.campusTab === active) button.setAttribute('aria-current', 'page');
@@ -2047,6 +2083,7 @@ async function showCampus(page, message = '', target, fromBack = false) {
   if (page === 'nurijip') { showNurijip(location.section); return; }
   if (page === 'chat') { openChatRoom(location.room); return; }
   if (page === 'messages') { showDmPage(request); return; }
+  if (page === 'teacher-notices') { showTeacherNoticeInbox(request); return; }
   if (page === 'manage') { showCampusManagement(request); return; }
   if (page === 'documents') {
     $('campusContent').innerHTML = `<section class="ieum-docs-launch" data-ieum-theme="document" aria-label="글마루">
@@ -3124,6 +3161,7 @@ function workspaceHome() {
       ${homeLink('users','자유 소통','글과 댓글로 학교생활 이야기 나누기','data-campus-tab="board"')}
       ${homeLink('message','채팅방','주제별 대화에 참여하기','data-campus-tab="chat"')}
       ${canUseMessages() ? homeLink('message','문자','개인 메시지와 단체 대화방','data-campus-tab="messages"') : ''}
+      ${homeLink('file','공지함','선생님이 보낸 공지 확인','data-campus-tab="teacher-notices"')}
       ${homeLink('folder','건의함','학생회에 건의하고 답변 확인하기','data-campus-tab="suggestions"')}
     </ul>
     <div class="home-prompt"><p>${weekPrompt()}</p><button type="button" class="text-btn" data-ieum-prompt="question">자유 소통에 한마디 남기기 ${icon('arrow')}</button></div>
@@ -5758,6 +5796,227 @@ function updateSavedPassword(account,password) {
   if (account?.subjectId) sendSavedLogin('password',account.kind,{AccountId:account.subjectId,Password:password});
 }
 
+const teacherNoticePath = '/campus/teacher-notices';
+const noticeAlerts = {token:null,controller:null,checked:0,unread:0,seen:0,popupId:0};
+let noticeInbox;
+let noticeDetail;
+let noticeSubmission;
+const canSendTeacherNotice = () => teacherAccount() ||
+  (councilAccount() && ['teacher','teacher_1','teacher_2'].includes(service.user.roleId));
+
+function renderNoticeBadge() {
+  const visible = Boolean(service.token && campusParticipant());
+  const unread = visible?noticeAlerts.unread:0;
+  document.querySelectorAll('[data-teacher-notice-trigger]').forEach(button=>{
+    button.classList.toggle('hidden',!visible);
+    button.setAttribute('aria-label',unread?`공지함 · 읽지 않은 공지 ${unread}건`:'공지함');
+    const badge = button.querySelector('[data-notice-badge]');
+    badge.textContent = unread>99?'99+':String(unread);
+    badge.classList.toggle('hidden',!unread);
+  });
+}
+
+function hideTeacherNoticeAlert() {
+  noticeAlerts.popupId = 0;
+  $('teacherNoticeAlert').hidden = true;
+}
+
+function clearTeacherNoticeSession(token = null) {
+  noticeAlerts.controller?.abort();
+  Object.assign(noticeAlerts,{token,controller:null,checked:0,unread:0,seen:0});
+  noticeInbox = noticeDetail = noticeSubmission = null;
+  hideTeacherNoticeAlert();
+  renderNoticeBadge();
+}
+
+async function refreshTeacherNoticeSummary(force = false) {
+  const token = service.token;
+  if (noticeAlerts.token!==token) clearTeacherNoticeSession(token);
+  if (!token || !campusParticipant() || document.hidden || noticeAlerts.controller ||
+      (!force && Date.now()-noticeAlerts.checked<12000)) return;
+  const controller = new AbortController();
+  noticeAlerts.controller = controller;
+  noticeAlerts.checked = Date.now();
+  try {
+    const {unread,newest} = await api(teacherNoticePath+'?view=summary',
+      {signal:AbortSignal.any([controller.signal,AbortSignal.timeout(8000)])});
+    if (noticeAlerts.controller!==controller || token!==service.token) return;
+    noticeAlerts.unread = unread;
+    renderNoticeBadge();
+    if (!unread) hideTeacherNoticeAlert();
+    if (!newest || newest.id<=noticeAlerts.seen) return;
+    noticeAlerts.seen = newest.id;
+    if (noticeDetail?.id===newest.id && $('teacherNoticeDetail').open) return;
+    noticeAlerts.popupId = newest.id;
+    $('teacherNoticeAlertTitle').textContent = newest.title;
+    $('teacherNoticeAlertText').textContent = newest.author+' · '+newest.excerpt;
+    $('teacherNoticeAlert').hidden = false;
+  } catch {
+    // The inbox remains available, and the next check can retry.
+  } finally {
+    if (noticeAlerts.controller===controller) noticeAlerts.controller = null;
+  }
+}
+
+function showTeacherNoticeInbox(request) {
+  noticeInbox = {request,sent:false,next:null,serial:0};
+  const compose = canSendTeacherNotice()?'<button type="button" class="btn primary" data-notice-compose>공지 작성</button>':'';
+  $('campusContent').innerHTML = workspaceHeader('공지함','선생님이 보낸 공지를 확인해요.',compose) + `
+    <section class="panel"><div class="panel-head"><h2 id="teacherNoticeListTitle">받은 공지</h2>
+      <div class="ieum-notice-choices">
+        ${canSendTeacherNotice()?'<button type="button" class="btn secondary" data-notice-view="received" aria-pressed="true">받은 공지</button><button type="button" class="btn secondary" data-notice-view="sent" aria-pressed="false">보낸 공지</button>':''}
+        <button type="button" class="btn secondary" data-notice-view="refresh">새로고침</button>
+      </div></div>
+      <div class="panel-body stack"><p id="teacherNoticeListStatus" class="small muted" role="status"></p>
+      <ul class="ieum-notice-list" id="teacherNoticeList"></ul>
+      <div><button type="button" class="btn secondary hidden" id="teacherNoticeMore" data-notice-view="more">이전 공지 더 보기</button></div></div></section>`;
+  loadTeacherNoticeInbox();
+}
+
+async function loadTeacherNoticeInbox(more = false) {
+  const view = noticeInbox;
+  if (!view || view.request!==campus.request || (more&&!view.next)) return;
+  const serial = ++view.serial;
+  const current = ()=>noticeInbox===view&&view.request===campus.request&&serial===view.serial;
+  const params = new URLSearchParams({view:view.sent?'sent':'received'});
+  if (more) params.set('before',String(view.next));
+  else { view.next=null; $('teacherNoticeList').replaceChildren(); }
+  const button = $('teacherNoticeMore');
+  button.disabled = true;
+  $('teacherNoticeListTitle').textContent = view.sent?'보낸 공지':'받은 공지';
+  $('teacherNoticeListStatus').textContent = '공지를 불러오는 중…';
+  for (const tab of $('campusContent').querySelectorAll('[data-notice-view=sent],[data-notice-view=received]')) {
+    tab.setAttribute('aria-pressed',String((tab.dataset.noticeView==='sent')===view.sent));
+  }
+  try {
+    const {items,next} = await api(teacherNoticePath+'?'+params,{signal:AbortSignal.timeout(10000)});
+    if (!current()) return;
+    view.next = next;
+    $('teacherNoticeList').insertAdjacentHTML('beforeend',items.map(item=>`<li><button type="button" class="ieum-notice-item" data-notice-id="${Number(item.id)}" data-notice-sent="${view.sent}">
+      <strong>${esc(item.title)} ${!view.sent&&!item.readAt?`<span class="ieum-notice-unread" data-notice-unread="${Number(item.id)}">미확인</span>`:''}</strong>
+      <span class="small muted">${esc(item.author)} · ${esc(formatCampusTime(item.sentAt))}${view.sent?` · ${Number(item.recipients)}명`:''}</span>
+      <span class="ieum-notice-excerpt">${esc(item.excerpt)}</span></button></li>`).join(''));
+    $('teacherNoticeListStatus').textContent = $('teacherNoticeList').children.length?'':(view.sent?'보낸 공지가 없어요.':'받은 공지가 없어요.');
+  } catch(error) {
+    if (current()) $('teacherNoticeListStatus').textContent = error.message;
+  } finally {
+    if (current()) {
+      button.disabled = false;
+      button.classList.toggle('hidden',!view.next);
+    }
+  }
+}
+
+async function openTeacherNotice(id,sent = false) {
+  if (!campusParticipant() || !Number.isSafeInteger(id) || id<1) return;
+  if (noticeAlerts.popupId===id) hideTeacherNoticeAlert();
+  const detail = {id,token:service.token};
+  noticeDetail = detail;
+  const active = ()=>noticeDetail===detail&&detail.token===service.token&&$('teacherNoticeDetail').open;
+  $('teacherNoticeDetailTitle').textContent = '교사 공지';
+  $('teacherNoticeDetailMeta').textContent = '';
+  $('teacherNoticeDetailBody').textContent = '';
+  $('teacherNoticeDetailStatus').textContent = '공지를 불러오는 중…';
+  showDialog('teacherNoticeDetail');
+  try {
+    const {item} = await api(teacherNoticePath+`?id=${id}&view=${sent?'sent':'received'}`,{signal:AbortSignal.timeout(10000)});
+    if (!active()) return;
+    $('teacherNoticeDetailTitle').textContent = item.title;
+    $('teacherNoticeDetailMeta').textContent = [item.author,formatCampusTime(item.sentAt),item.audience,sent?`${item.recipients}명에게 발송`:''].filter(Boolean).join(' · ');
+    $('teacherNoticeDetailBody').textContent = item.content;
+    $('teacherNoticeDetailStatus').textContent = '';
+    if (!sent&&!item.readAt) {
+      await post(teacherNoticePath+'?action=read&id='+id,{});
+      if (detail.token===service.token) {
+        document.querySelector(`[data-notice-unread="${id}"]`)?.remove();
+        refreshTeacherNoticeSummary(true);
+      }
+    }
+  } catch(error) {
+    if (active()) $('teacherNoticeDetailStatus').textContent = error.message;
+  }
+}
+
+function renderNoticeTargets() {
+  const form = $('teacherNoticeComposeForm');
+  const all = form.elements.scope.value==='all';
+  $('teacherNoticeTargets').hidden = all;
+  form.elements.section.disabled = !/^[1-3]$/.test(form.elements.grade.value);
+  if (form.elements.section.disabled) form.elements.section.value = '';
+  form.querySelector('[type=submit]').textContent = all?'이음 전체에 보내기':'선택 대상에 보내기';
+}
+
+function openTeacherNoticeComposer() {
+  if (!canSendTeacherNotice() || noticeSubmission?.sending) return;
+  noticeSubmission = {token:service.token,fingerprint:'',key:'',sending:false};
+  $('teacherNoticeComposeForm').reset();
+  $('teacherNoticeComposeForm').querySelector('[type=submit]').disabled = false;
+  $('teacherNoticeSendStatus').textContent = '';
+  renderNoticeTargets();
+  showDialog('teacherNoticeCompose');
+}
+
+async function submitTeacherNotice(event) {
+  event.preventDefault();
+  const submission = noticeSubmission;
+  if (!canSendTeacherNotice() || !submission || submission.sending) return;
+  const form = event.currentTarget;
+  const all = form.elements.scope.value==='all';
+  const payload = {
+    all,title:form.elements.title.value.trim(),content:form.elements.content.value.trim(),
+    grade:all?'':form.elements.grade.value,section:all?'':form.elements.section.value,
+    teachers:!all&&form.elements.teachers.checked,council:!all&&form.elements.council.checked,
+    studentIds:all?[]:studentDigits(form.elements.studentIds.value).split(/[\s,，]+/).filter(Boolean),
+  };
+  if (!all&&!payload.grade&&!payload.teachers&&!payload.council&&!payload.studentIds.length) {
+    $('teacherNoticeSendStatus').textContent = '공지받을 대상을 선택해 주세요.';
+    return;
+  }
+  const fingerprint = JSON.stringify(payload);
+  if (submission.fingerprint!==fingerprint) {
+    submission.fingerprint = fingerprint;
+    submission.key = crypto.randomUUID();
+  }
+  submission.sending = true;
+  const submit = form.querySelector('[type=submit]');
+  submit.disabled = true;
+  $('teacherNoticeSendStatus').textContent = '공지를 보내는 중…';
+  try {
+    const {recipients} = await post(teacherNoticePath,{...payload,requestKey:submission.key});
+    if (noticeSubmission!==submission || submission.token!==service.token) return;
+    if ($('teacherNoticeCompose').open) closeDialog('teacherNoticeCompose');
+    toast(`이음 계정 ${recipients}개에 공지를 보냈어요.`);
+    if (noticeInbox?.request===campus.request) { noticeInbox.sent=true; loadTeacherNoticeInbox(); }
+  } catch(error) {
+    if (noticeSubmission===submission) $('teacherNoticeSendStatus').textContent = error.message;
+  } finally {
+    submission.sending = false;
+    if (noticeSubmission===submission) submit.disabled = false;
+  }
+}
+
+function initTeacherNotices() {
+  $('teacherNoticeComposeForm').addEventListener('change',renderNoticeTargets);
+  $('teacherNoticeComposeForm').addEventListener('submit',submitTeacherNotice);
+  $('teacherNoticeAlertClose').addEventListener('click',hideTeacherNoticeAlert);
+  $('teacherNoticeAlertOpen').addEventListener('click',()=>openTeacherNotice(noticeAlerts.popupId));
+  document.addEventListener('click',event=>{
+    const button = event.target.closest('[data-notice-compose],[data-notice-view],[data-notice-id],[data-notice-inbox]');
+    if (!button || !campusParticipant()) return;
+    if ('noticeCompose' in button.dataset) openTeacherNoticeComposer();
+    else if ('noticeInbox' in button.dataset) { closeDialog('teacherNoticeDetail'); showCampus('teacher-notices'); }
+    else if (button.dataset.noticeId) openTeacherNotice(Number(button.dataset.noticeId),button.dataset.noticeSent==='true');
+    else if (noticeInbox?.request===campus.request) {
+      const action = button.dataset.noticeView;
+      if (action==='sent'||action==='received') noticeInbox.sent = action==='sent'&&canSendTeacherNotice();
+      loadTeacherNoticeInbox(action==='more');
+    }
+  });
+  window.addEventListener('focus',()=>refreshTeacherNoticeSummary());
+  document.addEventListener('visibilitychange',()=>refreshTeacherNoticeSummary());
+  setInterval(refreshTeacherNoticeSummary,15000);
+}
+
 function initSavedLogin() {
   if (!ieumLoginBridge) return;
   for (const [kind,id] of Object.entries(savedLoginForms)) {
@@ -5804,6 +6063,7 @@ initChatAndNurijip();
 initRoster();
 initSchoolTools();
 initMessages();
+initTeacherNotices();
 initSavedLogin();
 initApp();</script>
 <script src="./assets/ieum-xlsx.js" defer></script>
